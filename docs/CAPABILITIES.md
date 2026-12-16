@@ -31,6 +31,7 @@
 | Reconstruir el gráfico a partir de su especificación | REQUIERE VALIDACIÓN | Se emite en los pasos de la ejecución, pero no consta que el endpoint MCP la devuelva | [Limitaciones](https://learn.microsoft.com/fabric/data-science/data-agent-visuals#limitations) |
 | Data Agent publicado como servidor MCP | DISPONIBLE | Una sola herramienta; el ejemplo oficial lee solo bloques de texto. Sin publicar, el endpoint da error | [Servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server) |
 | Registro dinámico de clientes en ese endpoint | NO SOPORTADO | El cliente debe obtener por su cuenta el token de Fabric | [Servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server#how-it-works) |
+| Llamar a ese endpoint en nombre de la persona | REQUIERE VALIDACIÓN | Foundry documenta el permiso delegado `DataAgent.Execute.All`; no consta para un servidor propio. Consultado el 17 de diciembre de 2026 | [Delegación en Foundry](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-user-delegation) |
 | Modelo semántico como fuente | DISPONIBLE | Basta permiso de lectura sobre el modelo; no hace falta acceso al workspace | [Permisos](https://learn.microsoft.com/fabric/data-science/data-agent-sharing) |
 | Consultas de ejemplo sobre un modelo semántico | VISTA PREVIA | Ver la contradicción C-01 | [Modelos semánticos](https://learn.microsoft.com/fabric/data-science/data-agent-semantic-model-sources#configuration-previews) |
 

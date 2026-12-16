@@ -36,7 +36,7 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 ## Fase 5 · Conexión con Fabric
 
-- [ ] T21 (RNF-05): consultar el Data Agent con la identidad de la persona → `src/mcp-server/src/adapters/fabric.ts`
+- [x] T21 (RNF-05): consultar el Data Agent con la identidad de la persona → `src/mcp-server/src/adapters/fabric.ts`
 
 ## Fase 6 · Experiencia y cierre
 

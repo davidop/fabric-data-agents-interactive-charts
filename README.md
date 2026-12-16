@@ -29,7 +29,7 @@ La pieza que falta es un servidor MCP propio. Recibe la pregunta, consulta el Da
 <br/>
 
 > [!IMPORTANT]
-> **La demo está en construcción.** Ya están la parte de Fabric, definida en archivos, el servidor MCP y el gráfico interactivo, que funcionan en local con datos simulados, y la presentación. Faltan la conexión con Fabric y el agente declarativo, así que el gráfico todavía no se ha visto dentro de Copilot. Nada se ha desplegado aún en un tenant: consulta [qué está comprobado](#qué-está-comprobado).
+> **La demo está en construcción.** Ya están la parte de Fabric, definida en archivos, el servidor MCP y el gráfico interactivo, que funcionan en local con datos simulados, y la presentación. La conexión del servidor con Fabric está escrita, pero solo se ha probado contra servicios simulados. Falta el agente declarativo, así que el gráfico todavía no se ha visto dentro de Copilot. Nada se ha desplegado aún en un tenant: consulta [qué está comprobado](#qué-está-comprobado).
 
 > [!NOTE]
 > **Ejemplo de la comunidad, no un repositorio oficial de Microsoft.** Todos los datos de ventas son **sintéticos**.
@@ -72,7 +72,7 @@ Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye l
 | Modelo semántico | Medidas en DAX, descripciones y un rol por región | [`fabric-src/sm_ventas.SemanticModel/`](fabric-src/sm_ventas.SemanticModel/) | Hecho |
 | Data Agent | Responder preguntas de ventas, solo con el modelo semántico | [`fabric-src/da_ventas.DataAgent/`](fabric-src/da_ventas.DataAgent/) | Hecho |
 | Scripts de despliegue | Validar, publicar, comprobar y activar el agente | [`scripts/sdd/`](scripts/sdd/) | Hecho |
-| Servidor MCP | Recibir la pregunta y validar los datos del gráfico | [`src/mcp-server/`](src/mcp-server/) | Hecho con datos simulados; falta conectarlo con Fabric |
+| Servidor MCP | Consultar el Data Agent en nombre de quien pregunta y validar los datos | [`src/mcp-server/`](src/mcp-server/) | Hecho; falta probarlo con un Data Agent real |
 | Widget | Dibujar el gráfico interactivo dentro del chat | [`src/widget/`](src/widget/) | Hecho; falta probarlo en Copilot |
 | Agente declarativo | Llevar la herramienta a Microsoft 365 Copilot | – | Pendiente |
 
@@ -133,7 +133,7 @@ npm test --prefix src/widget       # también empaqueta el widget
 npm start --prefix src/mcp-server  # http://127.0.0.1:3000/mcp
 ```
 
-El servidor no pide autenticación y solo escucha en tu equipo. Conecta tu cliente por HTTP y llama a `ask_sales_chart` con una de las [preguntas de la demo](#escenario-de-la-sesión). Devuelve el texto, los datos del gráfico, marcados como simulados, y la interfaz para dibujarlos. Todavía no llama a Fabric.
+Así arrancado, el servidor no pide autenticación y solo escucha en tu equipo. Conecta tu cliente por HTTP y llama a `ask_sales_chart` con una de las [preguntas de la demo](#escenario-de-la-sesión). Devuelve el texto, los datos del gráfico, marcados como simulados, y la interfaz para dibujarlos. No llama a Fabric.
 
 Las respuestas están preparadas a partir del CSV: no las ha escrito un Data Agent. Para usar otro puerto, define la variable `PORT`.
 
@@ -184,6 +184,35 @@ Sin este último paso, el endpoint MCP del Data Agent no responde.
 
 </details>
 
+### Conecta el servidor MCP con tu Data Agent
+
+<details>
+  <summary>Registro en Entra y configuración (sin verificar todavía contra un tenant real)</summary>
+
+El servidor pregunta a Fabric con la identidad de cada persona (*on-behalf-of*). Si falta algún dato de la configuración, no arranca.
+
+**1. Registra una aplicación en Microsoft Entra**
+
+- En **Exponer una API**, usa el identificador `api://<client-id>` y crea el permiso `mcp.access`.
+- En el **manifiesto**, pon `requestedAccessTokenVersion` a `2`.
+- En **Permisos de API**, añade el permiso delegado `DataAgent.Execute.All` de Power BI Service. Es el que [documenta Foundry](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-user-delegation) para este caso.
+- En **Certificados y secretos**, crea un secreto.
+
+**2. Configura el servidor**
+
+Copia `.env.sample` como `.env`, que Git ignora, y rellena la segunda parte. `PUBLIC_URL` es la dirección https de tu túnel o proxy, que debe apuntar al puerto 3000 de tu equipo.
+
+**3. Arráncalo**
+
+```bash
+npm run build --prefix src/widget
+DATA_AGENT_ADAPTER=fabric node --env-file=.env src/mcp-server/src/main.ts
+```
+
+En PowerShell, define antes la variable con `$env:DATA_AGENT_ADAPTER = "fabric"`.
+
+</details>
+
 > [!WARNING]
 > El ensayo local no cuesta nada, pero una capacidad de Fabric de pago por uso factura mientras está activa. Consulta los [precios de Microsoft Fabric](https://azure.microsoft.com/pricing/details/microsoft-fabric/) y pausa la capacidad cuando termines.
 
@@ -227,6 +256,7 @@ Sin este último paso, el endpoint MCP del Data Agent no responde.
 
 - El modelo semántico tiene un rol por región, pero **esos roles no se aplican a quien puede editar el modelo**. Pruébalos con personas que solo tengan permiso de lectura.
 - Con Direct Lake e inicio de sesión único, cada persona necesita leer los datos en OneLake y podría consultarlos sin pasar por el modelo. Microsoft recomienda [reglas en OneLake o una conexión con identidad fija](https://learn.microsoft.com/fabric/fundamentals/direct-lake-security-integration). Esa conexión todavía no está configurada en este repositorio.
+- El servidor MCP consulta Fabric **con la identidad de quien pregunta**. No tiene una identidad compartida, no guarda tokens y no reenvía el que recibe: lo canjea por otro para Fabric.
 - Al preguntar desde fuera de Fabric, la respuesta puede salir de su [límite de cumplimiento o de la región](https://learn.microsoft.com/fabric/data-science/data-agent-tenant-settings).
 - La validación rechaza cualquier identificador de entorno en `fabric-src/`. Las credenciales nunca van en archivos del repositorio.
 
@@ -263,7 +293,7 @@ assets/                                Presentación en PowerPoint, banner y log
 |---|---|
 | [Fabric Data Agent](https://learn.microsoft.com/fabric/data-science/concept-data-agent) | Punto de partida de la documentación oficial |
 | [Gráficos del Data Agent](https://learn.microsoft.com/fabric/data-science/data-agent-visuals) | Tipos de gráfico y limitaciones |
-| [Data Agent como servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server) | El endpoint que consultará el servidor propio |
+| [Data Agent como servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server) | El endpoint que consulta el servidor propio |
 | [MCP Apps en agentes declarativos](https://learn.microsoft.com/plugins/plugin-mcp-apps) | Cómo mostrar una interfaz en Microsoft 365 Copilot |
 | [Fabric as Code con SDD](https://github.com/davidop/fabric-as-code-sdd) | La sesión hermana, de la que sale la base de este repositorio |
 
@@ -276,7 +306,7 @@ assets/                                Presentación en PowerPoint, banner y log
 | Modo | Qué se ejecuta | Estado | Qué demuestra |
 |---|---|---|---|
 | **ENSAYO** | La validación, los tests de Python y `--dry-run`, en tu equipo | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría |
-| **SIMULADO** | Terraform con un proveedor simulado, el notebook en Spark 3.5 local, y el servidor MCP y el widget en un navegador, con respuestas preparadas | 🟡 En parte | La lógica funciona; **no** es evidencia de un despliegue. Falta la conexión con el Data Agent |
+| **SIMULADO** | Terraform con un proveedor simulado, el notebook en Spark 3.5 local, el servidor MCP y el widget en un navegador, con respuestas preparadas, y la conexión con Fabric contra un Entra y un Data Agent simulados | ✅ Hecho | La lógica funciona y cada pregunta llega con la identidad de su autor; **no** es evidencia de un despliegue |
 | **REAL** | Despliegue, respuestas del agente y gráfico en Copilot, en un tenant | ⏳ Pendiente | [Tareas V01 a V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
 
 <br/>

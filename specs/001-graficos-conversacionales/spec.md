@@ -50,7 +50,7 @@ Solo se resuelven con un tenant. Hasta entonces, ni el código ni la charla las 
 |---|---|---|---|
 | P-01 | ¿El endpoint MCP del Data Agent devuelve la especificación del gráfico o solo texto? | Decide de dónde salen los datos del `ChartSpec`. | V04 |
 | P-02 | ¿El agente respeta siempre el bloque de datos que piden sus instrucciones? | Es un modelo de lenguaje: el formato no está garantizado. | V04 |
-| P-03 | ¿Qué permisos delegados necesita el servidor para llamar al endpoint en nombre del usuario? | Condiciona el registro de la aplicación en Entra ID. | V05 |
+| P-03 | ¿Qué permisos delegados necesita el servidor para llamar al endpoint en nombre del usuario? | Condiciona el registro de la aplicación en Entra ID. La documentación de Foundry indica `DataAgent.Execute.All`; falta comprobarlo con este servidor. | V05 |
 | P-04 | ¿Se ve el widget de un agente declarativo al abrirlo desde Teams? | El abstract menciona Teams y la documentación consultada no lo aclara. | V07 |
 
 ## Fuera de alcance

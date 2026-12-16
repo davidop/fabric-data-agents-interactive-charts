@@ -67,7 +67,7 @@ test("una pregunta sin respuesta devuelve el texto y el motivo", async () => {
 
 test("si el agente falla, no se filtra el detalle", async (t) => {
   const log = t.mock.method(console, "error", () => {});
-  const broken: DataAgent = { simulated: false, ask: async () => { throw new Error("token secreto"); } };
+  const broken: DataAgent = { simulated: true, ask: async () => { throw new Error("token secreto"); } };
   const result = await ask("¿Ventas?", (await connect(broken)).client);
   assert.equal(result.isError, true);
   assert.doesNotMatch(JSON.stringify(result), /secreto/);
@@ -98,10 +98,9 @@ test("solo acepta peticiones locales a /mcp", async () => {
   assert.equal(await status("/mcp", { origin: "https://ejemplo.com" }), 403);
 });
 
-test("por defecto usa las respuestas preparadas, y no arranca con Fabric sin terminar", () => {
+test("por defecto usa las respuestas preparadas", () => {
   assert.equal(solution.mcp.default_adapter, "fixture");
   assert.equal(adapterFor(undefined), fixture);
   assert.equal(adapterFor("fixture"), fixture);
-  assert.throws(() => adapterFor("fabric"), /todavía no está disponible/);
   assert.throws(() => adapterFor("otro"), /no existe/);
 });

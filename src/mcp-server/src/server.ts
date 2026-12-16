@@ -26,10 +26,10 @@ export function createServer(agent: DataAgent, widget: string): McpServer {
       annotations: { readOnlyHint: true },
       _meta: { ui: { resourceUri: WIDGET_URI } },
     },
-    async ({ question }) => {
+    async ({ question }, { http }) => {
       let reply: string;
       try {
-        reply = await agent.ask(question);
+        reply = await agent.ask(question, http?.authInfo?.extra?.agentToken as string | undefined);
       } catch (error) {
         console.error("El Data Agent no ha respondido:", error);
         return { isError: true, content: [{ type: "text", text: "No se ha podido consultar el Data Agent. Inténtalo de nuevo más tarde." }] };
