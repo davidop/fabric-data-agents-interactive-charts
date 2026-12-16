@@ -22,11 +22,11 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 ## Fase 3 · Servidor MCP
 
-- [ ] T13 (RF-06): definir el contrato del gráfico → `src/mcp-server/schema/chart-spec.schema.json`
-- [ ] T14 (RF-05): exponer `ask_sales_chart` → `src/mcp-server/src/server.ts`
-- [ ] T15 (RF-07): validar la respuesta y degradar a texto → `src/mcp-server/src/chart-spec.ts`
-- [ ] T16 (RNF-03, RNF-04): responder con datos grabados y etiquetados → `src/mcp-server/src/adapters/fixture.ts`
-- [ ] T17 (RNF-06): comparar los totales de cada pregunta con el CSV → `src/mcp-server/test/totals.test.ts`
+- [x] T13 (RF-06): definir el contrato del gráfico → `src/mcp-server/schema/chart-spec.schema.json`
+- [x] T14 (RF-05): exponer `ask_sales_chart` → `src/mcp-server/src/server.ts`
+- [x] T15 (RF-07): validar la respuesta y degradar a texto → `src/mcp-server/src/chart-spec.ts`
+- [x] T16 (RNF-03, RNF-04): responder con datos preparados y etiquetados → `src/mcp-server/src/adapters/fixture.ts`
+- [x] T17 (RNF-06): comparar los totales de cada pregunta con el CSV → `src/mcp-server/test/totals.test.ts`
 
 ## Fase 4 · Widget
 

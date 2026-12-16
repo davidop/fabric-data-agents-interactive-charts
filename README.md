@@ -29,7 +29,7 @@ La pieza que falta es un servidor MCP propio. Recibe la pregunta, consulta el Da
 <br/>
 
 > [!IMPORTANT]
-> **La demo está en construcción.** Ya están la parte de Fabric, definida en archivos, y la presentación. El servidor MCP, el gráfico dentro de Copilot y el agente declarativo todavía no existen. Nada se ha desplegado aún en un tenant: consulta [qué está comprobado](#qué-está-comprobado).
+> **La demo está en construcción.** Ya están la parte de Fabric, definida en archivos, el servidor MCP, que responde con datos simulados, y la presentación. El gráfico dentro de Copilot y el agente declarativo todavía no existen. Nada se ha desplegado aún en un tenant: consulta [qué está comprobado](#qué-está-comprobado).
 
 > [!NOTE]
 > **Ejemplo de la comunidad, no un repositorio oficial de Microsoft.** Todos los datos de ventas son **sintéticos**.
@@ -72,7 +72,8 @@ Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye l
 | Modelo semántico | Medidas en DAX, descripciones y un rol por región | [`fabric-src/sm_ventas.SemanticModel/`](fabric-src/sm_ventas.SemanticModel/) | Hecho |
 | Data Agent | Responder preguntas de ventas, solo con el modelo semántico | [`fabric-src/da_ventas.DataAgent/`](fabric-src/da_ventas.DataAgent/) | Hecho |
 | Scripts de despliegue | Validar, publicar, comprobar y activar el agente | [`scripts/sdd/`](scripts/sdd/) | Hecho |
-| Servidor MCP y widget | Validar los datos y dibujar el gráfico en Copilot | – | Pendiente |
+| Servidor MCP | Recibir la pregunta y validar los datos del gráfico | [`src/mcp-server/`](src/mcp-server/) | Hecho con datos simulados; falta conectarlo con Fabric |
+| Widget | Dibujar el gráfico en Copilot | – | Pendiente |
 | Agente declarativo | Llevar la herramienta a Microsoft 365 Copilot | – | Pendiente |
 
 "Hecho" significa escrito y probado en local, no desplegado.
@@ -109,6 +110,21 @@ python scripts/sdd/publish_agent.py --environment test --dry-run
 terraform -chdir=infra/terraform init -backend=false
 terraform -chdir=infra/terraform test
 ```
+
+### Arranca el servidor MCP
+
+**Requisito:** Node.js 24 o posterior.
+
+```bash
+cd src/mcp-server
+npm ci
+npm test
+npm start
+```
+
+El servidor queda en `http://127.0.0.1:3000/mcp`, sin autenticación y solo para tu equipo. Conecta tu cliente MCP por HTTP y llama a `ask_sales_chart` con una de las [preguntas de la demo](#escenario-de-la-sesión). Devuelve el texto y los datos del gráfico, marcados como simulados; todavía no dibuja nada ni llama a Fabric.
+
+Las respuestas están preparadas a partir del CSV: no las ha escrito un Data Agent. Para usar otro puerto, define la variable `PORT`.
 
 ### Despliega la parte de Fabric
 
@@ -219,7 +235,8 @@ specs/001-graficos-conversacionales/   Especificación, plan, tareas y contrato 
 docs/                                  Matriz de capacidades
 infra/terraform/                       Workspaces y permisos, con tests sobre un proveedor simulado
 fabric-src/                            Lakehouse, notebook, modelo semántico, Data Agent y parameter.yml
-scripts/data/                          Generador de ventas y exportación para la presentación
+src/mcp-server/                        Servidor MCP, contrato del gráfico y respuestas preparadas
+scripts/data/                          Generador de ventas, respuestas preparadas y datos de la presentación
 scripts/sdd/                           Validación, despliegue, comprobación y publicación del agente
 tests/                                 Tests de los datos, la validación, el despliegue y la presentación
 data/raw/                              Ventas sintéticas
@@ -245,8 +262,8 @@ assets/                                Presentación en PowerPoint, banner y log
 
 | Modo | Qué se ejecuta | Estado | Qué demuestra |
 |---|---|---|---|
-| **ENSAYO** | La validación, los tests y `--dry-run`, en tu equipo | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría |
-| **SIMULADO** | Terraform con un proveedor simulado y el notebook en Spark 3.5 local | 🟡 En parte | La lógica funciona; **no** es evidencia de un despliegue. Faltan el servidor MCP y el widget |
+| **ENSAYO** | La validación, los tests de Python y `--dry-run`, en tu equipo | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría |
+| **SIMULADO** | Terraform con un proveedor simulado, el notebook en Spark 3.5 local y el servidor MCP con respuestas preparadas | 🟡 En parte | La lógica funciona; **no** es evidencia de un despliegue. Falta el widget |
 | **REAL** | Despliegue, respuestas del agente y gráfico en Copilot, en un tenant | ⏳ Pendiente | [Tareas V01 a V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
 
 <br/>

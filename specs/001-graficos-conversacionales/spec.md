@@ -30,8 +30,8 @@ Una persona pregunta por las ventas en Microsoft 365 Copilot y recibe un gráfic
 |---|---|---|
 | RNF-01 | La infraestructura es reproducible. | Terraform crea un workspace por cada entorno de `solution.yml`. |
 | RNF-02 | El repositorio no contiene secretos ni IDs de entorno. | La puerta rechaza en `fabric-src/` cualquier GUID que no sea un `logicalId` del repositorio o un `elements[].id` del Data Agent. |
-| RNF-03 | Todo se puede ensayar sin tocar Fabric. | Despliegue, publicación del agente y smoke test admiten `--dry-run`; Terraform se prueba con un proveedor simulado; el servidor MCP arranca por defecto con respuestas grabadas. |
-| RNF-04 | Lo simulado se distingue de lo real. | Todo gráfico hecho con respuestas grabadas muestra la etiqueta "Datos simulados". El README separa ENSAYO, SIMULADO y REAL. |
+| RNF-03 | Todo se puede ensayar sin tocar Fabric. | Despliegue, publicación del agente y smoke test admiten `--dry-run`; Terraform se prueba con un proveedor simulado; el servidor MCP arranca por defecto con respuestas preparadas. |
+| RNF-04 | Lo simulado se distingue de lo real. | Todo gráfico hecho con respuestas preparadas muestra la etiqueta "Datos simulados". El README separa ENSAYO, SIMULADO y REAL. |
 | RNF-05 | Cada persona ve solo los datos que le corresponden. | El servidor consulta Fabric con la identidad de quien pregunta. En modo `fabric` se niega a arrancar sin autenticación configurada y no existe ninguna vía que use una identidad compartida. |
 | RNF-06 | Las cifras del gráfico son correctas. | Para cada pregunta de la demo, un test compara los totales del gráfico con los calculados directamente desde el CSV. |
 | RNF-07 | El widget es autónomo y accesible. | Es un único HTML sin peticiones a dominios externos. Se usa con teclado, tiene una tabla equivalente, respeta los temas claro y oscuro y cubre los estados de carga, vacío y error. |
