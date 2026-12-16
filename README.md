@@ -40,29 +40,9 @@ La pieza que falta es un servidor MCP propio. Recibe la pregunta, consulta el Da
 
 ### Arquitectura de la solución
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryTextColor": "#132a20", "primaryBorderColor": "#8fa89b", "lineColor": "#5a7367", "textColor": "#132a20", "edgeLabelBackground": "#ffffff"}}}%%
-flowchart LR
-    P([Persona]) -->|pregunta| C
-    subgraph M365["Microsoft 365"]
-        C["Copilot<br/>agente declarativo"]
-    end
-    subgraph propio["Lo que se construye"]
-        S["Servidor MCP<br/>ask_sales_chart"]
-        V{"¿Cumple el<br/>contrato?"}
-    end
-    subgraph fabric["Microsoft Fabric"]
-        D["Data Agent"] -->|DAX| M["Modelo semántico"] --> L[("Lakehouse")]
-    end
-    C -->|solo la pregunta| S
-    S -->|pregunta| D
-    D -->|respuesta| V
-    V -->|sí: gráfico interactivo| C
-    V -->|no: texto y motivo| C
-    style M365 fill:#f1f5f2,stroke:#b9cdc2
-    style propio fill:#fff5d6,stroke:#e2bd4a
-    style fabric fill:#dcebe3,stroke:#7fb39b
-```
+<img alt="La persona pregunta en Microsoft 365 Copilot, que pasa la pregunta a un servidor MCP propio. El servidor consulta el Data Agent de Microsoft Fabric, que lanza DAX sobre el modelo semántico, y este lee el Lakehouse. Los datos vuelven al servidor, que valida el contrato, y Copilot muestra el gráfico" src="assets/presentation/arquitectura.png" width="100%"/>
+
+La pieza amarilla es la única que hay que construir. Si los datos no cumplen el contrato, Copilot muestra el texto del agente y el motivo, sin gráfico.
 
 Copilot pasa la pregunta, nunca las cifras. Si un modelo de lenguaje tuviera que copiarlas para dibujar el gráfico, podría cambiar una sin que nadie lo notara. El razonamiento de esta y otras decisiones está en el [plan técnico](specs/001-graficos-conversacionales/plan.md#decisiones).
 
