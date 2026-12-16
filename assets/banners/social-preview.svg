@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+<title id="t">De los datos a la acción: gráficos interactivos con Microsoft Fabric Data Agents y Copilot</title>
+<desc id="d">De una caja de regalo sale un gráfico de columnas con los ingresos de cada mes. Data Agents, MCP Apps y Microsoft 365 Copilot. Fabric Christmas Presents 2026, David Oliva y Érika Cepeda.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#072a1d"/><stop offset=".6" stop-color="#0b3b29"/><stop offset="1" stop-color="#0e5a3e"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#f4c430" stop-opacity=".30"/><stop offset="1" stop-color="#f4c430" stop-opacity="0"/></radialGradient>
+<linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5242c"/><stop offset="1" stop-color="#b3141b"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdc63"/><stop offset="1" stop-color="#e5b01b"/></linearGradient>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<circle cx="1000" cy="300" r="360" fill="url(#halo)"/>
+<g fill="#fff">
+<circle cx="700" cy="70" r="4" opacity=".5"/><circle cx="760" cy="190" r="3" opacity=".4"/><circle cx="1228" cy="96" r="5" opacity=".5"/><circle cx="1206" cy="250" r="3" opacity=".5"/><circle cx="640" cy="112" r="3" opacity=".35"/><circle cx="1240" cy="392" r="4" opacity=".4"/><circle cx="768" cy="402" r="4" opacity=".35"/><circle cx="560" cy="58" r="3" opacity=".4"/><circle cx="790" cy="62" r="3" opacity=".4"/><circle cx="1100" cy="34" r="3" opacity=".4"/>
+</g>
+<path d="M620 640 Q800 566 1000 572 T1280 560 V640Z" fill="#eef3f1"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="70" y="98" fill="#f4c430" font-size="32" font-weight="800">Gráficos interactivos con Fabric</text>
+<text x="67" y="206" fill="#fff" font-size="76" font-weight="900">DE LOS DATOS</text>
+<text x="67" y="290" fill="#f4c430" font-size="76" font-weight="900">A LA ACCIÓN</text>
+<text x="70" y="352" fill="#dcebe3" font-size="27">Pregunta en Copilot y explora la respuesta</text>
+<text x="70" y="387" fill="#dcebe3" font-size="27">en un gráfico, sin salir de la conversación</text>
+<rect x="70" y="421" width="526" height="50" rx="12" fill="#0f4a34" stroke="#4fa581"/>
+<text x="90" y="454" fill="#bfe8d3" font-size="22">Data Agents · MCP Apps · Microsoft 365 Copilot</text>
+<text x="70" y="547" fill="#fff" font-size="26" font-weight="600">Fabric Christmas Presents 2026</text>
+<text x="70" y="585" fill="#b5d3c4" font-size="21">David Oliva × Érika Cepeda</text>
+</g>
+<!-- Caja: fondo -->
+<path d="M824 404 H1176 V440 H824Z" fill="#7d0c12"/>
+<!-- Gráfico: ingresos de cada mes de 2025, de data/raw/sales.csv -->
+<g transform="rotate(-3 1000 260)">
+<path d="M852 84 Q852 70 866 70 H1106 L1148 112 V430 H852Z" fill="#fff"/>
+<path d="M1106 70 L1148 112 H1106Z" fill="#c9d9d1"/>
+<text x="876" y="112" fill="#0e5a3e" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Ingresos por mes</text>
+<path d="M876 128 H1124" stroke="#d5e2db" stroke-width="2"/>
+<rect x="878.0" y="276.5" width="15" height="107.5" rx="2" fill="#1b8a5f"/>
+<rect x="898.6" y="258.5" width="15" height="125.5" rx="2" fill="#1b8a5f"/>
+<rect x="919.2" y="252.2" width="15" height="131.8" rx="2" fill="#1b8a5f"/>
+<rect x="939.8" y="250.9" width="15" height="133.1" rx="2" fill="#1b8a5f"/>
+<rect x="960.4" y="257.2" width="15" height="126.8" rx="2" fill="#1b8a5f"/>
+<rect x="981.0" y="239.4" width="15" height="144.6" rx="2" fill="#1b8a5f"/>
+<rect x="1001.6" y="267.3" width="15" height="116.7" rx="2" fill="#1b8a5f"/>
+<rect x="1022.2" y="276.0" width="15" height="108.0" rx="2" fill="#1b8a5f"/>
+<rect x="1042.8" y="213.5" width="15" height="170.5" rx="2" fill="#1b8a5f"/>
+<rect x="1063.4" y="236.6" width="15" height="147.4" rx="2" fill="#1b8a5f"/>
+<rect x="1084.0" y="200.0" width="15" height="184.0" rx="2" fill="#1b8a5f"/>
+<rect x="1104.6" y="152.0" width="15" height="232.0" rx="2" fill="#d91c24"/>
+<path d="M874 385 H1126" stroke="#8fa89b" stroke-width="2"/>
+</g>
+<!-- Caja: frente -->
+<path d="M836 436 H1164 V592 Q1164 604 1152 604 H848 Q836 604 836 592Z" fill="url(#box)"/>
+<rect x="814" y="402" width="372" height="46" rx="8" fill="#d91c24"/>
+<rect x="814" y="440" width="372" height="8" fill="#7d0c12" opacity=".35"/>
+<rect x="974" y="402" width="52" height="202" fill="url(#gold)"/>
+<g fill="url(#gold)" stroke="#b98a0c" stroke-width="2">
+<path d="M1000 424 Q930 372 914 410 Q908 446 1000 424Z"/><path d="M1000 424 Q1070 372 1086 410 Q1092 446 1000 424Z"/>
+<circle cx="1000" cy="422" r="15"/>
+</g>
+</svg>
