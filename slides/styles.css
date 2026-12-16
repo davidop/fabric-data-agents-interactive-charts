@@ -261,7 +261,7 @@ html.reveal-print .reveal .slides section[id]{padding:84px 72px 64px!important;w
 .matrix .ours th,.matrix .ours td{background:#fbe7a1}
 .matrix td i{display:inline-grid;place-content:center;width:28px;height:28px;border-radius:50%;margin-right:9px;font:700 17px/1 "Segoe UI Symbol",sans-serif;color:#fff}
 .matrix .yes i{background:#1b7a54}.matrix .no i{background:#b3141b}.matrix .ask i{background:#132a20}.matrix .pre i{background:#7a5600}
-.matrix .yes{color:#14603f}.matrix .no{color:#b3141b}.matrix .pre{color:#6b4b00}.matrix .na{color:#5c7368;font-weight:400}
+.matrix .yes{color:#14603f}.matrix .no{color:#b3141b}.matrix .pre{color:#6b4b00}.matrix .na{color:var(--soft);font-weight:400}
 .matrix .na i{display:none}
 .source{font-size:19px;color:var(--soft);line-height:1.4}
 
