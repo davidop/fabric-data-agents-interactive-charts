@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_ventas",
+    "description": "Medidas de ventas de Contoso Retail en Direct Lake."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6419aa03-d9f5-43df-a80e-097e87a1ed5c"
+  }
+}

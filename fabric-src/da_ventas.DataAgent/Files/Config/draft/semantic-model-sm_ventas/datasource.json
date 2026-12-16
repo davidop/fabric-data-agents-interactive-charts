@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "6419aa03-d9f5-43df-a80e-097e87a1ed5c",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "displayName": "sm_ventas",
+  "type": "semantic_model",
+  "userDescription": "Ventas de Contoso Retail en 2025 por mes, región y producto.",
+  "elements": [
+    {
+      "display_name": "Ventas",
+      "type": "semantic_model.table",
+      "is_selected": true,
+      "description": "Ventas de 2025. Una fila por línea de venta.",
+      "children": [
+        {
+          "display_name": "Ingresos",
+          "type": "semantic_model.measure",
+          "description": "Ingresos totales en euros."
+        },
+        {
+          "display_name": "Coste",
+          "type": "semantic_model.measure",
+          "description": "Coste total en euros."
+        },
+        {
+          "display_name": "Margen",
+          "type": "semantic_model.measure",
+          "description": "Ingresos menos coste, en euros."
+        },
+        {
+          "display_name": "Margen %",
+          "type": "semantic_model.measure",
+          "description": "Margen total entre ingresos totales, de 0 a 1."
+        },
+        {
+          "display_name": "Cantidad",
+          "type": "semantic_model.column",
+          "description": "Unidades vendidas.",
+          "data_type": "int64"
+        },
+        {
+          "display_name": "PrecioUnitario",
+          "type": "semantic_model.column",
+          "description": "Precio de venta por unidad en euros.",
+          "data_type": "double"
+        }
+      ]
+    },
+    {
+      "display_name": "Fecha",
+      "type": "semantic_model.table",
+      "is_selected": true,
+      "description": "Calendario diario de 2025.",
+      "children": [
+        {
+          "display_name": "Fecha",
+          "type": "semantic_model.column",
+          "description": "Día del calendario.",
+          "data_type": "dateTime"
+        },
+        {
+          "display_name": "Año",
+          "type": "semantic_model.column",
+          "description": "Año natural.",
+          "data_type": "int64"
+        },
+        {
+          "display_name": "Trimestre",
+          "type": "semantic_model.column",
+          "description": "Trimestre con formato AAAA-Tn.",
+          "data_type": "string"
+        },
+        {
+          "display_name": "Mes",
+          "type": "semantic_model.column",
+          "description": "Mes con formato AAAA-MM.",
+          "data_type": "string"
+        }
+      ]
+    },
+    {
+      "display_name": "Producto",
+      "type": "semantic_model.table",
+      "is_selected": true,
+      "description": "Catálogo de productos.",
+      "children": [
+        {
+          "display_name": "Producto",
+          "type": "semantic_model.column",
+          "description": "Nombre del producto.",
+          "data_type": "string"
+        },
+        {
+          "display_name": "CosteUnitario",
+          "type": "semantic_model.column",
+          "description": "Coste por unidad en euros.",
+          "data_type": "double"
+        }
+      ]
+    },
+    {
+      "display_name": "Región",
+      "type": "semantic_model.table",
+      "is_selected": true,
+      "description": "Regiones de venta.",
+      "children": [
+        {
+          "display_name": "Región",
+          "type": "semantic_model.column",
+          "description": "Nombre de la región.",
+          "data_type": "string"
+        }
+      ]
+    }
+  ]
+}

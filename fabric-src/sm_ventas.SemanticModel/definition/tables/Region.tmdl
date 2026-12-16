@@ -1,0 +1,23 @@
+/// Regiones de venta.
+table Región
+
+	/// Clave de la región.
+	column IdRegion
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: IdRegion
+
+	/// Región de venta: Madrid, Cataluña, Andalucía o País Vasco.
+	column Región
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition dim_region = entity
+		mode: directLake
+		source
+			entityName: dim_region
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_ventas'

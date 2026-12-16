@@ -1,0 +1,1591 @@
+IdVenta,Fecha,Region,Producto,Cantidad,PrecioUnitario
+1,2025-01-01,Cataluña,Teclado,3,51.08
+2,2025-01-01,País Vasco,Ratón,1,26.20
+3,2025-01-01,País Vasco,Ratón,5,26.57
+4,2025-01-02,Cataluña,Teclado,5,51.63
+5,2025-01-02,Cataluña,Ratón,6,24.49
+6,2025-01-02,Andalucía,Portátil,1,744.47
+7,2025-01-03,Cataluña,Ratón,7,24.93
+8,2025-01-03,Andalucía,Teclado,4,49.17
+9,2025-01-03,País Vasco,Teclado,1,53.66
+10,2025-01-04,Madrid,Teclado,4,51.92
+11,2025-01-04,Madrid,Ratón,8,25.11
+12,2025-01-04,Cataluña,Portátil,2,758.15
+13,2025-01-04,Cataluña,Ratón,7,25.50
+14,2025-01-04,País Vasco,Portátil,2,798.98
+15,2025-01-04,País Vasco,Monitor,3,204.76
+16,2025-01-05,Madrid,Monitor,3,203.47
+17,2025-01-05,Madrid,Auriculares,4,89.06
+18,2025-01-05,País Vasco,Portátil,1,802.98
+19,2025-01-06,Andalucía,Portátil,1,740.88
+20,2025-01-06,Andalucía,Teclado,3,49.47
+21,2025-01-07,Madrid,Monitor,2,199.88
+22,2025-01-07,Madrid,Auriculares,3,87.67
+23,2025-01-07,Cataluña,Monitor,1,195.93
+24,2025-01-07,Cataluña,Ratón,7,24.92
+25,2025-01-11,Cataluña,Portátil,2,761.22
+26,2025-01-11,Cataluña,Auriculares,4,85.40
+27,2025-01-11,País Vasco,Teclado,2,53.59
+28,2025-01-11,País Vasco,Auriculares,2,87.42
+29,2025-01-12,Cataluña,Monitor,1,193.25
+30,2025-01-12,Andalucía,Teclado,2,49.43
+31,2025-01-12,Andalucía,Auriculares,2,80.34
+32,2025-01-13,Madrid,Teclado,5,51.03
+33,2025-01-13,Madrid,Auriculares,4,85.91
+34,2025-01-13,Cataluña,Ratón,3,24.93
+35,2025-01-14,Madrid,Teclado,1,52.24
+36,2025-01-14,Madrid,Teclado,5,52.49
+37,2025-01-14,Madrid,Ratón,8,25.27
+38,2025-01-14,Andalucía,Monitor,3,191.08
+39,2025-01-14,País Vasco,Auriculares,1,88.73
+40,2025-01-15,Cataluña,Portátil,2,766.21
+41,2025-01-15,Cataluña,Monitor,3,200.68
+42,2025-01-15,Cataluña,Auriculares,3,84.42
+43,2025-01-15,Andalucía,Teclado,1,48.92
+44,2025-01-15,País Vasco,Auriculares,1,89.83
+45,2025-01-16,Madrid,Ratón,1,25.03
+46,2025-01-16,Cataluña,Teclado,5,50.63
+47,2025-01-16,Cataluña,Auriculares,3,87.02
+48,2025-01-16,Cataluña,Auriculares,4,83.50
+49,2025-01-16,Andalucía,Teclado,4,49.53
+50,2025-01-17,Madrid,Portátil,1,804.82
+51,2025-01-17,Cataluña,Auriculares,2,86.51
+52,2025-01-17,Andalucía,Monitor,1,193.47
+53,2025-01-17,Andalucía,Monitor,1,187.46
+54,2025-01-17,Andalucía,Ratón,5,24.04
+55,2025-01-18,Madrid,Portátil,2,780.93
+56,2025-01-18,Madrid,Monitor,2,205.28
+57,2025-01-18,Cataluña,Portátil,1,762.07
+58,2025-01-19,Madrid,Portátil,2,782.09
+59,2025-01-19,Madrid,Monitor,2,199.65
+60,2025-01-19,Madrid,Teclado,5,52.16
+61,2025-01-19,Cataluña,Teclado,4,50.35
+62,2025-01-19,Andalucía,Auriculares,2,81.95
+63,2025-01-19,Andalucía,Auriculares,3,81.89
+64,2025-01-19,País Vasco,Monitor,1,207.81
+65,2025-01-20,Madrid,Portátil,1,800.47
+66,2025-01-20,Cataluña,Teclado,6,51.61
+67,2025-01-21,Madrid,Auriculares,4,86.93
+68,2025-01-21,Cataluña,Monitor,2,192.91
+69,2025-01-21,Andalucía,Ratón,6,23.63
+70,2025-01-22,Madrid,Auriculares,3,86.88
+71,2025-01-22,Cataluña,Teclado,6,49.66
+72,2025-01-22,Andalucía,Portátil,1,742.64
+73,2025-01-22,Andalucía,Monitor,1,190.22
+74,2025-01-22,Andalucía,Auriculares,2,82.76
+75,2025-01-22,País Vasco,Portátil,1,820.92
+76,2025-01-22,País Vasco,Ratón,6,26.54
+77,2025-01-23,Madrid,Teclado,3,53.04
+78,2025-01-23,Madrid,Ratón,5,25.32
+79,2025-01-23,Andalucía,Auriculares,3,83.72
+80,2025-01-24,Madrid,Monitor,3,198.72
+81,2025-01-24,Madrid,Monitor,2,200.26
+82,2025-01-24,País Vasco,Monitor,1,203.73
+83,2025-01-25,Madrid,Teclado,5,51.90
+84,2025-01-25,Madrid,Ratón,3,25.43
+85,2025-01-25,Andalucía,Portátil,1,747.90
+86,2025-01-26,Cataluña,Portátil,2,766.33
+87,2025-01-26,Cataluña,Auriculares,2,84.86
+88,2025-01-26,Andalucía,Ratón,3,24.18
+89,2025-01-27,Madrid,Portátil,1,805.12
+90,2025-01-27,Madrid,Portátil,2,792.93
+91,2025-01-27,Madrid,Auriculares,3,88.30
+92,2025-01-27,Cataluña,Portátil,2,756.34
+93,2025-01-27,Cataluña,Monitor,1,196.51
+94,2025-01-28,Cataluña,Monitor,2,199.74
+95,2025-01-28,Andalucía,Monitor,1,193.18
+96,2025-01-28,Andalucía,Ratón,4,23.70
+97,2025-01-29,Madrid,Portátil,2,777.31
+98,2025-01-29,Madrid,Ratón,4,25.93
+99,2025-01-29,País Vasco,Teclado,3,53.31
+100,2025-01-30,Madrid,Monitor,2,203.80
+101,2025-01-30,Madrid,Auriculares,4,85.92
+102,2025-01-30,Cataluña,Monitor,1,200.18
+103,2025-01-30,Cataluña,Ratón,3,24.74
+104,2025-01-30,Cataluña,Ratón,5,24.61
+105,2025-01-30,Cataluña,Auriculares,1,84.56
+106,2025-01-30,Andalucía,Portátil,1,740.84
+107,2025-01-31,Madrid,Ratón,2,25.15
+108,2025-01-31,Cataluña,Portátil,1,774.83
+109,2025-01-31,Cataluña,Teclado,2,50.29
+110,2025-01-31,Andalucía,Ratón,2,24.38
+111,2025-02-01,Madrid,Portátil,2,859.96
+112,2025-02-01,Cataluña,Portátil,2,857.51
+113,2025-02-01,Cataluña,Portátil,1,827.12
+114,2025-02-01,Cataluña,Ratón,3,27.00
+115,2025-02-02,Madrid,Monitor,3,222.61
+116,2025-02-02,Madrid,Monitor,1,223.30
+117,2025-02-02,Cataluña,Monitor,2,217.03
+118,2025-02-03,Cataluña,Ratón,6,26.86
+119,2025-02-03,Andalucía,Portátil,2,833.59
+120,2025-02-03,País Vasco,Auriculares,4,96.21
+121,2025-02-04,Cataluña,Ratón,1,27.81
+122,2025-02-04,Cataluña,Auriculares,2,91.44
+123,2025-02-04,País Vasco,Ratón,3,28.11
+124,2025-02-05,Madrid,Monitor,2,220.53
+125,2025-02-05,Cataluña,Ratón,3,27.47
+126,2025-02-05,Andalucía,Ratón,2,26.70
+127,2025-02-06,Madrid,Monitor,3,215.29
+128,2025-02-06,Madrid,Teclado,5,55.99
+129,2025-02-06,Cataluña,Teclado,3,54.78
+130,2025-02-07,País Vasco,Teclado,5,57.69
+131,2025-02-08,Madrid,Teclado,1,55.96
+132,2025-02-08,Madrid,Ratón,8,27.69
+133,2025-02-08,Madrid,Ratón,3,28.35
+134,2025-02-08,Cataluña,Auriculares,2,92.67
+135,2025-02-08,País Vasco,Ratón,8,28.62
+136,2025-02-09,Madrid,Auriculares,3,94.80
+137,2025-02-09,Cataluña,Monitor,2,216.78
+138,2025-02-09,Andalucía,Portátil,1,808.09
+139,2025-02-09,País Vasco,Auriculares,4,98.57
+140,2025-02-10,Madrid,Portátil,2,849.43
+141,2025-02-10,Madrid,Monitor,1,215.50
+142,2025-02-10,Cataluña,Teclado,3,55.94
+143,2025-02-11,Madrid,Teclado,2,56.83
+144,2025-02-11,Cataluña,Auriculares,4,94.62
+145,2025-02-11,Andalucía,Teclado,1,53.85
+146,2025-02-11,Andalucía,Ratón,7,26.33
+147,2025-02-12,Madrid,Auriculares,2,94.22
+148,2025-02-12,Madrid,Auriculares,3,93.61
+149,2025-02-12,Cataluña,Portátil,2,860.01
+150,2025-02-12,Cataluña,Ratón,3,26.75
+151,2025-02-12,Cataluña,Auriculares,4,92.48
+152,2025-02-12,Andalucía,Portátil,1,803.07
+153,2025-02-12,Andalucía,Monitor,2,206.02
+154,2025-02-12,País Vasco,Teclado,1,57.53
+155,2025-02-13,Madrid,Monitor,1,220.62
+156,2025-02-13,Madrid,Teclado,3,56.21
+157,2025-02-13,Cataluña,Teclado,2,56.32
+158,2025-02-13,Andalucía,Monitor,2,205.12
+159,2025-02-13,Andalucía,Ratón,1,26.24
+160,2025-02-13,Andalucía,Auriculares,2,91.83
+161,2025-02-14,Madrid,Portátil,2,870.34
+162,2025-02-14,Andalucía,Portátil,2,830.02
+163,2025-02-15,Madrid,Auriculares,4,95.20
+164,2025-02-15,Andalucía,Teclado,6,54.37
+165,2025-02-16,País Vasco,Portátil,2,868.39
+166,2025-02-17,Madrid,Ratón,6,28.02
+167,2025-02-17,Cataluña,Monitor,3,216.35
+168,2025-02-17,Cataluña,Monitor,1,213.78
+169,2025-02-17,País Vasco,Teclado,3,57.13
+170,2025-02-18,Madrid,Teclado,4,57.78
+171,2025-02-18,Madrid,Ratón,1,27.45
+172,2025-02-18,Cataluña,Ratón,3,27.49
+173,2025-02-18,Andalucía,Ratón,5,26.66
+174,2025-02-18,Andalucía,Auriculares,3,92.03
+175,2025-02-19,Madrid,Ratón,2,27.32
+176,2025-02-19,Cataluña,Teclado,6,56.54
+177,2025-02-19,Andalucía,Teclado,4,52.91
+178,2025-02-19,Andalucía,Ratón,8,26.66
+179,2025-02-19,País Vasco,Portátil,2,894.30
+180,2025-02-20,Madrid,Monitor,3,219.63
+181,2025-02-20,Cataluña,Auriculares,3,93.53
+182,2025-02-21,Madrid,Auriculares,4,96.28
+183,2025-02-21,Cataluña,Portátil,1,834.44
+184,2025-02-21,Cataluña,Teclado,1,54.34
+185,2025-02-21,Cataluña,Teclado,4,54.64
+186,2025-02-21,Andalucía,Auriculares,3,90.39
+187,2025-02-22,Madrid,Teclado,2,55.99
+188,2025-02-22,Madrid,Auriculares,3,93.47
+189,2025-02-22,Andalucía,Portátil,2,806.27
+190,2025-02-22,Andalucía,Auriculares,4,90.74
+191,2025-02-22,País Vasco,Monitor,2,223.17
+192,2025-02-22,País Vasco,Ratón,3,28.76
+193,2025-02-22,País Vasco,Auriculares,2,96.18
+194,2025-02-23,Madrid,Portátil,2,878.95
+195,2025-02-23,Madrid,Teclado,5,57.75
+196,2025-02-23,Cataluña,Monitor,3,212.06
+197,2025-02-23,Andalucía,Monitor,2,210.95
+198,2025-02-24,Cataluña,Portátil,1,858.08
+199,2025-02-24,Cataluña,Monitor,2,219.06
+200,2025-02-24,Andalucía,Monitor,3,210.01
+201,2025-02-24,Andalucía,Teclado,2,53.53
+202,2025-02-25,Madrid,Portátil,1,870.61
+203,2025-02-25,País Vasco,Monitor,1,228.89
+204,2025-02-25,País Vasco,Monitor,1,226.01
+205,2025-02-26,Andalucía,Monitor,2,211.35
+206,2025-02-26,País Vasco,Portátil,2,869.05
+207,2025-02-27,Madrid,Portátil,2,867.03
+208,2025-02-27,Madrid,Ratón,5,27.67
+209,2025-02-27,Madrid,Ratón,1,28.35
+210,2025-02-27,Cataluña,Portátil,2,833.78
+211,2025-02-27,Cataluña,Auriculares,1,94.61
+212,2025-02-27,Andalucía,Teclado,4,54.11
+213,2025-02-28,Madrid,Portátil,2,856.33
+214,2025-02-28,Madrid,Auriculares,4,93.35
+215,2025-02-28,Andalucía,Auriculares,2,88.47
+216,2025-03-01,Cataluña,Portátil,1,851.22
+217,2025-03-01,País Vasco,Ratón,5,28.68
+218,2025-03-02,Madrid,Portátil,2,850.85
+219,2025-03-02,Madrid,Monitor,2,222.42
+220,2025-03-02,Cataluña,Portátil,1,846.11
+221,2025-03-02,Cataluña,Auriculares,1,94.72
+222,2025-03-02,Andalucía,Monitor,3,212.80
+223,2025-03-02,País Vasco,Teclado,2,57.51
+224,2025-03-02,País Vasco,Ratón,8,28.28
+225,2025-03-02,País Vasco,Auriculares,3,97.04
+226,2025-03-03,Madrid,Auriculares,4,93.50
+227,2025-03-03,Cataluña,Teclado,2,55.21
+228,2025-03-03,País Vasco,Auriculares,2,95.34
+229,2025-03-04,Cataluña,Teclado,1,54.90
+230,2025-03-04,Cataluña,Teclado,2,55.02
+231,2025-03-04,Andalucía,Auriculares,3,88.30
+232,2025-03-05,Madrid,Ratón,1,27.57
+233,2025-03-05,Cataluña,Portátil,1,830.67
+234,2025-03-05,Cataluña,Teclado,6,56.57
+235,2025-03-05,Cataluña,Ratón,2,27.27
+236,2025-03-06,Madrid,Teclado,1,57.02
+237,2025-03-06,Madrid,Auriculares,2,96.51
+238,2025-03-06,Cataluña,Monitor,1,212.21
+239,2025-03-06,Cataluña,Monitor,3,217.89
+240,2025-03-06,País Vasco,Monitor,1,228.23
+241,2025-03-06,País Vasco,Ratón,2,28.66
+242,2025-03-07,Madrid,Ratón,5,28.27
+243,2025-03-07,Andalucía,Ratón,7,26.39
+244,2025-03-08,Madrid,Teclado,2,57.75
+245,2025-03-08,País Vasco,Portátil,1,863.89
+246,2025-03-09,Madrid,Monitor,3,222.60
+247,2025-03-10,Madrid,Auriculares,2,95.91
+248,2025-03-10,Cataluña,Auriculares,1,91.82
+249,2025-03-10,Andalucía,Monitor,2,206.40
+250,2025-03-10,Andalucía,Ratón,4,26.06
+251,2025-03-11,Madrid,Portátil,2,857.36
+252,2025-03-11,Madrid,Teclado,6,57.05
+253,2025-03-11,Andalucía,Portátil,1,830.56
+254,2025-03-11,Andalucía,Ratón,5,25.97
+255,2025-03-12,Cataluña,Ratón,7,27.51
+256,2025-03-12,Cataluña,Auriculares,1,93.21
+257,2025-03-13,Madrid,Monitor,2,216.71
+258,2025-03-13,Madrid,Teclado,6,56.59
+259,2025-03-13,Andalucía,Portátil,1,835.11
+260,2025-03-13,Andalucía,Teclado,2,53.24
+261,2025-03-13,País Vasco,Auriculares,4,98.10
+262,2025-03-14,Madrid,Auriculares,4,94.33
+263,2025-03-14,Cataluña,Portátil,1,838.57
+264,2025-03-14,Cataluña,Portátil,1,847.83
+265,2025-03-14,Cataluña,Monitor,3,210.75
+266,2025-03-14,Cataluña,Teclado,2,56.16
+267,2025-03-14,País Vasco,Portátil,2,870.05
+268,2025-03-15,Cataluña,Monitor,3,214.08
+269,2025-03-15,Cataluña,Ratón,7,26.72
+270,2025-03-15,Cataluña,Auriculares,1,92.95
+271,2025-03-15,Andalucía,Teclado,2,53.46
+272,2025-03-15,Andalucía,Auriculares,4,89.87
+273,2025-03-16,Madrid,Portátil,2,876.23
+274,2025-03-16,Andalucía,Teclado,2,53.88
+275,2025-03-16,Andalucía,Ratón,1,26.28
+276,2025-03-16,País Vasco,Ratón,1,28.25
+277,2025-03-17,Madrid,Monitor,3,218.51
+278,2025-03-17,Madrid,Monitor,3,216.61
+279,2025-03-17,Madrid,Auriculares,3,95.83
+280,2025-03-17,Cataluña,Ratón,8,27.83
+281,2025-03-17,Andalucía,Ratón,8,26.12
+282,2025-03-17,País Vasco,Auriculares,2,96.83
+283,2025-03-18,Madrid,Portátil,1,879.42
+284,2025-03-18,Madrid,Ratón,3,28.24
+285,2025-03-18,Cataluña,Ratón,4,26.92
+286,2025-03-18,Andalucía,Portátil,1,814.01
+287,2025-03-18,País Vasco,Monitor,1,221.64
+288,2025-03-18,País Vasco,Teclado,6,56.88
+289,2025-03-19,Cataluña,Auriculares,1,92.63
+290,2025-03-19,Andalucía,Teclado,4,53.06
+291,2025-03-19,Andalucía,Auriculares,1,88.88
+292,2025-03-20,Madrid,Portátil,2,868.53
+293,2025-03-20,Madrid,Monitor,1,215.43
+294,2025-03-20,Madrid,Teclado,2,57.57
+295,2025-03-21,Madrid,Ratón,7,28.00
+296,2025-03-21,Cataluña,Ratón,5,26.80
+297,2025-03-21,Andalucía,Portátil,2,822.18
+298,2025-03-22,Madrid,Ratón,6,28.26
+299,2025-03-22,Cataluña,Teclado,5,55.80
+300,2025-03-22,Cataluña,Auriculares,3,91.35
+301,2025-03-23,Madrid,Ratón,8,27.52
+302,2025-03-23,Andalucía,Monitor,2,210.75
+303,2025-03-24,Madrid,Monitor,3,216.52
+304,2025-03-24,Madrid,Ratón,4,27.80
+305,2025-03-24,Andalucía,Monitor,2,208.20
+306,2025-03-25,Madrid,Portátil,2,871.89
+307,2025-03-25,Madrid,Auriculares,2,94.28
+308,2025-03-25,Andalucía,Monitor,3,204.08
+309,2025-03-25,País Vasco,Portátil,1,897.16
+310,2025-03-26,País Vasco,Portátil,1,869.95
+311,2025-03-27,Cataluña,Ratón,6,26.81
+312,2025-03-27,País Vasco,Monitor,3,227.00
+313,2025-03-28,Madrid,Monitor,2,219.54
+314,2025-03-28,Madrid,Teclado,2,55.49
+315,2025-03-28,Madrid,Teclado,5,56.81
+316,2025-03-28,Madrid,Ratón,1,27.49
+317,2025-03-28,Cataluña,Portátil,2,850.35
+318,2025-03-28,Cataluña,Portátil,1,844.94
+319,2025-03-28,Cataluña,Monitor,2,215.96
+320,2025-03-28,Andalucía,Portátil,2,830.02
+321,2025-03-28,Andalucía,Teclado,3,53.66
+322,2025-03-28,Andalucía,Auriculares,1,89.03
+323,2025-03-28,Andalucía,Auriculares,2,90.67
+324,2025-03-29,Madrid,Portátil,2,871.84
+325,2025-03-30,Madrid,Portátil,2,845.48
+326,2025-03-30,País Vasco,Monitor,2,224.19
+327,2025-03-31,Madrid,Teclado,5,56.03
+328,2025-03-31,Madrid,Auriculares,3,96.47
+329,2025-03-31,Madrid,Auriculares,1,93.41
+330,2025-03-31,Cataluña,Monitor,2,217.78
+331,2025-03-31,Cataluña,Monitor,2,213.38
+332,2025-03-31,Cataluña,Teclado,4,54.52
+333,2025-03-31,Cataluña,Auriculares,1,92.05
+334,2025-03-31,País Vasco,Teclado,6,58.92
+335,2025-03-31,País Vasco,Teclado,5,57.90
+336,2025-04-01,Madrid,Portátil,2,864.19
+337,2025-04-01,País Vasco,Auriculares,3,95.90
+338,2025-04-02,Madrid,Portátil,1,877.87
+339,2025-04-02,País Vasco,Auriculares,1,97.36
+340,2025-04-03,Madrid,Monitor,3,216.96
+341,2025-04-03,Andalucía,Monitor,2,204.94
+342,2025-04-04,Madrid,Ratón,2,27.90
+343,2025-04-04,Madrid,Auriculares,1,93.78
+344,2025-04-04,Cataluña,Portátil,1,857.08
+345,2025-04-04,Cataluña,Auriculares,1,92.88
+346,2025-04-04,Cataluña,Auriculares,4,94.18
+347,2025-04-04,Cataluña,Auriculares,1,91.49
+348,2025-04-04,Andalucía,Teclado,1,54.04
+349,2025-04-04,País Vasco,Teclado,3,58.11
+350,2025-04-05,Madrid,Monitor,3,216.45
+351,2025-04-05,Madrid,Monitor,1,219.38
+352,2025-04-05,Madrid,Ratón,1,28.29
+353,2025-04-05,Cataluña,Monitor,2,213.70
+354,2025-04-05,Andalucía,Monitor,1,206.07
+355,2025-04-06,Madrid,Portátil,1,874.85
+356,2025-04-06,Madrid,Monitor,2,217.10
+357,2025-04-06,Madrid,Ratón,8,27.55
+358,2025-04-06,Cataluña,Ratón,7,26.68
+359,2025-04-06,Andalucía,Portátil,1,823.81
+360,2025-04-06,Andalucía,Ratón,1,26.56
+361,2025-04-07,Cataluña,Ratón,3,27.72
+362,2025-04-08,Cataluña,Teclado,6,54.67
+363,2025-04-08,Andalucía,Portátil,1,832.96
+364,2025-04-08,País Vasco,Monitor,1,221.01
+365,2025-04-09,Madrid,Teclado,2,57.77
+366,2025-04-09,Madrid,Ratón,1,27.95
+367,2025-04-09,Andalucía,Auriculares,1,89.98
+368,2025-04-09,País Vasco,Portátil,2,879.02
+369,2025-04-10,Madrid,Ratón,3,27.71
+370,2025-04-10,Madrid,Ratón,3,27.90
+371,2025-04-10,Cataluña,Portátil,2,840.87
+372,2025-04-10,País Vasco,Monitor,1,220.27
+373,2025-04-10,País Vasco,Auriculares,1,95.58
+374,2025-04-11,Madrid,Portátil,2,862.87
+375,2025-04-11,Madrid,Teclado,6,55.53
+376,2025-04-11,Madrid,Auriculares,4,96.12
+377,2025-04-11,Cataluña,Auriculares,3,93.39
+378,2025-04-11,País Vasco,Monitor,3,225.91
+379,2025-04-11,País Vasco,Auriculares,4,98.54
+380,2025-04-12,Cataluña,Portátil,2,838.10
+381,2025-04-12,Cataluña,Auriculares,1,93.01
+382,2025-04-12,País Vasco,Ratón,5,28.55
+383,2025-04-13,Cataluña,Portátil,1,839.86
+384,2025-04-13,Cataluña,Ratón,6,27.19
+385,2025-04-13,Cataluña,Ratón,8,27.27
+386,2025-04-13,País Vasco,Teclado,6,57.44
+387,2025-04-14,Madrid,Monitor,3,219.86
+388,2025-04-14,Andalucía,Portátil,1,819.49
+389,2025-04-14,Andalucía,Teclado,6,53.91
+390,2025-04-14,Andalucía,Teclado,1,53.63
+391,2025-04-14,País Vasco,Ratón,8,27.99
+392,2025-04-15,Madrid,Teclado,5,57.41
+393,2025-04-15,Madrid,Auriculares,4,93.25
+394,2025-04-15,Andalucía,Monitor,2,212.78
+395,2025-04-15,Andalucía,Teclado,4,53.70
+396,2025-04-15,País Vasco,Teclado,5,58.00
+397,2025-04-17,Madrid,Monitor,2,219.23
+398,2025-04-17,Cataluña,Monitor,2,217.62
+399,2025-04-17,Cataluña,Teclado,2,54.87
+400,2025-04-17,Cataluña,Teclado,4,56.61
+401,2025-04-18,Madrid,Portátil,1,866.15
+402,2025-04-18,Madrid,Teclado,1,57.10
+403,2025-04-18,Cataluña,Teclado,3,55.43
+404,2025-04-18,Cataluña,Teclado,5,55.15
+405,2025-04-18,Andalucía,Portátil,2,804.63
+406,2025-04-18,Andalucía,Monitor,2,204.56
+407,2025-04-19,Madrid,Monitor,3,215.43
+408,2025-04-19,Madrid,Teclado,2,56.46
+409,2025-04-19,País Vasco,Ratón,7,28.32
+410,2025-04-20,Madrid,Portátil,1,865.16
+411,2025-04-20,Madrid,Teclado,6,55.59
+412,2025-04-20,Cataluña,Portátil,2,849.19
+413,2025-04-20,Cataluña,Monitor,1,219.50
+414,2025-04-20,Cataluña,Monitor,2,213.60
+415,2025-04-20,Andalucía,Ratón,5,25.98
+416,2025-04-20,Andalucía,Auriculares,3,89.78
+417,2025-04-20,País Vasco,Monitor,3,220.59
+418,2025-04-21,Madrid,Portátil,1,870.99
+419,2025-04-21,Madrid,Ratón,1,27.98
+420,2025-04-21,Cataluña,Monitor,2,210.80
+421,2025-04-21,Cataluña,Auriculares,1,92.66
+422,2025-04-21,Andalucía,Auriculares,1,90.44
+423,2025-04-21,País Vasco,Teclado,1,56.83
+424,2025-04-22,Madrid,Teclado,5,57.62
+425,2025-04-22,Madrid,Ratón,8,28.31
+426,2025-04-22,Cataluña,Teclado,5,55.97
+427,2025-04-22,Cataluña,Auriculares,2,92.02
+428,2025-04-23,Madrid,Auriculares,3,96.21
+429,2025-04-23,Cataluña,Portátil,2,854.95
+430,2025-04-23,Andalucía,Teclado,5,54.71
+431,2025-04-23,Andalucía,Ratón,4,26.06
+432,2025-04-24,Madrid,Auriculares,4,96.03
+433,2025-04-24,País Vasco,Portátil,2,888.57
+434,2025-04-25,Madrid,Portátil,1,878.35
+435,2025-04-25,Cataluña,Portátil,2,837.42
+436,2025-04-25,Andalucía,Ratón,2,26.55
+437,2025-04-25,País Vasco,Ratón,6,28.58
+438,2025-04-26,Cataluña,Monitor,3,213.08
+439,2025-04-26,Cataluña,Ratón,4,26.85
+440,2025-04-26,Andalucía,Ratón,7,26.67
+441,2025-04-27,Madrid,Monitor,2,217.28
+442,2025-04-27,Madrid,Auriculares,3,94.14
+443,2025-04-27,Cataluña,Teclado,3,55.45
+444,2025-04-27,Andalucía,Portátil,1,812.92
+445,2025-04-27,Andalucía,Auriculares,2,91.14
+446,2025-04-27,País Vasco,Portátil,2,893.14
+447,2025-04-28,Madrid,Auriculares,4,93.81
+448,2025-04-28,Madrid,Auriculares,3,95.16
+449,2025-04-28,Cataluña,Monitor,2,217.09
+450,2025-04-28,Cataluña,Ratón,1,26.84
+451,2025-04-28,Andalucía,Monitor,1,208.91
+452,2025-04-28,Andalucía,Auriculares,3,90.81
+453,2025-04-29,Madrid,Teclado,2,57.55
+454,2025-04-29,Cataluña,Ratón,6,27.39
+455,2025-04-30,País Vasco,Portátil,2,891.52
+456,2025-05-01,Cataluña,Monitor,1,211.26
+457,2025-05-01,Cataluña,Auriculares,1,91.26
+458,2025-05-02,Madrid,Monitor,1,217.82
+459,2025-05-02,Madrid,Monitor,2,222.68
+460,2025-05-02,Cataluña,Monitor,1,211.50
+461,2025-05-02,Cataluña,Teclado,3,55.19
+462,2025-05-02,Cataluña,Ratón,6,27.04
+463,2025-05-02,Cataluña,Ratón,8,27.09
+464,2025-05-02,Andalucía,Auriculares,2,91.60
+465,2025-05-02,País Vasco,Teclado,1,59.00
+466,2025-05-02,País Vasco,Teclado,6,56.69
+467,2025-05-02,País Vasco,Ratón,1,28.98
+468,2025-05-02,País Vasco,Auriculares,2,97.52
+469,2025-05-03,Madrid,Ratón,6,27.88
+470,2025-05-03,Madrid,Ratón,1,27.97
+471,2025-05-03,Madrid,Ratón,5,28.03
+472,2025-05-04,Madrid,Portátil,2,870.62
+473,2025-05-04,Madrid,Ratón,4,28.38
+474,2025-05-04,Madrid,Auriculares,1,94.89
+475,2025-05-04,Cataluña,Portátil,2,855.57
+476,2025-05-04,País Vasco,Ratón,8,28.31
+477,2025-05-05,Madrid,Teclado,1,56.32
+478,2025-05-05,Madrid,Ratón,4,27.81
+479,2025-05-05,Cataluña,Portátil,2,830.06
+480,2025-05-05,País Vasco,Monitor,2,221.98
+481,2025-05-05,País Vasco,Teclado,1,58.26
+482,2025-05-06,Madrid,Portátil,1,878.22
+483,2025-05-06,Andalucía,Teclado,1,53.12
+484,2025-05-07,Madrid,Portátil,1,880.94
+485,2025-05-07,Madrid,Auriculares,3,96.34
+486,2025-05-07,Cataluña,Teclado,1,54.32
+487,2025-05-07,Cataluña,Ratón,5,26.83
+488,2025-05-07,Cataluña,Auriculares,4,93.94
+489,2025-05-07,Andalucía,Portátil,1,816.07
+490,2025-05-07,País Vasco,Ratón,3,28.11
+491,2025-05-08,Madrid,Ratón,4,28.10
+492,2025-05-08,Cataluña,Auriculares,2,94.08
+493,2025-05-08,Andalucía,Monitor,3,204.01
+494,2025-05-08,Andalucía,Teclado,6,53.78
+495,2025-05-08,País Vasco,Ratón,1,28.43
+496,2025-05-09,Madrid,Monitor,3,221.57
+497,2025-05-09,Cataluña,Auriculares,1,91.25
+498,2025-05-09,Andalucía,Monitor,2,204.20
+499,2025-05-09,Andalucía,Ratón,5,26.92
+500,2025-05-09,País Vasco,Portátil,2,864.87
+501,2025-05-09,País Vasco,Portátil,2,878.66
+502,2025-05-10,Madrid,Portátil,2,871.61
+503,2025-05-10,Cataluña,Portátil,1,840.63
+504,2025-05-10,País Vasco,Portátil,1,898.51
+505,2025-05-11,Cataluña,Monitor,2,219.18
+506,2025-05-11,Cataluña,Teclado,1,55.16
+507,2025-05-11,Andalucía,Auriculares,3,91.09
+508,2025-05-12,Madrid,Monitor,3,220.67
+509,2025-05-12,Cataluña,Portátil,1,827.47
+510,2025-05-13,Madrid,Auriculares,3,94.31
+511,2025-05-13,Andalucía,Portátil,1,823.44
+512,2025-05-13,País Vasco,Monitor,1,221.64
+513,2025-05-13,País Vasco,Monitor,3,223.34
+514,2025-05-14,Madrid,Teclado,2,55.94
+515,2025-05-14,Cataluña,Monitor,1,217.17
+516,2025-05-14,Andalucía,Auriculares,1,89.12
+517,2025-05-15,Madrid,Auriculares,3,94.29
+518,2025-05-15,Andalucía,Ratón,8,26.25
+519,2025-05-16,Madrid,Teclado,4,56.85
+520,2025-05-16,Madrid,Auriculares,3,94.69
+521,2025-05-16,Madrid,Auriculares,1,93.31
+522,2025-05-16,Cataluña,Portátil,1,837.19
+523,2025-05-17,Cataluña,Teclado,4,56.04
+524,2025-05-17,Cataluña,Ratón,6,27.20
+525,2025-05-17,Cataluña,Auriculares,4,94.89
+526,2025-05-17,País Vasco,Portátil,1,888.99
+527,2025-05-17,País Vasco,Auriculares,4,98.86
+528,2025-05-17,País Vasco,Auriculares,1,97.22
+529,2025-05-18,Madrid,Teclado,2,55.62
+530,2025-05-18,Cataluña,Teclado,6,55.03
+531,2025-05-18,Cataluña,Ratón,2,26.91
+532,2025-05-19,Cataluña,Teclado,6,54.65
+533,2025-05-19,Andalucía,Monitor,3,206.21
+534,2025-05-20,Madrid,Portátil,1,877.31
+535,2025-05-20,Cataluña,Portátil,1,830.34
+536,2025-05-20,Andalucía,Monitor,3,204.96
+537,2025-05-21,Cataluña,Monitor,1,211.81
+538,2025-05-21,Andalucía,Ratón,1,26.16
+539,2025-05-22,Madrid,Ratón,2,27.99
+540,2025-05-22,Cataluña,Teclado,4,55.48
+541,2025-05-22,Cataluña,Auriculares,4,94.46
+542,2025-05-22,Andalucía,Auriculares,3,91.60
+543,2025-05-23,Madrid,Portátil,1,872.77
+544,2025-05-23,Madrid,Teclado,1,56.39
+545,2025-05-23,Cataluña,Auriculares,3,93.44
+546,2025-05-23,Andalucía,Portátil,2,806.78
+547,2025-05-24,Madrid,Teclado,4,57.18
+548,2025-05-24,Andalucía,Teclado,3,52.78
+549,2025-05-24,País Vasco,Teclado,5,57.37
+550,2025-05-25,Madrid,Monitor,2,217.68
+551,2025-05-25,Madrid,Teclado,1,57.14
+552,2025-05-25,Madrid,Ratón,5,28.05
+553,2025-05-25,Madrid,Auriculares,2,96.26
+554,2025-05-25,Andalucía,Portátil,2,829.62
+555,2025-05-26,Madrid,Portátil,1,848.37
+556,2025-05-26,Madrid,Monitor,2,218.22
+557,2025-05-26,Andalucía,Ratón,2,26.58
+558,2025-05-27,Madrid,Monitor,3,220.38
+559,2025-05-27,Cataluña,Monitor,2,210.98
+560,2025-05-27,Andalucía,Portátil,2,825.78
+561,2025-05-28,Madrid,Monitor,3,215.27
+562,2025-05-28,Madrid,Auriculares,2,93.91
+563,2025-05-28,Andalucía,Monitor,2,209.34
+564,2025-05-28,Andalucía,Teclado,2,53.57
+565,2025-05-29,Cataluña,Portátil,1,846.70
+566,2025-05-29,Cataluña,Ratón,1,27.10
+567,2025-05-29,Andalucía,Ratón,8,26.65
+568,2025-05-29,Andalucía,Auriculares,4,89.06
+569,2025-05-30,Madrid,Portátil,2,855.53
+570,2025-05-30,Cataluña,Ratón,1,27.34
+571,2025-05-30,Andalucía,Teclado,3,53.04
+572,2025-05-31,Madrid,Teclado,5,57.66
+573,2025-05-31,Cataluña,Monitor,3,217.10
+574,2025-05-31,País Vasco,Monitor,1,227.36
+575,2025-05-31,País Vasco,Auriculares,4,95.45
+576,2025-06-01,Madrid,Portátil,1,878.01
+577,2025-06-01,Madrid,Auriculares,3,94.52
+578,2025-06-01,Cataluña,Auriculares,1,91.16
+579,2025-06-01,Andalucía,Monitor,3,211.91
+580,2025-06-01,Andalucía,Teclado,3,54.19
+581,2025-06-01,País Vasco,Monitor,3,224.74
+582,2025-06-01,País Vasco,Auriculares,1,98.65
+583,2025-06-01,País Vasco,Auriculares,1,97.39
+584,2025-06-02,Madrid,Portátil,2,846.95
+585,2025-06-02,Madrid,Monitor,3,220.58
+586,2025-06-02,Madrid,Teclado,2,57.36
+587,2025-06-02,Cataluña,Portátil,1,861.45
+588,2025-06-02,Cataluña,Auriculares,2,93.51
+589,2025-06-02,Andalucía,Auriculares,3,90.47
+590,2025-06-02,Andalucía,Auriculares,3,90.52
+591,2025-06-02,País Vasco,Portátil,2,878.47
+592,2025-06-03,Madrid,Monitor,1,216.05
+593,2025-06-03,Madrid,Ratón,3,27.78
+594,2025-06-04,Madrid,Teclado,3,56.61
+595,2025-06-04,Madrid,Teclado,2,56.50
+596,2025-06-04,Madrid,Ratón,7,27.47
+597,2025-06-04,Cataluña,Portátil,2,862.65
+598,2025-06-04,Cataluña,Monitor,1,216.15
+599,2025-06-05,Madrid,Auriculares,2,95.45
+600,2025-06-05,Cataluña,Portátil,2,836.08
+601,2025-06-05,Cataluña,Teclado,2,56.59
+602,2025-06-05,Andalucía,Ratón,5,26.64
+603,2025-06-06,Madrid,Auriculares,2,96.48
+604,2025-06-06,Andalucía,Monitor,1,211.77
+605,2025-06-06,Andalucía,Teclado,3,54.15
+606,2025-06-06,Andalucía,Ratón,8,26.23
+607,2025-06-06,País Vasco,Ratón,3,28.34
+608,2025-06-07,Madrid,Portátil,1,880.82
+609,2025-06-07,Madrid,Ratón,5,27.75
+610,2025-06-07,Cataluña,Ratón,6,27.80
+611,2025-06-07,Cataluña,Auriculares,1,93.75
+612,2025-06-07,Andalucía,Portátil,2,807.02
+613,2025-06-07,Andalucía,Monitor,3,211.75
+614,2025-06-08,Madrid,Portátil,2,870.03
+615,2025-06-08,Madrid,Auriculares,4,95.53
+616,2025-06-08,Cataluña,Portátil,1,833.54
+617,2025-06-08,Cataluña,Teclado,2,56.16
+618,2025-06-09,Andalucía,Portátil,1,814.45
+619,2025-06-10,Madrid,Portátil,1,846.87
+620,2025-06-10,Madrid,Auriculares,2,94.23
+621,2025-06-10,Andalucía,Auriculares,4,90.72
+622,2025-06-10,País Vasco,Monitor,2,226.42
+623,2025-06-10,País Vasco,Monitor,1,221.41
+624,2025-06-11,Madrid,Monitor,2,219.91
+625,2025-06-11,Cataluña,Auriculares,3,94.75
+626,2025-06-11,País Vasco,Auriculares,2,97.38
+627,2025-06-12,Andalucía,Portátil,1,830.87
+628,2025-06-12,Andalucía,Portátil,1,830.44
+629,2025-06-12,Andalucía,Monitor,1,205.40
+630,2025-06-13,Madrid,Ratón,4,28.35
+631,2025-06-13,Cataluña,Portátil,2,831.90
+632,2025-06-13,Cataluña,Monitor,3,211.46
+633,2025-06-13,Andalucía,Teclado,1,53.77
+634,2025-06-13,País Vasco,Teclado,6,57.05
+635,2025-06-14,Cataluña,Monitor,3,211.70
+636,2025-06-14,País Vasco,Teclado,5,58.94
+637,2025-06-14,País Vasco,Ratón,5,28.59
+638,2025-06-15,Madrid,Ratón,3,28.11
+639,2025-06-15,Cataluña,Teclado,1,55.69
+640,2025-06-15,Andalucía,Ratón,7,26.81
+641,2025-06-15,Andalucía,Auriculares,1,90.63
+642,2025-06-15,País Vasco,Monitor,1,220.96
+643,2025-06-16,Madrid,Ratón,6,27.65
+644,2025-06-16,País Vasco,Teclado,3,56.83
+645,2025-06-16,País Vasco,Ratón,3,28.37
+646,2025-06-17,Madrid,Portátil,1,880.00
+647,2025-06-17,Cataluña,Portátil,2,843.53
+648,2025-06-17,Cataluña,Monitor,1,219.54
+649,2025-06-17,Cataluña,Teclado,3,56.42
+650,2025-06-17,Andalucía,Ratón,6,25.99
+651,2025-06-17,País Vasco,Portátil,2,890.79
+652,2025-06-17,País Vasco,Auriculares,4,95.92
+653,2025-06-18,Madrid,Ratón,6,28.06
+654,2025-06-18,Andalucía,Portátil,1,833.04
+655,2025-06-19,Madrid,Monitor,1,222.79
+656,2025-06-19,País Vasco,Teclado,4,58.08
+657,2025-06-20,Madrid,Monitor,3,217.21
+658,2025-06-20,Madrid,Teclado,5,57.42
+659,2025-06-20,Cataluña,Teclado,3,55.27
+660,2025-06-20,Andalucía,Auriculares,2,91.72
+661,2025-06-20,País Vasco,Monitor,2,222.07
+662,2025-06-21,Cataluña,Monitor,2,211.18
+663,2025-06-21,Cataluña,Ratón,2,27.76
+664,2025-06-21,Cataluña,Auriculares,3,94.14
+665,2025-06-21,Andalucía,Monitor,1,209.28
+666,2025-06-21,País Vasco,Ratón,8,28.96
+667,2025-06-22,Madrid,Teclado,1,55.48
+668,2025-06-22,Madrid,Auriculares,2,94.75
+669,2025-06-22,Madrid,Auriculares,3,93.91
+670,2025-06-23,Madrid,Monitor,3,222.83
+671,2025-06-23,Madrid,Auriculares,1,93.28
+672,2025-06-23,Andalucía,Portátil,1,836.00
+673,2025-06-23,Andalucía,Teclado,4,52.78
+674,2025-06-23,País Vasco,Portátil,1,883.64
+675,2025-06-23,País Vasco,Auriculares,4,96.12
+676,2025-06-24,Madrid,Auriculares,2,96.96
+677,2025-06-24,Cataluña,Ratón,1,27.70
+678,2025-06-24,Cataluña,Ratón,8,26.72
+679,2025-06-24,Andalucía,Ratón,8,26.61
+680,2025-06-25,Madrid,Portátil,2,866.99
+681,2025-06-25,Cataluña,Teclado,6,55.36
+682,2025-06-25,Cataluña,Teclado,4,55.48
+683,2025-06-26,Madrid,Monitor,1,217.97
+684,2025-06-26,Madrid,Ratón,3,27.84
+685,2025-06-26,Andalucía,Teclado,5,53.21
+686,2025-06-26,Andalucía,Teclado,5,54.39
+687,2025-06-27,Madrid,Ratón,6,27.27
+688,2025-06-27,Cataluña,Monitor,1,215.02
+689,2025-06-28,Madrid,Monitor,2,217.31
+690,2025-06-28,Madrid,Monitor,2,220.07
+691,2025-06-28,Madrid,Teclado,5,55.90
+692,2025-06-28,Cataluña,Monitor,3,218.97
+693,2025-06-28,Cataluña,Ratón,6,26.83
+694,2025-06-28,Cataluña,Auriculares,4,94.90
+695,2025-06-28,País Vasco,Portátil,1,865.68
+696,2025-06-28,País Vasco,Portátil,2,885.02
+697,2025-06-28,País Vasco,Teclado,2,58.42
+698,2025-06-29,Madrid,Portátil,1,850.33
+699,2025-06-29,Madrid,Portátil,2,846.35
+700,2025-06-29,Madrid,Teclado,2,57.66
+701,2025-06-29,Cataluña,Ratón,8,27.33
+702,2025-06-29,Andalucía,Monitor,3,206.26
+703,2025-06-29,Andalucía,Ratón,2,26.66
+704,2025-06-29,País Vasco,Ratón,4,28.95
+705,2025-06-30,Madrid,Teclado,3,56.41
+706,2025-06-30,Madrid,Teclado,1,55.50
+707,2025-06-30,Cataluña,Portátil,1,858.71
+708,2025-06-30,Cataluña,Ratón,5,27.64
+709,2025-06-30,Cataluña,Auriculares,1,91.40
+710,2025-06-30,Andalucía,Auriculares,4,88.78
+711,2025-07-01,Madrid,Portátil,2,830.06
+712,2025-07-01,Cataluña,Monitor,1,203.41
+713,2025-07-01,Cataluña,Ratón,2,26.32
+714,2025-07-02,Cataluña,Monitor,1,201.41
+715,2025-07-02,Cataluña,Auriculares,2,87.09
+716,2025-07-03,Madrid,Portátil,2,835.46
+717,2025-07-03,Madrid,Monitor,2,207.51
+718,2025-07-03,Madrid,Teclado,2,54.36
+719,2025-07-03,Andalucía,Portátil,2,782.14
+720,2025-07-03,País Vasco,Portátil,1,830.57
+721,2025-07-04,Madrid,Ratón,3,25.85
+722,2025-07-04,Cataluña,Monitor,2,203.61
+723,2025-07-04,Cataluña,Ratón,6,26.32
+724,2025-07-04,País Vasco,Teclado,3,53.82
+725,2025-07-04,País Vasco,Auriculares,4,92.31
+726,2025-07-05,Madrid,Portátil,2,801.58
+727,2025-07-06,Madrid,Monitor,3,210.48
+728,2025-07-06,Madrid,Ratón,8,25.84
+729,2025-07-06,Madrid,Auriculares,1,91.48
+730,2025-07-06,Madrid,Auriculares,3,90.13
+731,2025-07-06,Andalucía,Teclado,5,50.14
+732,2025-07-07,Madrid,Auriculares,4,89.82
+733,2025-07-07,País Vasco,Portátil,2,838.10
+734,2025-07-08,Madrid,Ratón,4,26.00
+735,2025-07-08,Cataluña,Teclado,1,53.20
+736,2025-07-08,País Vasco,Portátil,1,820.87
+737,2025-07-09,Madrid,Portátil,1,826.13
+738,2025-07-09,Madrid,Ratón,8,25.95
+739,2025-07-09,Cataluña,Monitor,3,204.19
+740,2025-07-09,Andalucía,Ratón,1,24.70
+741,2025-07-10,Cataluña,Ratón,7,25.30
+742,2025-07-11,Madrid,Auriculares,4,90.54
+743,2025-07-11,Cataluña,Portátil,1,810.28
+744,2025-07-11,Cataluña,Monitor,3,203.51
+745,2025-07-11,Andalucía,Monitor,2,197.70
+746,2025-07-11,País Vasco,Teclado,4,54.60
+747,2025-07-12,Madrid,Monitor,1,212.13
+748,2025-07-12,Madrid,Teclado,2,54.56
+749,2025-07-12,Cataluña,Portátil,2,815.30
+750,2025-07-12,Cataluña,Teclado,4,51.80
+751,2025-07-12,Cataluña,Auriculares,2,86.38
+752,2025-07-12,Andalucía,Teclado,3,50.19
+753,2025-07-12,Andalucía,Teclado,4,50.69
+754,2025-07-12,País Vasco,Ratón,5,26.56
+755,2025-07-12,País Vasco,Ratón,7,26.48
+756,2025-07-13,Madrid,Portátil,1,834.23
+757,2025-07-13,Madrid,Teclado,4,52.56
+758,2025-07-13,Andalucía,Portátil,2,783.37
+759,2025-07-13,Andalucía,Ratón,2,24.77
+760,2025-07-13,País Vasco,Auriculares,3,91.29
+761,2025-07-14,Madrid,Monitor,3,211.07
+762,2025-07-15,Madrid,Monitor,2,212.40
+763,2025-07-15,Madrid,Monitor,2,208.62
+764,2025-07-15,Andalucía,Monitor,2,200.23
+765,2025-07-15,Andalucía,Auriculares,1,86.15
+766,2025-07-15,País Vasco,Portátil,2,836.36
+767,2025-07-16,Madrid,Portátil,1,824.83
+768,2025-07-16,Andalucía,Portátil,1,784.69
+769,2025-07-16,Andalucía,Ratón,6,25.27
+770,2025-07-17,Madrid,Portátil,1,829.74
+771,2025-07-17,Cataluña,Teclado,6,51.58
+772,2025-07-17,Andalucía,Portátil,1,771.34
+773,2025-07-17,Andalucía,Teclado,1,49.60
+774,2025-07-17,Andalucía,Ratón,7,25.43
+775,2025-07-17,País Vasco,Monitor,2,215.06
+776,2025-07-18,Andalucía,Auriculares,1,84.57
+777,2025-07-19,Cataluña,Ratón,6,26.32
+778,2025-07-19,Cataluña,Auriculares,1,88.70
+779,2025-07-19,Andalucía,Monitor,2,201.41
+780,2025-07-19,Andalucía,Auriculares,3,87.03
+781,2025-07-19,País Vasco,Teclado,6,55.61
+782,2025-07-20,Cataluña,Teclado,3,51.56
+783,2025-07-20,Cataluña,Auriculares,2,86.71
+784,2025-07-20,Andalucía,Portátil,2,780.93
+785,2025-07-21,Madrid,Teclado,5,54.16
+786,2025-07-21,Cataluña,Auriculares,2,87.64
+787,2025-07-21,Andalucía,Auriculares,4,86.50
+788,2025-07-21,País Vasco,Monitor,2,211.58
+789,2025-07-22,Madrid,Ratón,1,26.86
+790,2025-07-22,Madrid,Auriculares,2,88.53
+791,2025-07-22,Andalucía,Auriculares,2,84.56
+792,2025-07-23,Madrid,Ratón,7,26.12
+793,2025-07-23,Madrid,Auriculares,4,91.68
+794,2025-07-23,Cataluña,Teclado,2,53.62
+795,2025-07-23,País Vasco,Auriculares,3,93.47
+796,2025-07-24,Andalucía,Monitor,3,199.09
+797,2025-07-24,País Vasco,Ratón,8,26.96
+798,2025-07-25,Madrid,Teclado,3,52.84
+799,2025-07-25,Madrid,Auriculares,3,89.54
+800,2025-07-25,Cataluña,Teclado,6,53.59
+801,2025-07-25,Cataluña,Ratón,7,25.43
+802,2025-07-25,Andalucía,Teclado,2,50.15
+803,2025-07-25,Andalucía,Ratón,7,25.20
+804,2025-07-25,País Vasco,Ratón,2,26.70
+805,2025-07-26,Madrid,Teclado,2,53.51
+806,2025-07-26,Cataluña,Portátil,1,802.63
+807,2025-07-26,País Vasco,Monitor,3,214.73
+808,2025-07-27,Cataluña,Portátil,2,803.32
+809,2025-07-27,Cataluña,Monitor,3,199.61
+810,2025-07-27,Cataluña,Auriculares,1,86.34
+811,2025-07-28,Cataluña,Portátil,1,806.78
+812,2025-07-28,Andalucía,Monitor,1,196.33
+813,2025-07-28,País Vasco,Auriculares,2,93.74
+814,2025-07-29,Cataluña,Portátil,2,792.63
+815,2025-07-30,Madrid,Monitor,2,210.47
+816,2025-07-30,Madrid,Teclado,5,54.72
+817,2025-07-30,País Vasco,Monitor,1,209.98
+818,2025-07-30,País Vasco,Teclado,4,55.94
+819,2025-07-31,Madrid,Ratón,3,26.38
+820,2025-07-31,Cataluña,Ratón,5,25.56
+821,2025-08-01,Madrid,Portátil,1,851.46
+822,2025-08-01,Madrid,Teclado,6,56.85
+823,2025-08-01,Cataluña,Portátil,1,841.94
+824,2025-08-02,País Vasco,Teclado,1,57.79
+825,2025-08-03,Madrid,Auriculares,4,96.74
+826,2025-08-03,Cataluña,Monitor,2,218.55
+827,2025-08-03,Andalucía,Auriculares,4,88.55
+828,2025-08-05,Madrid,Portátil,2,861.32
+829,2025-08-05,Madrid,Auriculares,1,93.77
+830,2025-08-05,Madrid,Auriculares,1,96.34
+831,2025-08-05,Andalucía,Ratón,6,26.88
+832,2025-08-05,Andalucía,Ratón,1,26.17
+833,2025-08-06,Madrid,Ratón,5,27.97
+834,2025-08-06,Andalucía,Portátil,2,829.85
+835,2025-08-06,País Vasco,Ratón,3,28.48
+836,2025-08-07,Madrid,Teclado,6,56.31
+837,2025-08-07,Madrid,Ratón,2,27.84
+838,2025-08-07,Cataluña,Monitor,3,211.42
+839,2025-08-07,Andalucía,Monitor,2,205.37
+840,2025-08-07,Andalucía,Monitor,3,204.72
+841,2025-08-08,Cataluña,Ratón,2,27.61
+842,2025-08-08,Cataluña,Auriculares,2,93.14
+843,2025-08-09,Madrid,Auriculares,1,95.41
+844,2025-08-09,Cataluña,Teclado,3,54.58
+845,2025-08-09,Cataluña,Auriculares,3,92.16
+846,2025-08-09,País Vasco,Ratón,4,28.76
+847,2025-08-10,Cataluña,Ratón,8,27.28
+848,2025-08-10,Andalucía,Monitor,3,212.04
+849,2025-08-10,País Vasco,Teclado,4,57.93
+850,2025-08-11,Madrid,Auriculares,4,96.21
+851,2025-08-11,Cataluña,Portátil,1,850.79
+852,2025-08-11,Andalucía,Teclado,4,53.41
+853,2025-08-11,País Vasco,Monitor,2,225.07
+854,2025-08-12,Cataluña,Portátil,2,838.09
+855,2025-08-12,Andalucía,Auriculares,1,89.93
+856,2025-08-12,País Vasco,Ratón,6,28.62
+857,2025-08-13,Madrid,Monitor,3,219.04
+858,2025-08-13,Cataluña,Ratón,8,27.62
+859,2025-08-13,Andalucía,Teclado,4,52.65
+860,2025-08-13,Andalucía,Auriculares,3,89.55
+861,2025-08-14,Andalucía,Portátil,2,815.52
+862,2025-08-15,Madrid,Ratón,5,28.34
+863,2025-08-16,Madrid,Teclado,3,57.01
+864,2025-08-16,Madrid,Ratón,1,27.68
+865,2025-08-16,Cataluña,Portátil,2,845.95
+866,2025-08-17,Madrid,Monitor,2,220.95
+867,2025-08-17,Cataluña,Monitor,1,213.10
+868,2025-08-17,Cataluña,Teclado,4,55.46
+869,2025-08-19,Madrid,Monitor,3,219.73
+870,2025-08-19,Cataluña,Monitor,1,214.51
+871,2025-08-19,Cataluña,Teclado,2,56.36
+872,2025-08-19,País Vasco,Monitor,2,225.76
+873,2025-08-20,Madrid,Monitor,2,223.32
+874,2025-08-21,Andalucía,Ratón,8,26.77
+875,2025-08-21,País Vasco,Teclado,1,56.69
+876,2025-08-23,Madrid,Teclado,6,55.72
+877,2025-08-23,Andalucía,Ratón,5,26.03
+878,2025-08-23,País Vasco,Portátil,2,897.26
+879,2025-08-23,País Vasco,Auriculares,3,98.41
+880,2025-08-24,Madrid,Teclado,6,55.67
+881,2025-08-24,Madrid,Ratón,8,27.79
+882,2025-08-24,Cataluña,Teclado,3,54.83
+883,2025-08-25,Cataluña,Ratón,5,27.65
+884,2025-08-25,Andalucía,Teclado,3,54.20
+885,2025-08-25,País Vasco,Auriculares,2,98.81
+886,2025-08-26,Madrid,Portátil,2,853.57
+887,2025-08-26,Cataluña,Portátil,2,844.82
+888,2025-08-26,Cataluña,Ratón,5,26.94
+889,2025-08-26,Cataluña,Auriculares,1,91.58
+890,2025-08-26,Andalucía,Teclado,3,54.70
+891,2025-08-26,País Vasco,Portátil,1,892.63
+892,2025-08-26,País Vasco,Auriculares,1,97.99
+893,2025-08-27,Madrid,Portátil,2,874.35
+894,2025-08-27,Madrid,Monitor,2,219.52
+895,2025-08-27,Cataluña,Auriculares,1,93.87
+896,2025-08-27,País Vasco,Portátil,2,893.74
+897,2025-08-27,País Vasco,Monitor,3,228.15
+898,2025-08-28,Cataluña,Monitor,2,210.90
+899,2025-08-28,Cataluña,Teclado,1,56.14
+900,2025-08-29,Madrid,Portátil,1,845.29
+901,2025-08-29,Madrid,Portátil,2,856.76
+902,2025-08-29,Madrid,Monitor,3,219.46
+903,2025-08-29,Madrid,Ratón,8,27.52
+904,2025-08-29,Andalucía,Portátil,1,801.27
+905,2025-08-29,Andalucía,Monitor,3,207.69
+906,2025-08-29,Andalucía,Auriculares,3,91.36
+907,2025-08-30,Madrid,Auriculares,2,94.96
+908,2025-08-31,Madrid,Teclado,3,56.94
+909,2025-08-31,Cataluña,Auriculares,4,93.57
+910,2025-08-31,Andalucía,Portátil,2,806.22
+911,2025-09-01,Madrid,Monitor,3,220.36
+912,2025-09-01,Madrid,Ratón,1,28.39
+913,2025-09-01,Madrid,Auriculares,3,93.23
+914,2025-09-02,Madrid,Teclado,3,56.02
+915,2025-09-02,Cataluña,Monitor,1,215.88
+916,2025-09-02,Andalucía,Portátil,1,806.00
+917,2025-09-02,Andalucía,Auriculares,3,88.34
+918,2025-09-02,País Vasco,Portátil,2,888.60
+919,2025-09-02,País Vasco,Auriculares,3,97.33
+920,2025-09-03,Madrid,Auriculares,4,96.43
+921,2025-09-04,Madrid,Portátil,1,856.08
+922,2025-09-04,Madrid,Teclado,6,56.09
+923,2025-09-04,Madrid,Teclado,2,56.70
+924,2025-09-04,Madrid,Ratón,1,28.11
+925,2025-09-04,Madrid,Auriculares,3,96.35
+926,2025-09-04,Cataluña,Portátil,1,861.70
+927,2025-09-04,Cataluña,Ratón,2,27.54
+928,2025-09-04,Andalucía,Teclado,5,53.53
+929,2025-09-04,País Vasco,Portátil,1,891.25
+930,2025-09-04,País Vasco,Monitor,2,221.36
+931,2025-09-05,Madrid,Ratón,7,27.88
+932,2025-09-05,Andalucía,Portátil,2,809.01
+933,2025-09-05,Andalucía,Auriculares,3,90.89
+934,2025-09-05,País Vasco,Ratón,3,28.19
+935,2025-09-05,País Vasco,Auriculares,1,95.78
+936,2025-09-06,Madrid,Ratón,8,27.80
+937,2025-09-06,Andalucía,Monitor,2,209.41
+938,2025-09-06,País Vasco,Teclado,1,58.32
+939,2025-09-07,Cataluña,Teclado,4,56.13
+940,2025-09-07,Cataluña,Ratón,1,27.04
+941,2025-09-07,Andalucía,Monitor,2,207.50
+942,2025-09-07,País Vasco,Auriculares,1,98.22
+943,2025-09-09,Madrid,Ratón,6,28.10
+944,2025-09-09,Andalucía,Teclado,5,54.70
+945,2025-09-09,Andalucía,Teclado,1,53.66
+946,2025-09-10,Madrid,Portátil,2,852.46
+947,2025-09-10,Madrid,Ratón,4,28.24
+948,2025-09-10,País Vasco,Teclado,3,57.28
+949,2025-09-11,Madrid,Auriculares,4,93.09
+950,2025-09-11,Cataluña,Teclado,6,56.19
+951,2025-09-11,Cataluña,Teclado,3,55.98
+952,2025-09-11,Cataluña,Ratón,5,26.79
+953,2025-09-12,Madrid,Monitor,1,222.16
+954,2025-09-12,Cataluña,Auriculares,2,92.76
+955,2025-09-12,Andalucía,Ratón,1,26.81
+956,2025-09-13,Madrid,Auriculares,1,95.08
+957,2025-09-13,Cataluña,Portátil,2,861.35
+958,2025-09-13,Cataluña,Monitor,2,211.77
+959,2025-09-13,Andalucía,Monitor,3,212.31
+960,2025-09-13,Andalucía,Ratón,3,26.63
+961,2025-09-14,Madrid,Monitor,1,222.65
+962,2025-09-14,Madrid,Teclado,5,55.79
+963,2025-09-14,Cataluña,Teclado,6,56.54
+964,2025-09-14,Cataluña,Auriculares,4,94.33
+965,2025-09-14,Cataluña,Auriculares,4,93.24
+966,2025-09-14,Andalucía,Monitor,2,208.88
+967,2025-09-14,País Vasco,Portátil,1,897.32
+968,2025-09-14,País Vasco,Portátil,2,879.76
+969,2025-09-15,Madrid,Portátil,2,875.88
+970,2025-09-15,Madrid,Ratón,1,27.62
+971,2025-09-15,Cataluña,Portátil,2,828.12
+972,2025-09-15,Cataluña,Portátil,2,828.87
+973,2025-09-15,Cataluña,Monitor,3,215.57
+974,2025-09-15,Andalucía,Portátil,2,824.36
+975,2025-09-15,Andalucía,Ratón,2,26.92
+976,2025-09-16,Madrid,Teclado,5,57.80
+977,2025-09-16,Madrid,Teclado,3,55.94
+978,2025-09-16,Madrid,Ratón,4,27.58
+979,2025-09-16,Cataluña,Ratón,3,27.60
+980,2025-09-16,Andalucía,Portátil,1,804.21
+981,2025-09-16,País Vasco,Monitor,2,222.36
+982,2025-09-16,País Vasco,Monitor,3,222.88
+983,2025-09-17,Madrid,Portátil,1,862.34
+984,2025-09-17,Madrid,Portátil,2,873.11
+985,2025-09-17,Madrid,Auriculares,3,94.94
+986,2025-09-17,Cataluña,Monitor,1,214.39
+987,2025-09-17,Cataluña,Monitor,3,215.27
+988,2025-09-17,Cataluña,Ratón,4,27.70
+989,2025-09-17,Cataluña,Auriculares,3,94.96
+990,2025-09-18,Madrid,Monitor,1,218.95
+991,2025-09-18,Madrid,Teclado,2,55.92
+992,2025-09-18,Madrid,Ratón,1,27.93
+993,2025-09-18,Andalucía,Ratón,5,25.85
+994,2025-09-18,Andalucía,Auriculares,2,90.10
+995,2025-09-18,País Vasco,Teclado,5,58.94
+996,2025-09-18,País Vasco,Teclado,6,57.01
+997,2025-09-18,País Vasco,Auriculares,2,97.39
+998,2025-09-19,Madrid,Portátil,1,850.63
+999,2025-09-19,Madrid,Teclado,5,57.01
+1000,2025-09-19,Cataluña,Portátil,1,843.64
+1001,2025-09-19,País Vasco,Portátil,2,892.99
+1002,2025-09-19,País Vasco,Teclado,6,57.25
+1003,2025-09-20,Madrid,Monitor,3,216.42
+1004,2025-09-20,Madrid,Monitor,1,222.68
+1005,2025-09-20,Andalucía,Monitor,2,204.72
+1006,2025-09-20,Andalucía,Teclado,2,53.41
+1007,2025-09-20,Andalucía,Auriculares,3,90.44
+1008,2025-09-21,Cataluña,Auriculares,1,91.14
+1009,2025-09-21,Andalucía,Portátil,2,822.62
+1010,2025-09-21,País Vasco,Ratón,6,28.81
+1011,2025-09-21,País Vasco,Ratón,5,27.91
+1012,2025-09-22,Madrid,Portátil,2,871.35
+1013,2025-09-22,Madrid,Auriculares,2,95.93
+1014,2025-09-22,Cataluña,Teclado,2,55.48
+1015,2025-09-22,Cataluña,Ratón,4,27.51
+1016,2025-09-22,Cataluña,Ratón,7,27.35
+1017,2025-09-22,Cataluña,Auriculares,2,94.00
+1018,2025-09-22,Andalucía,Portátil,2,809.97
+1019,2025-09-22,Andalucía,Monitor,1,211.69
+1020,2025-09-22,País Vasco,Monitor,1,227.46
+1021,2025-09-23,Madrid,Monitor,3,218.63
+1022,2025-09-23,Madrid,Teclado,2,55.91
+1023,2025-09-23,Madrid,Ratón,2,28.08
+1024,2025-09-23,Cataluña,Teclado,4,55.28
+1025,2025-09-23,País Vasco,Monitor,1,220.17
+1026,2025-09-24,Madrid,Auriculares,3,95.44
+1027,2025-09-24,Cataluña,Portátil,1,841.90
+1028,2025-09-24,Cataluña,Teclado,4,55.85
+1029,2025-09-24,Cataluña,Auriculares,3,95.01
+1030,2025-09-24,Andalucía,Ratón,1,26.22
+1031,2025-09-25,Madrid,Monitor,3,220.17
+1032,2025-09-25,Andalucía,Teclado,2,53.32
+1033,2025-09-25,Andalucía,Auriculares,4,91.22
+1034,2025-09-25,País Vasco,Monitor,3,228.59
+1035,2025-09-25,País Vasco,Ratón,6,27.87
+1036,2025-09-26,Madrid,Portátil,2,873.51
+1037,2025-09-26,Madrid,Auriculares,2,94.40
+1038,2025-09-26,Cataluña,Ratón,5,26.72
+1039,2025-09-26,Cataluña,Auriculares,2,93.65
+1040,2025-09-26,País Vasco,Teclado,6,57.44
+1041,2025-09-26,País Vasco,Ratón,5,28.14
+1042,2025-09-26,País Vasco,Auriculares,3,96.63
+1043,2025-09-27,Madrid,Portátil,1,869.82
+1044,2025-09-27,Cataluña,Portátil,1,844.37
+1045,2025-09-27,País Vasco,Portátil,1,863.98
+1046,2025-09-28,Madrid,Portátil,2,869.33
+1047,2025-09-28,Madrid,Teclado,6,55.99
+1048,2025-09-28,Andalucía,Auriculares,3,88.15
+1049,2025-09-29,Madrid,Monitor,3,223.69
+1050,2025-09-29,Cataluña,Portátil,2,845.10
+1051,2025-09-29,Cataluña,Monitor,1,211.52
+1052,2025-09-29,País Vasco,Ratón,8,28.90
+1053,2025-09-30,Madrid,Monitor,3,221.49
+1054,2025-09-30,Madrid,Auriculares,1,94.79
+1055,2025-09-30,Cataluña,Monitor,2,211.55
+1056,2025-09-30,Cataluña,Monitor,1,213.74
+1057,2025-09-30,Cataluña,Teclado,4,55.35
+1058,2025-09-30,Andalucía,Teclado,4,52.96
+1059,2025-09-30,Andalucía,Ratón,8,26.31
+1060,2025-09-30,País Vasco,Auriculares,1,97.47
+1061,2025-10-01,Madrid,Portátil,2,878.23
+1062,2025-10-01,Cataluña,Auriculares,2,93.95
+1063,2025-10-01,Andalucía,Monitor,2,204.03
+1064,2025-10-01,Andalucía,Ratón,6,26.00
+1065,2025-10-01,País Vasco,Monitor,1,223.74
+1066,2025-10-02,Madrid,Portátil,1,862.81
+1067,2025-10-02,Madrid,Portátil,1,867.85
+1068,2025-10-02,Madrid,Monitor,3,219.45
+1069,2025-10-02,Cataluña,Teclado,5,55.87
+1070,2025-10-02,Andalucía,Monitor,1,204.86
+1071,2025-10-02,Andalucía,Auriculares,4,88.27
+1072,2025-10-02,País Vasco,Auriculares,4,98.56
+1073,2025-10-02,País Vasco,Auriculares,2,96.63
+1074,2025-10-03,Madrid,Ratón,3,28.38
+1075,2025-10-03,Madrid,Auriculares,2,95.25
+1076,2025-10-03,Cataluña,Teclado,1,56.40
+1077,2025-10-03,Cataluña,Auriculares,1,91.34
+1078,2025-10-03,País Vasco,Monitor,1,221.80
+1079,2025-10-04,Cataluña,Portátil,1,843.73
+1080,2025-10-04,Cataluña,Portátil,2,852.21
+1081,2025-10-04,Cataluña,Monitor,1,215.52
+1082,2025-10-04,Cataluña,Teclado,6,56.02
+1083,2025-10-04,Cataluña,Ratón,2,26.84
+1084,2025-10-04,Andalucía,Ratón,6,26.53
+1085,2025-10-04,Andalucía,Auriculares,1,91.83
+1086,2025-10-04,País Vasco,Portátil,2,866.70
+1087,2025-10-04,País Vasco,Teclado,2,57.19
+1088,2025-10-05,País Vasco,Monitor,3,226.46
+1089,2025-10-06,Madrid,Portátil,2,868.36
+1090,2025-10-06,Madrid,Teclado,5,55.98
+1091,2025-10-06,Madrid,Teclado,1,55.64
+1092,2025-10-06,Madrid,Auriculares,3,96.85
+1093,2025-10-06,Cataluña,Portátil,2,828.33
+1094,2025-10-06,Cataluña,Portátil,2,836.18
+1095,2025-10-07,Madrid,Monitor,1,224.02
+1096,2025-10-07,Madrid,Teclado,4,55.76
+1097,2025-10-07,País Vasco,Portátil,2,886.61
+1098,2025-10-07,País Vasco,Auriculares,3,98.85
+1099,2025-10-08,Madrid,Monitor,2,223.26
+1100,2025-10-08,Andalucía,Monitor,2,206.78
+1101,2025-10-08,Andalucía,Teclado,6,54.73
+1102,2025-10-09,Madrid,Auriculares,1,94.25
+1103,2025-10-09,Andalucía,Portátil,2,833.65
+1104,2025-10-09,País Vasco,Ratón,7,28.80
+1105,2025-10-09,País Vasco,Ratón,7,28.47
+1106,2025-10-10,Cataluña,Ratón,6,27.20
+1107,2025-10-10,País Vasco,Portátil,2,892.94
+1108,2025-10-11,Madrid,Ratón,4,27.67
+1109,2025-10-11,Andalucía,Teclado,2,53.02
+1110,2025-10-11,País Vasco,Auriculares,4,96.22
+1111,2025-10-12,Madrid,Portátil,2,847.88
+1112,2025-10-12,Madrid,Teclado,2,56.19
+1113,2025-10-12,Cataluña,Teclado,2,54.61
+1114,2025-10-12,País Vasco,Ratón,2,28.33
+1115,2025-10-12,País Vasco,Auriculares,1,97.72
+1116,2025-10-13,Madrid,Ratón,7,27.61
+1117,2025-10-13,Andalucía,Ratón,6,26.70
+1118,2025-10-13,País Vasco,Teclado,1,57.51
+1119,2025-10-14,Madrid,Portátil,1,854.00
+1120,2025-10-14,Madrid,Monitor,2,222.54
+1121,2025-10-14,Madrid,Ratón,6,28.32
+1122,2025-10-14,Madrid,Auriculares,3,93.22
+1123,2025-10-14,Cataluña,Ratón,8,27.47
+1124,2025-10-15,Andalucía,Auriculares,3,89.88
+1125,2025-10-15,País Vasco,Portátil,1,898.53
+1126,2025-10-16,Madrid,Monitor,1,216.41
+1127,2025-10-16,Madrid,Auriculares,1,94.47
+1128,2025-10-16,Cataluña,Monitor,3,216.93
+1129,2025-10-16,Cataluña,Teclado,6,55.67
+1130,2025-10-16,Andalucía,Portátil,1,814.80
+1131,2025-10-17,Madrid,Portátil,2,870.79
+1132,2025-10-17,Madrid,Monitor,1,223.74
+1133,2025-10-17,Madrid,Teclado,5,56.87
+1134,2025-10-17,Madrid,Auriculares,2,93.98
+1135,2025-10-17,Cataluña,Auriculares,2,93.11
+1136,2025-10-17,Andalucía,Teclado,3,54.17
+1137,2025-10-18,Madrid,Monitor,2,221.61
+1138,2025-10-18,Madrid,Ratón,3,27.60
+1139,2025-10-18,Cataluña,Monitor,1,211.20
+1140,2025-10-18,País Vasco,Teclado,1,58.91
+1141,2025-10-19,Cataluña,Portátil,1,855.71
+1142,2025-10-19,Cataluña,Monitor,2,212.91
+1143,2025-10-19,Cataluña,Auriculares,3,92.08
+1144,2025-10-19,Cataluña,Auriculares,3,94.17
+1145,2025-10-19,Andalucía,Portátil,1,816.45
+1146,2025-10-19,Andalucía,Monitor,1,206.36
+1147,2025-10-19,Andalucía,Ratón,8,26.82
+1148,2025-10-20,Cataluña,Monitor,3,218.73
+1149,2025-10-20,Cataluña,Auriculares,3,92.53
+1150,2025-10-20,País Vasco,Teclado,3,57.77
+1151,2025-10-21,Madrid,Auriculares,1,96.22
+1152,2025-10-21,Cataluña,Teclado,3,56.31
+1153,2025-10-21,Cataluña,Auriculares,3,93.66
+1154,2025-10-21,Andalucía,Auriculares,1,89.23
+1155,2025-10-21,País Vasco,Monitor,1,222.46
+1156,2025-10-22,Cataluña,Ratón,2,26.85
+1157,2025-10-23,Madrid,Auriculares,4,96.54
+1158,2025-10-23,País Vasco,Ratón,8,28.23
+1159,2025-10-24,Madrid,Ratón,1,27.85
+1160,2025-10-24,Cataluña,Ratón,2,26.73
+1161,2025-10-24,País Vasco,Monitor,1,222.68
+1162,2025-10-24,País Vasco,Teclado,3,57.99
+1163,2025-10-25,Madrid,Teclado,3,57.59
+1164,2025-10-25,Cataluña,Monitor,3,215.71
+1165,2025-10-25,Andalucía,Portátil,2,805.56
+1166,2025-10-25,Andalucía,Teclado,4,54.14
+1167,2025-10-25,Andalucía,Auriculares,1,88.34
+1168,2025-10-25,País Vasco,Monitor,1,223.84
+1169,2025-10-26,Cataluña,Portátil,1,849.55
+1170,2025-10-26,Cataluña,Portátil,1,854.16
+1171,2025-10-26,Cataluña,Monitor,2,211.64
+1172,2025-10-26,País Vasco,Portátil,2,869.20
+1173,2025-10-27,Madrid,Portátil,1,848.10
+1174,2025-10-27,Madrid,Portátil,2,851.36
+1175,2025-10-27,Madrid,Teclado,6,56.15
+1176,2025-10-27,Madrid,Ratón,1,28.29
+1177,2025-10-27,Madrid,Ratón,1,28.04
+1178,2025-10-27,Andalucía,Monitor,3,207.78
+1179,2025-10-28,Madrid,Teclado,1,56.88
+1180,2025-10-28,Madrid,Auriculares,2,94.41
+1181,2025-10-28,Cataluña,Ratón,7,27.63
+1182,2025-10-28,Andalucía,Portátil,2,834.85
+1183,2025-10-28,País Vasco,Teclado,4,56.85
+1184,2025-10-29,Cataluña,Teclado,6,54.31
+1185,2025-10-29,Cataluña,Ratón,7,26.81
+1186,2025-10-29,País Vasco,Portátil,1,877.25
+1187,2025-10-29,País Vasco,Ratón,7,28.27
+1188,2025-10-30,Madrid,Monitor,2,217.16
+1189,2025-10-30,Madrid,Teclado,1,57.34
+1190,2025-10-30,Andalucía,Teclado,2,54.50
+1191,2025-10-30,País Vasco,Ratón,3,28.66
+1192,2025-10-31,Madrid,Monitor,3,224.13
+1193,2025-10-31,Madrid,Ratón,1,28.32
+1194,2025-10-31,Andalucía,Ratón,1,26.53
+1195,2025-10-31,País Vasco,Auriculares,2,95.76
+1196,2025-11-01,Madrid,Portátil,2,736.28
+1197,2025-11-01,Madrid,Auriculares,2,79.86
+1198,2025-11-01,Cataluña,Ratón,3,22.79
+1199,2025-11-01,País Vasco,Monitor,3,191.68
+1200,2025-11-01,País Vasco,Ratón,6,24.62
+1201,2025-11-02,Madrid,Portátil,2,710.46
+1202,2025-11-02,Madrid,Portátil,2,711.02
+1203,2025-11-02,Cataluña,Portátil,2,722.73
+1204,2025-11-02,Cataluña,Monitor,2,177.60
+1205,2025-11-02,Andalucía,Monitor,2,178.38
+1206,2025-11-02,Andalucía,Teclado,1,45.21
+1207,2025-11-02,Andalucía,Ratón,2,22.60
+1208,2025-11-03,Madrid,Teclado,6,48.19
+1209,2025-11-03,Madrid,Ratón,4,23.08
+1210,2025-11-03,Madrid,Ratón,1,23.33
+1211,2025-11-03,Madrid,Auriculares,4,81.77
+1212,2025-11-03,Cataluña,Teclado,2,46.49
+1213,2025-11-03,Cataluña,Ratón,1,22.45
+1214,2025-11-03,Andalucía,Teclado,5,44.38
+1215,2025-11-03,País Vasco,Portátil,1,746.21
+1216,2025-11-03,País Vasco,Ratón,3,24.16
+1217,2025-11-04,Cataluña,Teclado,1,47.58
+1218,2025-11-04,Andalucía,Portátil,1,698.51
+1219,2025-11-04,País Vasco,Portátil,1,754.59
+1220,2025-11-04,País Vasco,Monitor,1,189.36
+1221,2025-11-04,País Vasco,Teclado,5,49.01
+1222,2025-11-05,Madrid,Monitor,3,186.12
+1223,2025-11-05,Madrid,Monitor,2,186.98
+1224,2025-11-05,Madrid,Teclado,2,48.24
+1225,2025-11-05,Madrid,Ratón,7,23.50
+1226,2025-11-05,Madrid,Auriculares,1,78.53
+1227,2025-11-05,Cataluña,Portátil,1,718.59
+1228,2025-11-05,País Vasco,Monitor,1,189.44
+1229,2025-11-05,País Vasco,Ratón,8,24.57
+1230,2025-11-06,Madrid,Portátil,1,734.12
+1231,2025-11-06,Madrid,Ratón,4,23.00
+1232,2025-11-06,Madrid,Ratón,5,23.04
+1233,2025-11-06,Madrid,Auriculares,2,78.51
+1234,2025-11-06,Madrid,Auriculares,1,78.57
+1235,2025-11-06,Cataluña,Auriculares,1,79.87
+1236,2025-11-06,País Vasco,Ratón,4,24.35
+1237,2025-11-07,Madrid,Portátil,2,729.33
+1238,2025-11-07,Madrid,Monitor,1,188.90
+1239,2025-11-07,Andalucía,Teclado,3,45.20
+1240,2025-11-07,Andalucía,Ratón,3,22.01
+1241,2025-11-08,Madrid,Teclado,2,47.93
+1242,2025-11-08,Cataluña,Monitor,3,183.61
+1243,2025-11-08,Cataluña,Auriculares,1,79.12
+1244,2025-11-08,País Vasco,Portátil,2,747.29
+1245,2025-11-08,País Vasco,Ratón,6,23.87
+1246,2025-11-09,Madrid,Auriculares,4,81.10
+1247,2025-11-09,Madrid,Auriculares,2,81.78
+1248,2025-11-09,Cataluña,Portátil,2,716.52
+1249,2025-11-09,Cataluña,Teclado,5,45.66
+1250,2025-11-09,Cataluña,Ratón,3,22.60
+1251,2025-11-09,Cataluña,Auriculares,4,77.49
+1252,2025-11-09,Andalucía,Monitor,1,169.55
+1253,2025-11-09,Andalucía,Teclado,4,44.30
+1254,2025-11-09,País Vasco,Teclado,6,48.15
+1255,2025-11-09,País Vasco,Teclado,5,49.68
+1256,2025-11-10,Madrid,Teclado,2,46.91
+1257,2025-11-10,Cataluña,Ratón,1,22.84
+1258,2025-11-10,Cataluña,Auriculares,3,79.59
+1259,2025-11-10,Cataluña,Auriculares,2,77.00
+1260,2025-11-10,Andalucía,Teclado,6,43.70
+1261,2025-11-11,Madrid,Portátil,2,727.73
+1262,2025-11-11,Madrid,Monitor,2,185.23
+1263,2025-11-11,Madrid,Monitor,3,186.30
+1264,2025-11-11,Madrid,Monitor,1,186.60
+1265,2025-11-11,Madrid,Teclado,3,47.04
+1266,2025-11-11,Madrid,Ratón,4,23.17
+1267,2025-11-11,Cataluña,Auriculares,3,80.14
+1268,2025-11-11,Andalucía,Ratón,4,22.08
+1269,2025-11-11,País Vasco,Monitor,1,188.31
+1270,2025-11-12,Madrid,Monitor,2,187.44
+1271,2025-11-12,Madrid,Ratón,6,23.50
+1272,2025-11-12,Cataluña,Monitor,3,179.60
+1273,2025-11-12,Andalucía,Monitor,3,169.84
+1274,2025-11-12,País Vasco,Teclado,4,48.15
+1275,2025-11-12,País Vasco,Auriculares,4,81.73
+1276,2025-11-13,Madrid,Monitor,1,187.90
+1277,2025-11-13,Madrid,Auriculares,3,79.37
+1278,2025-11-13,Cataluña,Ratón,5,22.36
+1279,2025-11-13,Andalucía,Ratón,7,22.31
+1280,2025-11-14,Madrid,Monitor,3,186.65
+1281,2025-11-14,Madrid,Monitor,2,183.11
+1282,2025-11-14,Madrid,Teclado,5,47.44
+1283,2025-11-14,Madrid,Teclado,5,47.85
+1284,2025-11-14,Cataluña,Teclado,6,47.72
+1285,2025-11-14,País Vasco,Teclado,5,49.16
+1286,2025-11-15,Cataluña,Monitor,1,182.64
+1287,2025-11-15,Cataluña,Teclado,3,47.73
+1288,2025-11-15,Andalucía,Auriculares,3,75.78
+1289,2025-11-16,Cataluña,Auriculares,3,77.04
+1290,2025-11-16,Andalucía,Monitor,3,177.84
+1291,2025-11-16,País Vasco,Monitor,2,194.31
+1292,2025-11-16,País Vasco,Teclado,1,48.03
+1293,2025-11-16,País Vasco,Auriculares,2,81.49
+1294,2025-11-16,País Vasco,Auriculares,1,82.46
+1295,2025-11-16,País Vasco,Auriculares,4,83.78
+1296,2025-11-17,Madrid,Teclado,4,48.13
+1297,2025-11-17,Cataluña,Portátil,2,697.39
+1298,2025-11-17,Cataluña,Teclado,3,46.77
+1299,2025-11-17,Andalucía,Auriculares,1,76.26
+1300,2025-11-17,País Vasco,Ratón,8,24.30
+1301,2025-11-17,País Vasco,Auriculares,1,81.68
+1302,2025-11-18,Madrid,Portátil,1,714.53
+1303,2025-11-18,Madrid,Teclado,6,48.19
+1304,2025-11-18,Madrid,Ratón,6,23.95
+1305,2025-11-18,Madrid,Ratón,5,23.35
+1306,2025-11-18,Cataluña,Monitor,2,181.93
+1307,2025-11-18,Andalucía,Portátil,2,684.16
+1308,2025-11-18,País Vasco,Teclado,3,48.65
+1309,2025-11-18,País Vasco,Ratón,5,23.93
+1310,2025-11-19,Madrid,Portátil,1,732.90
+1311,2025-11-19,Madrid,Ratón,4,23.37
+1312,2025-11-19,Cataluña,Portátil,2,716.28
+1313,2025-11-19,Cataluña,Monitor,1,176.44
+1314,2025-11-19,Cataluña,Auriculares,2,78.86
+1315,2025-11-20,Madrid,Portátil,2,734.31
+1316,2025-11-20,Madrid,Monitor,1,184.31
+1317,2025-11-20,Madrid,Auriculares,2,78.70
+1318,2025-11-20,Madrid,Auriculares,3,81.76
+1319,2025-11-20,Cataluña,Teclado,4,47.16
+1320,2025-11-20,Cataluña,Auriculares,1,78.08
+1321,2025-11-20,Andalucía,Monitor,3,176.05
+1322,2025-11-20,Andalucía,Auriculares,2,77.00
+1323,2025-11-20,País Vasco,Portátil,2,730.68
+1324,2025-11-20,País Vasco,Monitor,1,190.11
+1325,2025-11-20,País Vasco,Teclado,1,48.36
+1326,2025-11-21,Madrid,Teclado,4,47.40
+1327,2025-11-21,País Vasco,Portátil,2,734.64
+1328,2025-11-22,Cataluña,Portátil,1,724.60
+1329,2025-11-22,Cataluña,Teclado,5,46.54
+1330,2025-11-22,Andalucía,Portátil,2,689.89
+1331,2025-11-22,Andalucía,Auriculares,2,74.28
+1332,2025-11-23,Madrid,Portátil,1,736.39
+1333,2025-11-23,Madrid,Monitor,2,181.23
+1334,2025-11-23,Madrid,Auriculares,3,79.41
+1335,2025-11-23,Cataluña,Portátil,2,701.99
+1336,2025-11-23,Cataluña,Teclado,2,47.76
+1337,2025-11-23,País Vasco,Auriculares,2,83.75
+1338,2025-11-24,Madrid,Portátil,1,741.75
+1339,2025-11-24,Madrid,Portátil,2,744.90
+1340,2025-11-24,Cataluña,Portátil,2,720.29
+1341,2025-11-24,Cataluña,Monitor,3,183.35
+1342,2025-11-24,Cataluña,Auriculares,1,78.76
+1343,2025-11-24,Andalucía,Monitor,3,174.69
+1344,2025-11-24,País Vasco,Monitor,2,192.23
+1345,2025-11-25,Madrid,Teclado,6,48.05
+1346,2025-11-25,Cataluña,Portátil,2,693.06
+1347,2025-11-25,Cataluña,Monitor,1,177.15
+1348,2025-11-25,Cataluña,Ratón,5,23.11
+1349,2025-11-25,Andalucía,Portátil,2,683.15
+1350,2025-11-25,País Vasco,Auriculares,3,83.15
+1351,2025-11-26,Madrid,Ratón,3,23.32
+1352,2025-11-26,Andalucía,Portátil,2,699.42
+1353,2025-11-26,Andalucía,Ratón,5,21.67
+1354,2025-11-27,Cataluña,Teclado,6,47.44
+1355,2025-11-27,Cataluña,Ratón,4,23.03
+1356,2025-11-27,Andalucía,Ratón,3,21.98
+1357,2025-11-27,Andalucía,Auriculares,1,76.14
+1358,2025-11-27,Andalucía,Auriculares,4,76.38
+1359,2025-11-27,País Vasco,Auriculares,3,81.40
+1360,2025-11-28,Madrid,Teclado,3,48.48
+1361,2025-11-28,Madrid,Ratón,1,23.39
+1362,2025-11-28,Madrid,Auriculares,3,80.37
+1363,2025-11-28,Andalucía,Portátil,2,684.04
+1364,2025-11-28,Andalucía,Portátil,2,678.20
+1365,2025-11-28,País Vasco,Portátil,1,736.01
+1366,2025-11-29,Cataluña,Monitor,3,181.32
+1367,2025-11-29,Cataluña,Ratón,2,23.47
+1368,2025-11-29,Cataluña,Ratón,5,23.36
+1369,2025-11-29,Andalucía,Monitor,3,172.76
+1370,2025-11-29,Andalucía,Teclado,5,45.25
+1371,2025-11-29,Andalucía,Ratón,4,21.91
+1372,2025-11-29,País Vasco,Portátil,1,755.67
+1373,2025-11-30,Cataluña,Portátil,2,702.14
+1374,2025-11-30,Cataluña,Monitor,2,178.46
+1375,2025-11-30,Cataluña,Ratón,7,23.15
+1376,2025-11-30,Andalucía,Teclado,3,44.11
+1377,2025-11-30,Andalucía,Auriculares,4,73.64
+1378,2025-11-30,País Vasco,Portátil,2,747.07
+1379,2025-11-30,País Vasco,Monitor,3,193.85
+1380,2025-11-30,País Vasco,Ratón,4,24.65
+1381,2025-12-01,Madrid,Teclado,5,57.01
+1382,2025-12-01,Madrid,Auriculares,1,97.00
+1383,2025-12-01,Cataluña,Portátil,1,832.55
+1384,2025-12-01,Andalucía,Teclado,6,52.60
+1385,2025-12-01,País Vasco,Monitor,1,228.17
+1386,2025-12-01,País Vasco,Ratón,6,28.36
+1387,2025-12-02,Madrid,Teclado,2,57.28
+1388,2025-12-02,Madrid,Teclado,5,56.78
+1389,2025-12-02,Cataluña,Auriculares,4,93.31
+1390,2025-12-02,Andalucía,Auriculares,2,88.39
+1391,2025-12-02,País Vasco,Portátil,1,864.08
+1392,2025-12-03,Madrid,Ratón,8,27.39
+1393,2025-12-03,Madrid,Auriculares,2,96.90
+1394,2025-12-03,Madrid,Auriculares,1,96.18
+1395,2025-12-03,Madrid,Auriculares,4,96.63
+1396,2025-12-03,Cataluña,Monitor,1,211.59
+1397,2025-12-03,País Vasco,Portátil,2,878.93
+1398,2025-12-03,País Vasco,Monitor,1,221.05
+1399,2025-12-03,País Vasco,Ratón,8,28.78
+1400,2025-12-04,Madrid,Monitor,1,218.50
+1401,2025-12-04,Cataluña,Teclado,1,55.45
+1402,2025-12-04,Cataluña,Auriculares,3,94.36
+1403,2025-12-04,Andalucía,Portátil,1,830.92
+1404,2025-12-04,Andalucía,Monitor,2,210.28
+1405,2025-12-05,Cataluña,Portátil,1,851.88
+1406,2025-12-05,Cataluña,Monitor,3,216.90
+1407,2025-12-05,Andalucía,Portátil,2,830.34
+1408,2025-12-05,Andalucía,Portátil,2,816.37
+1409,2025-12-05,Andalucía,Teclado,5,54.65
+1410,2025-12-05,País Vasco,Portátil,1,868.14
+1411,2025-12-05,País Vasco,Monitor,3,223.59
+1412,2025-12-05,País Vasco,Teclado,3,58.66
+1413,2025-12-05,País Vasco,Auriculares,3,96.40
+1414,2025-12-06,Madrid,Portátil,1,853.66
+1415,2025-12-06,Madrid,Monitor,3,217.65
+1416,2025-12-06,Cataluña,Monitor,1,211.79
+1417,2025-12-06,País Vasco,Portátil,1,883.43
+1418,2025-12-07,Madrid,Monitor,1,219.06
+1419,2025-12-07,Madrid,Monitor,3,215.91
+1420,2025-12-07,Madrid,Teclado,2,57.65
+1421,2025-12-07,Madrid,Ratón,6,27.60
+1422,2025-12-07,Madrid,Auriculares,2,95.86
+1423,2025-12-07,Cataluña,Teclado,5,56.24
+1424,2025-12-07,Cataluña,Teclado,2,54.63
+1425,2025-12-07,País Vasco,Teclado,3,57.78
+1426,2025-12-07,País Vasco,Ratón,1,28.11
+1427,2025-12-07,País Vasco,Auriculares,2,96.07
+1428,2025-12-08,Madrid,Portátil,1,875.67
+1429,2025-12-08,Madrid,Auriculares,4,94.52
+1430,2025-12-08,Cataluña,Portátil,1,827.79
+1431,2025-12-08,Andalucía,Monitor,1,205.40
+1432,2025-12-08,Andalucía,Ratón,4,25.91
+1433,2025-12-08,Andalucía,Auriculares,2,89.64
+1434,2025-12-08,País Vasco,Portátil,1,890.79
+1435,2025-12-09,Madrid,Portátil,2,873.10
+1436,2025-12-09,Madrid,Teclado,2,57.10
+1437,2025-12-09,Madrid,Ratón,1,27.45
+1438,2025-12-09,Madrid,Ratón,2,27.50
+1439,2025-12-09,Madrid,Auriculares,2,94.60
+1440,2025-12-09,Cataluña,Monitor,2,216.65
+1441,2025-12-09,Cataluña,Monitor,2,212.80
+1442,2025-12-09,Cataluña,Teclado,3,55.97
+1443,2025-12-09,Cataluña,Teclado,5,56.06
+1444,2025-12-09,Andalucía,Teclado,5,54.27
+1445,2025-12-09,Andalucía,Ratón,6,26.55
+1446,2025-12-09,Andalucía,Auriculares,4,90.04
+1447,2025-12-09,País Vasco,Auriculares,2,96.00
+1448,2025-12-10,Madrid,Monitor,3,219.95
+1449,2025-12-10,Madrid,Teclado,1,56.62
+1450,2025-12-10,Madrid,Teclado,3,55.61
+1451,2025-12-10,Madrid,Ratón,7,27.96
+1452,2025-12-10,Madrid,Ratón,7,27.70
+1453,2025-12-10,Madrid,Auriculares,3,94.56
+1454,2025-12-10,Cataluña,Ratón,2,26.78
+1455,2025-12-10,Cataluña,Auriculares,1,93.39
+1456,2025-12-10,País Vasco,Monitor,1,228.50
+1457,2025-12-10,País Vasco,Teclado,6,58.45
+1458,2025-12-11,Madrid,Portátil,2,851.87
+1459,2025-12-11,Madrid,Portátil,2,845.32
+1460,2025-12-11,Madrid,Teclado,2,56.02
+1461,2025-12-11,Andalucía,Ratón,3,26.46
+1462,2025-12-11,Andalucía,Auriculares,1,89.91
+1463,2025-12-11,Andalucía,Auriculares,2,88.57
+1464,2025-12-11,País Vasco,Monitor,3,227.87
+1465,2025-12-11,País Vasco,Ratón,4,28.37
+1466,2025-12-12,Madrid,Auriculares,3,93.21
+1467,2025-12-12,Cataluña,Portátil,1,857.45
+1468,2025-12-12,Cataluña,Teclado,6,54.78
+1469,2025-12-12,Cataluña,Ratón,8,26.69
+1470,2025-12-12,Andalucía,Monitor,1,209.19
+1471,2025-12-13,Madrid,Ratón,5,27.68
+1472,2025-12-13,Madrid,Auriculares,3,96.00
+1473,2025-12-13,Cataluña,Portátil,1,833.43
+1474,2025-12-13,Cataluña,Portátil,1,830.30
+1475,2025-12-13,Cataluña,Monitor,3,215.53
+1476,2025-12-13,Cataluña,Monitor,2,218.71
+1477,2025-12-13,Andalucía,Ratón,5,26.80
+1478,2025-12-14,Madrid,Portátil,2,869.72
+1479,2025-12-14,Madrid,Ratón,6,28.41
+1480,2025-12-14,Madrid,Ratón,6,28.36
+1481,2025-12-14,Madrid,Ratón,2,28.10
+1482,2025-12-14,Cataluña,Teclado,2,55.12
+1483,2025-12-15,Cataluña,Portátil,2,843.00
+1484,2025-12-15,Cataluña,Monitor,3,215.28
+1485,2025-12-15,Cataluña,Monitor,2,213.92
+1486,2025-12-15,País Vasco,Auriculares,3,98.23
+1487,2025-12-16,Cataluña,Ratón,4,26.87
+1488,2025-12-16,Cataluña,Ratón,2,27.82
+1489,2025-12-16,Cataluña,Auriculares,4,91.90
+1490,2025-12-16,Andalucía,Monitor,2,206.08
+1491,2025-12-16,Andalucía,Teclado,1,52.59
+1492,2025-12-16,País Vasco,Monitor,1,223.63
+1493,2025-12-17,Madrid,Portátil,2,874.70
+1494,2025-12-17,Madrid,Monitor,1,222.82
+1495,2025-12-17,Andalucía,Portátil,1,832.94
+1496,2025-12-17,Andalucía,Monitor,1,209.93
+1497,2025-12-17,Andalucía,Teclado,6,52.92
+1498,2025-12-17,País Vasco,Portátil,2,888.24
+1499,2025-12-17,País Vasco,Monitor,2,224.71
+1500,2025-12-17,País Vasco,Teclado,4,58.84
+1501,2025-12-18,Madrid,Portátil,1,880.09
+1502,2025-12-18,Madrid,Teclado,1,57.14
+1503,2025-12-18,Madrid,Auriculares,4,96.98
+1504,2025-12-18,Andalucía,Teclado,1,54.68
+1505,2025-12-18,Andalucía,Auriculares,2,88.13
+1506,2025-12-18,Andalucía,Auriculares,2,91.07
+1507,2025-12-18,País Vasco,Portátil,2,866.04
+1508,2025-12-18,País Vasco,Auriculares,3,99.00
+1509,2025-12-19,Madrid,Ratón,2,27.39
+1510,2025-12-19,Cataluña,Monitor,2,210.69
+1511,2025-12-19,Cataluña,Teclado,3,54.31
+1512,2025-12-19,Cataluña,Auriculares,2,93.71
+1513,2025-12-19,País Vasco,Auriculares,4,96.87
+1514,2025-12-20,País Vasco,Portátil,2,874.38
+1515,2025-12-20,País Vasco,Ratón,7,28.84
+1516,2025-12-21,Madrid,Teclado,2,57.32
+1517,2025-12-21,Cataluña,Teclado,5,54.94
+1518,2025-12-21,Cataluña,Ratón,4,27.81
+1519,2025-12-21,Andalucía,Monitor,3,206.98
+1520,2025-12-22,Madrid,Teclado,2,56.74
+1521,2025-12-22,Madrid,Teclado,3,57.02
+1522,2025-12-22,Cataluña,Monitor,2,216.24
+1523,2025-12-22,Cataluña,Ratón,3,26.88
+1524,2025-12-22,Cataluña,Auriculares,3,92.51
+1525,2025-12-22,Andalucía,Portátil,1,805.05
+1526,2025-12-22,Andalucía,Teclado,4,53.93
+1527,2025-12-22,País Vasco,Monitor,2,222.95
+1528,2025-12-22,País Vasco,Teclado,4,58.27
+1529,2025-12-23,Madrid,Portátil,2,862.48
+1530,2025-12-23,Madrid,Monitor,2,223.37
+1531,2025-12-23,Madrid,Monitor,3,222.70
+1532,2025-12-23,Madrid,Auriculares,3,96.37
+1533,2025-12-23,Cataluña,Portátil,2,828.51
+1534,2025-12-23,Cataluña,Ratón,5,26.94
+1535,2025-12-23,País Vasco,Teclado,5,58.93
+1536,2025-12-24,Cataluña,Portátil,1,855.66
+1537,2025-12-24,Cataluña,Teclado,1,54.94
+1538,2025-12-24,País Vasco,Teclado,1,58.01
+1539,2025-12-24,País Vasco,Auriculares,3,96.78
+1540,2025-12-25,Madrid,Monitor,2,218.12
+1541,2025-12-25,Madrid,Ratón,8,27.55
+1542,2025-12-25,Madrid,Ratón,6,28.28
+1543,2025-12-25,Madrid,Auriculares,4,96.81
+1544,2025-12-25,Madrid,Auriculares,4,94.14
+1545,2025-12-25,Cataluña,Auriculares,4,92.09
+1546,2025-12-25,Andalucía,Monitor,1,211.37
+1547,2025-12-25,Andalucía,Teclado,5,54.71
+1548,2025-12-25,Andalucía,Ratón,8,26.76
+1549,2025-12-25,País Vasco,Ratón,2,28.33
+1550,2025-12-26,Madrid,Portátil,1,854.48
+1551,2025-12-26,Madrid,Monitor,2,221.87
+1552,2025-12-26,Madrid,Teclado,1,56.40
+1553,2025-12-26,Madrid,Ratón,7,28.14
+1554,2025-12-26,Cataluña,Ratón,2,27.40
+1555,2025-12-26,Cataluña,Ratón,7,26.97
+1556,2025-12-26,Cataluña,Auriculares,2,93.80
+1557,2025-12-26,Cataluña,Auriculares,2,93.48
+1558,2025-12-26,Andalucía,Portátil,2,801.22
+1559,2025-12-26,Andalucía,Monitor,2,207.87
+1560,2025-12-27,Madrid,Portátil,2,864.39
+1561,2025-12-27,Madrid,Monitor,3,221.29
+1562,2025-12-27,Madrid,Monitor,1,220.99
+1563,2025-12-27,Cataluña,Auriculares,2,91.89
+1564,2025-12-27,Andalucía,Portátil,2,811.74
+1565,2025-12-27,Andalucía,Ratón,5,26.15
+1566,2025-12-27,País Vasco,Auriculares,2,97.25
+1567,2025-12-27,País Vasco,Auriculares,4,95.12
+1568,2025-12-28,Madrid,Monitor,3,223.14
+1569,2025-12-28,Cataluña,Portátil,1,836.15
+1570,2025-12-28,Cataluña,Ratón,4,27.27
+1571,2025-12-28,Cataluña,Auriculares,2,92.15
+1572,2025-12-28,Andalucía,Ratón,7,26.54
+1573,2025-12-28,Andalucía,Ratón,4,25.88
+1574,2025-12-28,País Vasco,Monitor,1,221.81
+1575,2025-12-28,País Vasco,Teclado,4,58.31
+1576,2025-12-28,País Vasco,Teclado,1,57.44
+1577,2025-12-28,País Vasco,Ratón,2,28.95
+1578,2025-12-28,País Vasco,Ratón,3,28.75
+1579,2025-12-28,País Vasco,Ratón,4,28.66
+1580,2025-12-29,Madrid,Portátil,2,850.83
+1581,2025-12-29,Madrid,Teclado,4,57.78
+1582,2025-12-29,Cataluña,Teclado,3,54.75
+1583,2025-12-29,País Vasco,Portátil,2,892.40
+1584,2025-12-30,Madrid,Portátil,1,857.70
+1585,2025-12-30,Madrid,Portátil,2,873.96
+1586,2025-12-30,Madrid,Monitor,1,215.77
+1587,2025-12-30,Cataluña,Portátil,2,860.49
+1588,2025-12-30,Cataluña,Ratón,3,27.39
+1589,2025-12-30,Andalucía,Auriculares,2,90.85
+1590,2025-12-31,Andalucía,Portátil,2,807.76

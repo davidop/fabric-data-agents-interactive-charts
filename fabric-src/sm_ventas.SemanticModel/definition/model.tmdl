@@ -1,0 +1,14 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table Ventas
+ref table Fecha
+ref table Producto
+ref table Región
+
+ref role 'Ventas Madrid'
+ref role 'Ventas Cataluña'
+ref role 'Ventas Andalucía'
+ref role 'Ventas País Vasco'

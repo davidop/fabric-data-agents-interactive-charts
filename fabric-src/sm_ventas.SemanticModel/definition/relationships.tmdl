@@ -1,0 +1,11 @@
+relationship Ventas_Fecha
+	fromColumn: Ventas.IdFecha
+	toColumn: Fecha.IdFecha
+
+relationship Ventas_Producto
+	fromColumn: Ventas.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship Ventas_Region
+	fromColumn: Ventas.IdRegion
+	toColumn: Región.IdRegion

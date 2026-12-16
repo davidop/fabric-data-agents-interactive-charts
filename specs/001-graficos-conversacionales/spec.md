@@ -1,6 +1,6 @@
 # Spec 001 · De una pregunta a un gráfico interactivo
 
-**Estado:** borrador, pendiente de aprobación · **Contrato ejecutable:** [`solution.yml`](solution.yml)
+**Estado:** aprobada · **Contrato ejecutable:** [`solution.yml`](solution.yml)
 
 ## Problema
 

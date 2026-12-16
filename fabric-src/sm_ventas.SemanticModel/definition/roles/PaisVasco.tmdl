@@ -1,0 +1,5 @@
+/// Ve solo las ventas de País Vasco.
+role 'Ventas País Vasco'
+	modelPermission: read
+
+	tablePermission Región = [Región] = "País Vasco"

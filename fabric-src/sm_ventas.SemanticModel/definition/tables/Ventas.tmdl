@@ -1,0 +1,81 @@
+/// Ventas de Contoso Retail en 2025. Una fila por línea de venta. Usa las medidas, no las columnas.
+table Ventas
+
+	/// Ingresos totales en euros: cantidad por precio unitario, con descuentos aplicados.
+	measure Ingresos = SUM(Ventas[ImporteIngresos])
+		formatString: #,##0.00 "€"
+
+	/// Coste total en euros: cantidad por coste unitario del producto.
+	measure Coste = SUM(Ventas[ImporteCoste])
+		formatString: #,##0.00 "€"
+
+	/// Margen total en euros: ingresos menos coste.
+	measure Margen = [Ingresos] - [Coste]
+		formatString: #,##0.00 "€"
+
+	/// Margen total entre ingresos totales, como fracción de 0 a 1. No es una media de porcentajes.
+	measure 'Margen %' = DIVIDE([Margen], [Ingresos])
+		formatString: 0.0 %
+
+	/// Identificador de la línea de venta.
+	column IdVenta
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: IdVenta
+
+	/// Clave hacia la tabla Fecha.
+	column IdFecha
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: IdFecha
+
+	/// Clave hacia la tabla Producto.
+	column IdProducto
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+	/// Clave hacia la tabla Región.
+	column IdRegion
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: IdRegion
+
+	/// Unidades vendidas en la línea.
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+	/// Precio de venta por unidad en euros, con el descuento aplicado.
+	column PrecioUnitario
+		dataType: double
+		formatString: #,##0.00 "€"
+		summarizeBy: none
+		sourceColumn: PrecioUnitario
+
+	/// Ingresos de la línea en euros. Usa la medida Ingresos.
+	column ImporteIngresos
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ingresos
+
+	/// Coste de la línea en euros. Usa la medida Coste.
+	column ImporteCoste
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Coste
+
+	partition fact_ventas = entity
+		mode: directLake
+		source
+			entityName: fact_ventas
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_ventas'

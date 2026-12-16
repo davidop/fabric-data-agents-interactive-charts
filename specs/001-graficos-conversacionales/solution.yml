@@ -30,7 +30,13 @@ dataset:
   seed: 2026
   year: 2025
   regions: [Madrid, Cataluña, Andalucía, País Vasco]
-  products: [Portátil, Monitor, Teclado, Ratón, Auriculares]
+  # Productos y coste por unidad en euros. Sintético: en un caso real vendría del ERP.
+  unit_costs:
+    Portátil: 620.0
+    Monitor: 140.0
+    Teclado: 28.0
+    Ratón: 14.0
+    Auriculares: 45.0
 
 # Datos que el smoke test sube al Lakehouse antes de ejecutar el notebook.
 seed:

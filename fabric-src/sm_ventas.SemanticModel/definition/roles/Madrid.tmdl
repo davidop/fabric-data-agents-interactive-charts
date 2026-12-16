@@ -1,0 +1,5 @@
+/// Ve solo las ventas de Madrid.
+role 'Ventas Madrid'
+	modelPermission: read
+
+	tablePermission Región = [Región] = "Madrid"

@@ -1,0 +1,30 @@
+/// Catálogo de productos de Contoso Retail.
+table Producto
+
+	/// Clave del producto.
+	column IdProducto
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+	/// Nombre del producto: Portátil, Monitor, Teclado, Ratón o Auriculares.
+	column Producto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Producto
+
+	/// Coste por unidad en euros.
+	column CosteUnitario
+		dataType: double
+		formatString: #,##0.00 "€"
+		summarizeBy: none
+		sourceColumn: CosteUnitario
+
+	partition dim_producto = entity
+		mode: directLake
+		source
+			entityName: dim_producto
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_ventas'

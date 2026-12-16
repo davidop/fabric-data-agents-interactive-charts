@@ -1,6 +1,6 @@
 # Tareas · Spec 001
 
-Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La puerta de validación, que se crea en T07, comprobará ambas cosas.
+Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La puerta de validación comprueba ambas cosas en las tareas hechas.
 
 ## Fase 1 · Especificación
 
@@ -8,17 +8,17 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 ## Fase 2 · Fabric como código
 
-- [ ] T02 (RF-01): generar las ventas sintéticas con semilla fija → `scripts/data/generate_sales.py`
-- [ ] T03 (RF-02): definir el Lakehouse → `fabric-src/lh_ventas.Lakehouse/.platform`
-- [ ] T04 (RF-02): transformar el CSV en un modelo en estrella → `fabric-src/nb_transformar_ventas.Notebook/notebook-content.py`
-- [ ] T05 (RF-03, RNF-05): definir el modelo semántico, sus medidas y un rol de seguridad por región → `fabric-src/sm_ventas.SemanticModel/definition/model.tmdl`
-- [ ] T06 (RF-04): definir el Data Agent y sus instrucciones → `fabric-src/da_ventas.DataAgent/Files/Config/draft/stage_config.json`
-- [ ] T07 (RNF-02): crear la puerta de validación, incluida la excepción de `elements[].id` → `scripts/sdd/validate_spec.py`
-- [ ] T08 (RNF-01): crear un workspace por entorno → `infra/terraform/main.tf`
-- [ ] T09 (RNF-02): parametrizar por entorno → `fabric-src/parameter.yml`
-- [ ] T10 (RNF-03): publicar los ítems con ensayo previo → `scripts/sdd/deploy.py`
-- [ ] T11 (RF-04, RNF-03): publicar el Data Agent con ensayo previo → `scripts/sdd/publish_agent.py`
-- [ ] T12 (RNF-03): comprobar el despliegue → `scripts/sdd/smoke_test.py`
+- [x] T02 (RF-01): generar las ventas sintéticas con semilla fija → `scripts/data/generate_sales.py`
+- [x] T03 (RF-02): definir el Lakehouse → `fabric-src/lh_ventas.Lakehouse/.platform`
+- [x] T04 (RF-02): transformar el CSV en un modelo en estrella → `fabric-src/nb_transformar_ventas.Notebook/notebook-content.py`
+- [x] T05 (RF-03, RNF-05): definir el modelo semántico, sus medidas y un rol de seguridad por región → `fabric-src/sm_ventas.SemanticModel/definition/model.tmdl`
+- [x] T06 (RF-04): definir el Data Agent y sus instrucciones → `fabric-src/da_ventas.DataAgent/Files/Config/draft/stage_config.json`
+- [x] T07 (RNF-02): crear la puerta de validación, incluida la excepción de `elements[].id` → `scripts/sdd/validate_spec.py`
+- [x] T08 (RNF-01): crear un workspace por entorno → `infra/terraform/main.tf`
+- [x] T09 (RNF-02): parametrizar por entorno → `fabric-src/parameter.yml`
+- [x] T10 (RNF-03): publicar los ítems con ensayo previo → `scripts/sdd/deploy.py`
+- [x] T11 (RF-04, RNF-03): publicar el Data Agent con ensayo previo → `scripts/sdd/publish_agent.py`
+- [x] T12 (RNF-03): comprobar el despliegue → `scripts/sdd/smoke_test.py`
 
 ## Fase 3 · Servidor MCP
 
@@ -54,7 +54,7 @@ Nada de esto está hecho. Hasta que se haga, la charla lo presenta como pendient
 - [ ] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino
 - [ ] V03: `publish_agent.py --environment test` publica el agente y el endpoint MCP responde
 - [ ] V04: registrar qué devuelve el endpoint a las seis preguntas y cuántas veces, de diez intentos por pregunta, cumple `ChartSpec` (P-01, P-02)
-- [ ] V05: dos personas con roles distintos hacen la misma pregunta y cada una ve solo su región (P-03)
+- [ ] V05: con el modelo sobre una conexión de identidad fija (D-11), dos personas con roles distintos hacen la misma pregunta y cada una ve solo su región (P-03)
 - [ ] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador
 - [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)
 - [ ] V08: repasar las fuentes de `docs/CAPABILITIES.md` el día antes de la sesión

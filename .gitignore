@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.sample
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Exportaciones de un workspace: contienen IDs reales
+fabric-export/

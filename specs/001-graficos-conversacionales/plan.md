@@ -37,7 +37,7 @@ Cada recurso tiene un solo dueño.
 | Intención | `specs/` | Requisitos, decisiones y contrato | Artefactos desplegables |
 | Infraestructura | Terraform (`microsoft/fabric`) | Workspaces, capacidad asignada y permisos | Ítems de Fabric |
 | Artefactos | `fabric-cicd` | Lakehouse, notebook, modelo semántico y borrador del Data Agent | Workspaces |
-| Publicación del agente | SDK de Python del Data Agent | Pasar el borrador a publicado | Contenido del agente |
+| Publicación del agente | Script propio (`publish_agent.py`) | Pasar el borrador a publicado | Contenido del agente |
 | Operaciones | Fabric CLI | Subir datos, ejecutar el notebook y comprobar tablas | Definiciones |
 | Experiencia | Servidor MCP y widget (TypeScript) | Identidad, validación y dibujo del gráfico | Cálculo de medidas |
 | Entrada | Agente declarativo | Instrucciones y conexión con el servidor MCP | Datos |
@@ -49,13 +49,14 @@ Cada recurso tiene un solo dueño.
 | D-01 | Construir un servidor MCP propio en lugar de usar el gráfico del Data Agent. | El gráfico nativo solo se dibuja dentro de Fabric. |
 | D-02 | La herramienta recibe solo la pregunta. | Si el modelo del host copiara las cifras, podría alterarlas sin que nadie lo notara. |
 | D-03 | Pedir al Data Agent, en sus instrucciones, un bloque JSON con las filas y validarlo siempre. | Es la vía que funciona si el endpoint solo devuelve texto. El formato no está garantizado, de ahí la validación y RF-07. |
-| D-04 | Versionar solo el borrador (`draft/`) del agente y publicarlo con el SDK tras el despliegue. | Microsoft desaconseja editar `published/` a mano, y sin publicar no hay endpoint MCP. El SDK está en vista previa. |
+| D-04 | Versionar solo el borrador (`draft/`) del agente y publicarlo tras el despliegue con la misma llamada que hace el SDK. | Microsoft desaconseja editar `published/` a mano, y sin publicar no hay endpoint MCP. Una sola llamada evita depender del SDK, que está en vista previa. Esa llamada no figura en la referencia pública de la API: se confirma en V03. |
 | D-05 | Modelo semántico en Direct Lake sobre OneLake, con esquema en estrella. | Evita duplicar datos, y la estrella es la recomendación de Microsoft para que el agente genere buen DAX. |
 | D-06 | El Data Agent apunta al modelo semántico por `logicalId` y al workspace con el GUID de ceros. | `fabric-cicd` 1.6.0 sustituye ambos al publicar y despliega el agente después del modelo. Comprobado leyendo su código, no contra un tenant. |
-| D-07 | La URL de OneLake del modelo se resuelve con una regla en `parameter.yml`. | El workspace va dentro de una URL, y la sustitución automática de `fabric-cicd` no cubre ese caso. |
+| D-07 | La URL de OneLake del modelo se resuelve con una regla en `parameter.yml`. | El workspace es un parámetro M llamado `WorkspaceId`, y la sustitución automática de `fabric-cicd` no reconoce esa clave. |
 | D-08 | Identidad de la persona de extremo a extremo (*on-behalf-of*). | Con una identidad compartida, todo el mundo vería los datos de esa identidad y la seguridad por filas no serviría. |
 | D-09 | Adaptador `fixture` por defecto. | La charla no depende de la red ni de un tenant, y nadie llama a Fabric sin querer. |
 | D-10 | Dibujar con `@microsoft/fabric-visuals` si se puede empaquetar en un solo HTML; si no, con ECharts. | Es la misma base visual que usa Fabric. Se decide con una prueba en la fase 4 y se registra en un ADR. |
+| D-11 | Para que los roles por región se apliquen, el modelo debe leer OneLake con una conexión de identidad fija y quien pregunta debe tener solo lectura. | Con inicio de sesión único, cada persona necesita acceso directo a los datos y podría saltarse el modelo. Los roles tampoco se aplican a quien puede editarlo. La conexión se configura en el tenant y está pendiente (V05). |
 
 ### Alternativa si D-03 no resulta fiable
 

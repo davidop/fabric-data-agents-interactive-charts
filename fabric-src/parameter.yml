@@ -1,0 +1,11 @@
+# Qué cambia de un entorno a otro al publicar con fabric-cicd.
+# Las referencias entre ítems no aparecen aquí: usan el logicalId y fabric-cicd lo sustituye solo.
+# El workspace de los parámetros M del modelo semántico sí necesita una regla, porque la
+# sustitución automática no reconoce la clave WorkspaceId.
+find_replace:
+  - find_value: "00000000-0000-0000-0000-000000000000"
+    replace_value:
+      dev: "$workspace.$id"
+      test: "$workspace.$id"
+    item_type: "SemanticModel"
+    item_name: "sm_ventas"

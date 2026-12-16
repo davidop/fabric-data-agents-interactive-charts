@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_transformar_ventas",
+    "description": "Convierte el CSV de ventas en un modelo en estrella."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a946f105-9b5a-4d0f-ba84-77abf08b2773"
+  }
+}
