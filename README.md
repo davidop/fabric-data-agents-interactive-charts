@@ -29,7 +29,7 @@ La pieza que falta es un servidor MCP propio. Recibe la pregunta, consulta el Da
 <br/>
 
 > [!IMPORTANT]
-> **La demo está en construcción.** Ya están la parte de Fabric, definida en archivos, el servidor MCP, que responde con datos simulados, y la presentación. El gráfico dentro de Copilot y el agente declarativo todavía no existen. Nada se ha desplegado aún en un tenant: consulta [qué está comprobado](#qué-está-comprobado).
+> **La demo está en construcción.** Ya están la parte de Fabric, definida en archivos, el servidor MCP y el gráfico interactivo, que funcionan en local con datos simulados, y la presentación. Faltan la conexión con Fabric y el agente declarativo, así que el gráfico todavía no se ha visto dentro de Copilot. Nada se ha desplegado aún en un tenant: consulta [qué está comprobado](#qué-está-comprobado).
 
 > [!NOTE]
 > **Ejemplo de la comunidad, no un repositorio oficial de Microsoft.** Todos los datos de ventas son **sintéticos**.
@@ -73,7 +73,7 @@ Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye l
 | Data Agent | Responder preguntas de ventas, solo con el modelo semántico | [`fabric-src/da_ventas.DataAgent/`](fabric-src/da_ventas.DataAgent/) | Hecho |
 | Scripts de despliegue | Validar, publicar, comprobar y activar el agente | [`scripts/sdd/`](scripts/sdd/) | Hecho |
 | Servidor MCP | Recibir la pregunta y validar los datos del gráfico | [`src/mcp-server/`](src/mcp-server/) | Hecho con datos simulados; falta conectarlo con Fabric |
-| Widget | Dibujar el gráfico en Copilot | – | Pendiente |
+| Widget | Dibujar el gráfico interactivo dentro del chat | [`src/widget/`](src/widget/) | Hecho; falta probarlo en Copilot |
 | Agente declarativo | Llevar la herramienta a Microsoft 365 Copilot | – | Pendiente |
 
 "Hecho" significa escrito y probado en local, no desplegado.
@@ -111,18 +111,29 @@ terraform -chdir=infra/terraform init -backend=false
 terraform -chdir=infra/terraform test
 ```
 
-### Arranca el servidor MCP
+### Prueba el widget y el servidor MCP
 
-**Requisito:** Node.js 24 o posterior.
+**Requisitos:** Node.js 24 o posterior. Las pruebas del widget usan además el navegador instalado: Edge en Windows, Chrome en el resto.
 
 ```bash
-cd src/mcp-server
-npm ci
-npm test
-npm start
+npm ci --prefix src/mcp-server
+npm ci --prefix src/widget
+
+# Un chat de pruebas con el widget real: http://127.0.0.1:3001
+npm run host --prefix src/widget
 ```
 
-El servidor queda en `http://127.0.0.1:3000/mcp`, sin autenticación y solo para tu equipo. Conecta tu cliente MCP por HTTP y llama a `ask_sales_chart` con una de las [preguntas de la demo](#escenario-de-la-sesión). Devuelve el texto y los datos del gráfico, marcados como simulados; todavía no dibuja nada ni llama a Fabric.
+La página hace de Copilot: pregunta al servidor MCP y dibuja el widget que este le entrega. Es solo un host de pruebas.
+
+Para ejecutar los tests o usar el servidor con tu propio cliente MCP:
+
+```bash
+npm test --prefix src/mcp-server
+npm test --prefix src/widget       # también empaqueta el widget
+npm start --prefix src/mcp-server  # http://127.0.0.1:3000/mcp
+```
+
+El servidor no pide autenticación y solo escucha en tu equipo. Conecta tu cliente por HTTP y llama a `ask_sales_chart` con una de las [preguntas de la demo](#escenario-de-la-sesión). Devuelve el texto, los datos del gráfico, marcados como simulados, y la interfaz para dibujarlos. Todavía no llama a Fabric.
 
 Las respuestas están preparadas a partir del CSV: no las ha escrito un Data Agent. Para usar otro puerto, define la variable `PORT`.
 
@@ -226,16 +237,18 @@ Sin este último paso, el endpoint MCP del Data Agent no responde.
 | [Matriz de capacidades](docs/CAPABILITIES.md) | Qué permite hoy cada plataforma, con fuentes y contradicciones |
 | [Especificación](specs/001-graficos-conversacionales/spec.md), [plan](specs/001-graficos-conversacionales/plan.md) y [tareas](specs/001-graficos-conversacionales/tasks.md) | Qué se construye, cómo y qué falta por verificar |
 | [Contrato ejecutable](specs/001-graficos-conversacionales/solution.yml) | Entornos, ítems, datos y preguntas de la demo |
+| [ADR 0001](docs/adr/0001-libreria-de-graficos.md) | Por qué el widget dibuja con la librería de Fabric |
 | [Presentación en HTML](slides/README.md) | Teclas, notas del orador, exportación a PDF y cómo editarla |
 
 ### Mapa del repositorio
 
 ```text
 specs/001-graficos-conversacionales/   Especificación, plan, tareas y contrato ejecutable
-docs/                                  Matriz de capacidades
+docs/                                  Matriz de capacidades y decisiones de arquitectura
 infra/terraform/                       Workspaces y permisos, con tests sobre un proveedor simulado
 fabric-src/                            Lakehouse, notebook, modelo semántico, Data Agent y parameter.yml
 src/mcp-server/                        Servidor MCP, contrato del gráfico y respuestas preparadas
+src/widget/                            Gráfico interactivo y host de pruebas local
 scripts/data/                          Generador de ventas, respuestas preparadas y datos de la presentación
 scripts/sdd/                           Validación, despliegue, comprobación y publicación del agente
 tests/                                 Tests de los datos, la validación, el despliegue y la presentación
@@ -263,7 +276,7 @@ assets/                                Presentación en PowerPoint, banner y log
 | Modo | Qué se ejecuta | Estado | Qué demuestra |
 |---|---|---|---|
 | **ENSAYO** | La validación, los tests de Python y `--dry-run`, en tu equipo | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría |
-| **SIMULADO** | Terraform con un proveedor simulado, el notebook en Spark 3.5 local y el servidor MCP con respuestas preparadas | 🟡 En parte | La lógica funciona; **no** es evidencia de un despliegue. Falta el widget |
+| **SIMULADO** | Terraform con un proveedor simulado, el notebook en Spark 3.5 local, y el servidor MCP y el widget en un navegador, con respuestas preparadas | 🟡 En parte | La lógica funciona; **no** es evidencia de un despliegue. Falta la conexión con el Data Agent |
 | **REAL** | Despliegue, respuestas del agente y gráfico en Copilot, en un tenant | ⏳ Pendiente | [Tareas V01 a V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
 
 <br/>

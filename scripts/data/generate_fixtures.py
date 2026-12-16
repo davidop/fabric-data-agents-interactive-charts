@@ -57,6 +57,11 @@ def percent(value: float) -> str:
     return f"{value * 100:.1f} %".replace(".", ",")
 
 
+def month(key: str) -> str:
+    names = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+    return names[int(key[5:]) - 1]
+
+
 def summary(question_id: str, rows: list[dict]) -> tuple[str, str]:
     """Título del gráfico y conclusión, con las cifras calculadas."""
     if question_id == "Q1":
@@ -75,7 +80,7 @@ def summary(question_id: str, rows: list[dict]) -> tuple[str, str]:
         return "Ingresos por producto", f"{top['Producto']} supone el {percent(top['Ingresos'] / total)} de los ingresos."
     if question_id == "Q5":
         low = min(rows, key=lambda row: row["Margen %"])
-        return "Margen % por mes y región", (f"El porcentaje de margen más bajo es el de {low['Región']} en {low['Mes']}: "
+        return "Margen % por mes y región", (f"El porcentaje de margen más bajo es el de {low['Región']} en {month(low['Mes'])}: "
                                              f"{percent(low['Margen %'])}.")
     raise ValueError(f"{question_id}: pregunta sin respuesta preparada")
 

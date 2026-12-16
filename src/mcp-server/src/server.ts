@@ -9,7 +9,10 @@ const DESCRIPTION = `Responde preguntas sobre las ventas de Contoso Retail en 20
 No la uses para previsiones, clientes, empleados ni inventario.
 Pasa la pregunta con las palabras de la persona. No incluyas cifras que no haya escrito.`;
 
-export function createServer(agent: DataAgent): McpServer {
+const WIDGET_URI = "ui://ventas/grafico.html";
+
+/** `widget` es el HTML que el host dibuja junto a cada respuesta de la herramienta (MCP Apps). */
+export function createServer(agent: DataAgent, widget: string): McpServer {
   const server = new McpServer({ name: "graficos-conversacionales", version: "0.1.0" });
 
   server.registerTool(
@@ -21,6 +24,7 @@ export function createServer(agent: DataAgent): McpServer {
         question: z.string().trim().min(1).max(1000).describe("La pregunta, tal como la ha escrito la persona"),
       }),
       annotations: { readOnlyHint: true },
+      _meta: { ui: { resourceUri: WIDGET_URI } },
     },
     async ({ question }) => {
       let reply: string;
@@ -38,5 +42,10 @@ export function createServer(agent: DataAgent): McpServer {
       };
     },
   );
+
+  const mimeType = "text/html;profile=mcp-app";
+  server.registerResource("Gráfico de ventas", WIDGET_URI, { mimeType }, async (uri) => ({
+    contents: [{ uri: uri.href, mimeType, text: widget }],
+  }));
   return server;
 }

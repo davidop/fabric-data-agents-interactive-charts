@@ -1,25 +1,7 @@
 import { Ajv } from "@modelcontextprotocol/server/validators/ajv";
 
 import schema from "../schema/chart-spec.schema.json" with { type: "json" };
-
-export interface ChartSpec {
-  version: string;
-  type: "line" | "column" | "stackedColumn" | "pie";
-  title: string;
-  x: string;
-  y: string;
-  series: string | null;
-  rows: Record<string, string | number>[];
-  truncated: boolean;
-  source: { agent: string; simulated: boolean };
-}
-
-/** Siempre hay texto. Si no hay gráfico, hay un motivo (RF-07). */
-export interface Answer {
-  text: string;
-  chart: ChartSpec | null;
-  reason: string | null;
-}
+import type { Answer, ChartSpec } from "../schema/chart-spec.ts";
 
 const AGENT = "da_ventas";
 const MAX_PIE_SLICES = 6;

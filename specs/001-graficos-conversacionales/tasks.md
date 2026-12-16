@@ -30,9 +30,9 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 ## Fase 4 · Widget
 
-- [ ] T18 (RF-08, RNF-07): dibujar el gráfico interactivo → `src/widget/src/main.ts`
-- [ ] T19 (RNF-07): registrar la librería de gráficos elegida → `docs/adr/0001-libreria-de-graficos.md`
-- [ ] T20 (RF-08, RNF-04): probar las preguntas en un host local → `src/widget/test/host.html`
+- [x] T18 (RF-08, RNF-07): dibujar el gráfico interactivo → `src/widget/src/main.tsx`
+- [x] T19 (RNF-07): registrar la librería de gráficos elegida → `docs/adr/0001-libreria-de-graficos.md`
+- [x] T20 (RF-08, RNF-04): probar las preguntas en un host local → `src/widget/test/host.html`
 
 ## Fase 5 · Conexión con Fabric
 

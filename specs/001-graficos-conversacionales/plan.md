@@ -55,11 +55,11 @@ Cada recurso tiene un solo dueño.
 | D-07 | La URL de OneLake del modelo se resuelve con una regla en `parameter.yml`. | El workspace es un parámetro M llamado `WorkspaceId`, y la sustitución automática de `fabric-cicd` no reconoce esa clave. |
 | D-08 | Identidad de la persona de extremo a extremo (*on-behalf-of*). | Con una identidad compartida, todo el mundo vería los datos de esa identidad y la seguridad por filas no serviría. |
 | D-09 | Adaptador `fixture` por defecto. | La charla no depende de la red ni de un tenant, y nadie llama a Fabric sin querer. |
-| D-10 | Dibujar con `@microsoft/fabric-visuals` si se puede empaquetar en un solo HTML; si no, con ECharts. | Es la misma base visual que usa Fabric. Se decide con una prueba en la fase 4 y se registra en un ADR. |
+| D-10 | Dibujar con `@microsoft/fabric-visuals`. | Es la misma base visual que usa Fabric y cabe en un solo HTML sin red ni `eval`. La prueba y la alternativa están en el [ADR 0001](../../docs/adr/0001-libreria-de-graficos.md). |
 | D-11 | Para que los roles por región se apliquen, el modelo debe leer OneLake con una conexión de identidad fija y quien pregunta debe tener solo lectura. | Con inicio de sesión único, cada persona necesita acceso directo a los datos y podría saltarse el modelo. Los roles tampoco se aplican a quien puede editarlo. La conexión se configura en el tenant y está pendiente (V05). |
 | D-12 | Las respuestas del adaptador `fixture` se preparan desde el CSV con `scripts/data/generate_fixtures.py`. | Las cifras cuadran con los datos, pero no demuestran cómo responde el agente. Cuando se complete V04 se podrán sustituir por respuestas reales. |
 | D-13 | TypeScript con el SDK de MCP v2, ejecutado directamente por Node 24. | No hay paso de compilación, y el mismo endpoint atiende a clientes con el protocolo nuevo y con el anterior. |
-| D-14 | La herramienta no declara interfaz hasta que exista el widget (fase 4). | Declarar una interfaz que no existe haría fallar al host. |
+| D-14 | El servidor entrega el widget ya empaquetado y no arranca si falta. | Así la herramienta nunca declara una interfaz que no existe. El archivo no se guarda en Git: se genera con `npm run build`. |
 | D-15 | El servidor solo escucha en `127.0.0.1` y no pide autenticación. | Basta para la demo local. Antes de exponerlo hacen falta D-08 y las fases 5 y 6. |
 
 ### Alternativa si D-03 no resulta fiable

@@ -12,7 +12,7 @@ import { solution } from "./contract.ts";
 const servers: Awaited<ReturnType<typeof listen>>[] = [];
 
 async function connect(agent: DataAgent) {
-  const server = await listen(agent, { port: 0 });
+  const server = await listen(agent, { port: 0, widget: "<!doctype html><title>Widget</title>" });
   servers.push(server);
   const url = new URL(`http://127.0.0.1:${(server.address() as AddressInfo).port}/mcp`);
   const client = new Client({ name: "pruebas", version: "1.0.0" });
@@ -35,6 +35,16 @@ test("expone una sola herramienta, de solo lectura, que recibe solo la pregunta"
   assert.deepEqual(tool!.inputSchema.required, ["question"]);
   assert.equal(tool!.annotations?.readOnlyHint, true);
   assert.ok(tool!.description!.length <= 1024, "Copilot ignora lo que pase de 1.024 caracteres");
+});
+
+test("la herramienta declara su interfaz y el servidor la entrega", async () => {
+  const { tools: [tool] } = await client.listTools();
+  const { resourceUri } = tool!._meta!.ui as { resourceUri: string };
+  assert.match(resourceUri, /^ui:\/\//);
+  const { contents } = await client.readResource({ uri: resourceUri });
+  assert.equal(contents.length, 1);
+  assert.equal(contents[0]!.mimeType, "text/html;profile=mcp-app");
+  assert.equal((contents[0] as { text: string }).text, "<!doctype html><title>Widget</title>");
 });
 
 test("una pregunta con datos devuelve el gráfico, etiquetado como simulado", async () => {

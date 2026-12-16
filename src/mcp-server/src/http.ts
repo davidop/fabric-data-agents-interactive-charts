@@ -8,8 +8,8 @@ import type { DataAgent } from "./adapters/index.ts";
 import { createServer } from "./server.ts";
 
 /** Sirve el MCP en http://127.0.0.1:<port>/mcp. Solo escucha en el propio equipo. */
-export async function listen(agent: DataAgent, { port }: { port: number }): Promise<Server> {
-  const handle = toNodeHandler(createMcpHandler(() => createServer(agent)));
+export async function listen(agent: DataAgent, { port, widget }: { port: number; widget: string }): Promise<Server> {
+  const handle = toNodeHandler(createMcpHandler(() => createServer(agent, widget)));
   const validHost = localhostHostValidation();
   const validOrigin = localhostOriginValidation();
 
