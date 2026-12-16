@@ -1,0 +1,108 @@
+# Contrato de la solución: la parte de la especificación que leen las máquinas.
+# Lo consumen Terraform (workspaces), fabric-cicd (ítems), Fabric CLI (smoke test),
+# el generador de datos y los tests del servidor MCP.
+# Si cambia aquí, cambia el despliegue. No añadas GUIDs ni secretos.
+solution: graficos-conversacionales
+
+environments:
+  dev:
+    workspace: ws-graficosia-dev
+  test:
+    workspace: ws-graficosia-test
+
+items:
+  - name: lh_ventas
+    type: Lakehouse
+    requirements: [RF-02]
+  - name: nb_transformar_ventas
+    type: Notebook
+    requirements: [RF-02]
+  - name: sm_ventas
+    type: SemanticModel
+    requirements: [RF-03]
+  - name: da_ventas
+    type: DataAgent
+    requirements: [RF-04]
+
+# Ventas sintéticas. El generador usa estos valores y la puerta comprueba el resultado.
+dataset:
+  path: data/raw/sales.csv
+  seed: 2026
+  year: 2025
+  regions: [Madrid, Cataluña, Andalucía, País Vasco]
+  products: [Portátil, Monitor, Teclado, Ratón, Auriculares]
+
+# Datos que el smoke test sube al Lakehouse antes de ejecutar el notebook.
+seed:
+  lakehouse: lh_ventas
+  source: data/raw/sales.csv
+  target: Files/raw
+
+# Qué se ejecuta y qué tiene que existir después para dar el despliegue por bueno.
+verify:
+  run: nb_transformar_ventas.Notebook
+  tables:
+    - Tables/dbo/fact_ventas
+    - Tables/dbo/dim_fecha
+    - Tables/dbo/dim_producto
+    - Tables/dbo/dim_region
+
+# El endpoint MCP de un Data Agent solo funciona cuando el agente está publicado.
+# La descripción es la que leen los orquestadores para decidir cuándo llamarlo.
+agent:
+  item: da_ventas
+  source: sm_ventas
+  publish_description: >-
+    Responde preguntas sobre las ventas de Contoso Retail en 2025: ingresos, coste,
+    margen y porcentaje de margen por mes, región y producto. No tiene datos de
+    clientes, empleados, inventario ni previsiones.
+
+mcp:
+  tool: ask_sales_chart
+  resource: ui://ventas/grafico.html
+  default_adapter: fixture
+  adapters: [fixture, fabric]
+
+chart_spec:
+  version: "1.0"
+  types: [line, column, stackedColumn, pie]
+  # Mismo límite que los gráficos nativos del Data Agent.
+  max_rows: 200
+
+# Cada pregunta con respuesta debe producir este gráfico y este número de filas.
+# Las medidas usan los nombres del modelo semántico.
+demo_questions:
+  - id: Q1
+    question: ¿Cómo evolucionaron los ingresos mes a mes en 2025?
+    chart: line
+    measure: Ingresos
+    dimensions: [Mes]
+    rows: 12
+  - id: Q2
+    question: Compara los ingresos de 2025 por región.
+    chart: column
+    measure: Ingresos
+    dimensions: [Región]
+    rows: 4
+  - id: Q3
+    question: Desglosa los ingresos de cada región por producto.
+    chart: stackedColumn
+    measure: Ingresos
+    dimensions: [Región, Producto]
+    rows: 20
+  - id: Q4
+    question: ¿Qué peso tiene cada producto en los ingresos?
+    chart: pie
+    measure: Ingresos
+    dimensions: [Producto]
+    rows: 5
+  - id: Q5
+    question: ¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?
+    chart: line
+    measure: Margen %
+    dimensions: [Mes, Región]
+    rows: 48
+  # Sin respuesta en los datos: devuelve texto y ningún gráfico (RF-07).
+  - id: Q6
+    question: ¿Qué ventas tendremos en 2027?
+    chart: null

@@ -1,0 +1,85 @@
+# Plan técnico · Spec 001
+
+## Recorrido de una pregunta
+
+```mermaid
+sequenceDiagram
+    actor U as Persona
+    participant H as Microsoft 365 Copilot
+    participant S as Servidor MCP propio
+    participant D as Data Agent (endpoint MCP)
+    participant M as Modelo semántico
+    U->>H: ¿Cómo evolucionaron los ingresos?
+    H->>S: ask_sales_chart(pregunta)
+    S->>D: pregunta, con la identidad de la persona
+    D->>M: DAX, con los permisos de la persona
+    M-->>D: filas
+    D-->>S: respuesta
+    S->>S: valida contra ChartSpec
+    alt cumple el contrato
+        S-->>H: resumen + ChartSpec
+        H->>S: lee ui://ventas/grafico.html
+        H-->>U: gráfico interactivo
+    else no lo cumple
+        S-->>H: texto del agente + motivo
+        H-->>U: respuesta sin gráfico
+    end
+```
+
+En el ensayo local, un host de pruebas ocupa el lugar de Copilot y el adaptador `fixture` el del Data Agent. El resto del recorrido es el mismo código.
+
+## Reparto de responsabilidades
+
+Cada recurso tiene un solo dueño.
+
+| Capa | Herramienta | Qué gestiona | Qué no gestiona |
+|---|---|---|---|
+| Intención | `specs/` | Requisitos, decisiones y contrato | Artefactos desplegables |
+| Infraestructura | Terraform (`microsoft/fabric`) | Workspaces, capacidad asignada y permisos | Ítems de Fabric |
+| Artefactos | `fabric-cicd` | Lakehouse, notebook, modelo semántico y borrador del Data Agent | Workspaces |
+| Publicación del agente | SDK de Python del Data Agent | Pasar el borrador a publicado | Contenido del agente |
+| Operaciones | Fabric CLI | Subir datos, ejecutar el notebook y comprobar tablas | Definiciones |
+| Experiencia | Servidor MCP y widget (TypeScript) | Identidad, validación y dibujo del gráfico | Cálculo de medidas |
+| Entrada | Agente declarativo | Instrucciones y conexión con el servidor MCP | Datos |
+
+## Decisiones
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-01 | Construir un servidor MCP propio en lugar de usar el gráfico del Data Agent. | El gráfico nativo solo se dibuja dentro de Fabric. |
+| D-02 | La herramienta recibe solo la pregunta. | Si el modelo del host copiara las cifras, podría alterarlas sin que nadie lo notara. |
+| D-03 | Pedir al Data Agent, en sus instrucciones, un bloque JSON con las filas y validarlo siempre. | Es la vía que funciona si el endpoint solo devuelve texto. El formato no está garantizado, de ahí la validación y RF-07. |
+| D-04 | Versionar solo el borrador (`draft/`) del agente y publicarlo con el SDK tras el despliegue. | Microsoft desaconseja editar `published/` a mano, y sin publicar no hay endpoint MCP. El SDK está en vista previa. |
+| D-05 | Modelo semántico en Direct Lake sobre OneLake, con esquema en estrella. | Evita duplicar datos, y la estrella es la recomendación de Microsoft para que el agente genere buen DAX. |
+| D-06 | El Data Agent apunta al modelo semántico por `logicalId` y al workspace con el GUID de ceros. | `fabric-cicd` 1.6.0 sustituye ambos al publicar y despliega el agente después del modelo. Comprobado leyendo su código, no contra un tenant. |
+| D-07 | La URL de OneLake del modelo se resuelve con una regla en `parameter.yml`. | El workspace va dentro de una URL, y la sustitución automática de `fabric-cicd` no cubre ese caso. |
+| D-08 | Identidad de la persona de extremo a extremo (*on-behalf-of*). | Con una identidad compartida, todo el mundo vería los datos de esa identidad y la seguridad por filas no serviría. |
+| D-09 | Adaptador `fixture` por defecto. | La charla no depende de la red ni de un tenant, y nadie llama a Fabric sin querer. |
+| D-10 | Dibujar con `@microsoft/fabric-visuals` si se puede empaquetar en un solo HTML; si no, con ECharts. | Es la misma base visual que usa Fabric. Se decide con una prueba en la fase 4 y se registra en un ADR. |
+
+### Alternativa si D-03 no resulta fiable
+
+Si V04 demuestra que el agente no mantiene el formato, hay dos salidas, en este orden:
+
+1. Leer la especificación del gráfico de los pasos de la ejecución. Microsoft indica que se emite ahí, pero esa interfaz no es el endpoint MCP.
+2. Que el servidor ejecute contra el modelo semántico el DAX que devuelva el agente. Las cifras serían exactas, a cambio de otra integración y otros permisos.
+
+## Fases
+
+| Fase | Qué se entrega | Cómo se comprueba |
+|---|---|---|
+| 1 | Especificación, contrato y matriz de capacidades | Aprobación de una persona |
+| 2 | Datos, ítems de Fabric, Terraform, puerta y despliegue | Puerta, `pytest`, `--dry-run` y `terraform test` |
+| 3 | `ChartSpec`, servidor MCP y adaptador `fixture` | Tests de contrato y cliente MCP local |
+| 4 | Widget | Navegador con un host de pruebas y capturas |
+| 5 | Adaptador `fabric` | Tests contra un servidor MCP simulado |
+| 6 | Agente declarativo, documentación y CI | Puerta completa en GitHub Actions |
+
+## Riesgos
+
+| Riesgo | Efecto | Respuesta |
+|---|---|---|
+| El esquema del Data Agent o del modelo no coincide con el de un ítem exportado | El despliegue real falla | Marcar `REQUIERE EXPORTACIÓN REAL` y cubrirlo con una tarea V. No inventar el esquema. |
+| El abstract promete gráficos "desde Microsoft Teams" | Expectativa que la demo no cumple | Explicar en la charla las vías que existen hoy, según la [matriz](../../docs/CAPABILITIES.md). |
+| La documentación cambia antes de la sesión | Afirmaciones caducadas | Repasar la matriz el día antes de grabar o presentar (V08). |
+| El widget muestra datos simulados y alguien los toma por reales | Pérdida de credibilidad | Etiqueta visible en el propio gráfico (RNF-04). |

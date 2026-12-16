@@ -1,0 +1,60 @@
+# Tareas · Spec 001
+
+Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La puerta de validación, que se crea en T07, comprobará ambas cosas.
+
+## Fase 1 · Especificación
+
+- [x] T01 (RNF-09): documentar qué permite hoy cada plataforma → `docs/CAPABILITIES.md`
+
+## Fase 2 · Fabric como código
+
+- [ ] T02 (RF-01): generar las ventas sintéticas con semilla fija → `scripts/data/generate_sales.py`
+- [ ] T03 (RF-02): definir el Lakehouse → `fabric-src/lh_ventas.Lakehouse/.platform`
+- [ ] T04 (RF-02): transformar el CSV en un modelo en estrella → `fabric-src/nb_transformar_ventas.Notebook/notebook-content.py`
+- [ ] T05 (RF-03, RNF-05): definir el modelo semántico, sus medidas y un rol de seguridad por región → `fabric-src/sm_ventas.SemanticModel/definition/model.tmdl`
+- [ ] T06 (RF-04): definir el Data Agent y sus instrucciones → `fabric-src/da_ventas.DataAgent/Files/Config/draft/stage_config.json`
+- [ ] T07 (RNF-02): crear la puerta de validación, incluida la excepción de `elements[].id` → `scripts/sdd/validate_spec.py`
+- [ ] T08 (RNF-01): crear un workspace por entorno → `infra/terraform/main.tf`
+- [ ] T09 (RNF-02): parametrizar por entorno → `fabric-src/parameter.yml`
+- [ ] T10 (RNF-03): publicar los ítems con ensayo previo → `scripts/sdd/deploy.py`
+- [ ] T11 (RF-04, RNF-03): publicar el Data Agent con ensayo previo → `scripts/sdd/publish_agent.py`
+- [ ] T12 (RNF-03): comprobar el despliegue → `scripts/sdd/smoke_test.py`
+
+## Fase 3 · Servidor MCP
+
+- [ ] T13 (RF-06): definir el contrato del gráfico → `src/mcp-server/schema/chart-spec.schema.json`
+- [ ] T14 (RF-05): exponer `ask_sales_chart` → `src/mcp-server/src/server.ts`
+- [ ] T15 (RF-07): validar la respuesta y degradar a texto → `src/mcp-server/src/chart-spec.ts`
+- [ ] T16 (RNF-03, RNF-04): responder con datos grabados y etiquetados → `src/mcp-server/src/adapters/fixture.ts`
+- [ ] T17 (RNF-06): comparar los totales de cada pregunta con el CSV → `src/mcp-server/test/totals.test.ts`
+
+## Fase 4 · Widget
+
+- [ ] T18 (RF-08, RNF-07): dibujar el gráfico interactivo → `src/widget/src/main.ts`
+- [ ] T19 (RNF-07): registrar la librería de gráficos elegida → `docs/adr/0001-libreria-de-graficos.md`
+- [ ] T20 (RF-08, RNF-04): probar las preguntas en un host local → `src/widget/test/host.html`
+
+## Fase 5 · Conexión con Fabric
+
+- [ ] T21 (RNF-05): consultar el Data Agent con la identidad de la persona → `src/mcp-server/src/adapters/fabric.ts`
+
+## Fase 6 · Experiencia y cierre
+
+- [ ] T22 (RF-09): definir el agente declarativo → `src/m365-agent/appPackage/declarativeAgent.json`
+- [ ] T23 (RNF-05): documentar identidad, permisos y riesgos → `docs/SECURITY.md`
+- [ ] T24 (RNF-04): escribir el guion de la demo y el plan B → `docs/demo/RUNBOOK.md`
+- [ ] T25 (RNF-04): separar ENSAYO, SIMULADO y REAL → `README.md`
+- [ ] T26 (RNF-08): validar cada PR → `.github/workflows/validate.yml`
+
+## Verificación contra un tenant real
+
+Nada de esto está hecho. Hasta que se haga, la charla lo presenta como pendiente.
+
+- [ ] V01: `terraform apply` crea los dos workspaces
+- [ ] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino
+- [ ] V03: `publish_agent.py --environment test` publica el agente y el endpoint MCP responde
+- [ ] V04: registrar qué devuelve el endpoint a las seis preguntas y cuántas veces, de diez intentos por pregunta, cumple `ChartSpec` (P-01, P-02)
+- [ ] V05: dos personas con roles distintos hacen la misma pregunta y cada una ve solo su región (P-03)
+- [ ] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador
+- [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)
+- [ ] V08: repasar las fuentes de `docs/CAPABILITIES.md` el día antes de la sesión
