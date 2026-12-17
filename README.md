@@ -277,7 +277,7 @@ Sustituye al Codespace del apartado anterior, que se para si no se usa. Necesita
 **1. Publica la imagen**
 
 1. En la pestaña **Actions**, ejecuta el workflow **image**. Al terminar, su resumen muestra el valor de `image` para Terraform.
-2. La primera vez, la imagen es privada. Cámbiala a [**pública**](https://docs.github.com/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility) en los ajustes del paquete. GitHub no permite volver a hacerla privada.
+2. Comprueba que la imagen es pública: la página del paquete debe abrirse sin iniciar sesión. En este repositorio lo fue desde el principio. Si la tuya es privada, [cambia su visibilidad](https://docs.github.com/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility). GitHub no permite volver a hacerla privada.
 
 Para probarla antes en tu equipo, con Docker:
 
