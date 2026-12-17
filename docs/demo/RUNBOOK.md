@@ -15,6 +15,8 @@ Con la versión A, decidlo al empezar: "Esto es el servidor y el gráfico de ver
 
 Con la C: "Esto sí es Copilot, con nuestro servidor y nuestro gráfico. Las respuestas están preparadas: todavía no consulta Fabric".
 
+En la A y en la C solo hay respuesta para las seis preguntas del guion. **No pulséis los botones que sugiere Copilot al final de cada respuesta**, como "consulta las ventas totales de 2025": el servidor contestará que no tiene esa respuesta preparada.
+
 ## Antes de la sesión
 
 El día antes:
@@ -94,7 +96,7 @@ Los tiempos son una propuesta: ajustadlos en el ensayo. En la versión A cada re
 
 - **Qué se ve:** un texto, el motivo y ningún gráfico.
 - **Decir:** "No hay previsiones en el modelo, así que no dibuja nada. Esto también es una función."
-- **Cuidado en la versión C:** en la prueba, Copilot se ofreció a hacer una estimación. No la aceptéis: las cifras no saldrían de los datos.
+- **En la versión C:** si alguien pide una estimación, Copilot debería negarse, como hizo en la prueba. Si llama "reales" a las ventas de 2025, aclarad que son sintéticas.
 
 ### 6. Cómo está hecho · 2 min
 

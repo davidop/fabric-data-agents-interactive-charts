@@ -95,7 +95,8 @@ Solo está hecha V06, y V09 en parte, ambas con datos simulados. Hasta que se ha
 | Estado del servidor durante la prueba | Sin errores ni reinicios |
 | Preguntas 1 a 5 en Copilot | Todas las cifras y conclusiones del texto coinciden con los datos. Copilot avisa de que son simulados |
 | Gráficos en Copilot | Captura del de la pregunta 1. De los demás solo se guardó el texto |
-| Pregunta 6 en Copilot | Dice que no hay previsiones y no da ninguna cifra, pero **se ofrece a hacer una estimación**, algo que no debía hacer. Después se añadió una regla a sus instrucciones; falta repetir la pregunta |
+| Pregunta 6 en Copilot | Dice que no hay previsiones y no da ninguna cifra, pero **se ofrece a hacer una estimación**, algo que no debía hacer |
+| Pregunta 6, tras añadir una regla a sus instrucciones | Ya no ofrece la estimación y, si se le pide, se niega sin dar cifras. Pero llama "ventas reales" a las de 2025, que son sintéticas. Se añadió otra regla; falta repetir la prueba |
 | `terraform destroy` | Pendiente |
 
-**Qué no demuestra:** nada sobre Fabric, el Data Agent ni la identidad de la persona. Tampoco se anotó cuánto tarda cada respuesta, ni se probó qué hace Copilot si se acepta la estimación.
+**Qué no demuestra:** nada sobre Fabric, el Data Agent ni la identidad de la persona. Tampoco se anotó cuánto tarda cada respuesta.
