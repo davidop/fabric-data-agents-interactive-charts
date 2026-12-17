@@ -1,0 +1,9 @@
+{
+  "name": "Gráficos conversacionales",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-24-trixie",
+  "postCreateCommand": "npm ci --prefix src/mcp-server && npm ci --prefix src/widget && npm run build --prefix src/widget",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Servidor MCP", "onAutoForward": "silent" }
+  }
+}
