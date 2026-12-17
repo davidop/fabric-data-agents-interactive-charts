@@ -65,7 +65,7 @@ Solo está hecha V06, y V09 en parte, ambas con datos simulados. Hasta que se ha
 - [ ] V05: con el modelo sobre una conexión de identidad fija (D-11), dos personas con roles distintos hacen la misma pregunta y cada una ve solo su región (P-03)
 - [x] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador. Hecho el 17 de diciembre de 2026 con el adaptador `fixture` y sin autenticación; el detalle está [más abajo](#registro-de-v06)
 - [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)
-- [ ] V08: repasar las fuentes de `docs/CAPABILITIES.md` el día antes de la sesión
+- [x] V08: repasar las fuentes de `docs/CAPABILITIES.md` antes de la sesión. Hecho el 17 de diciembre de 2026, antes de grabar: ningún estado ha cambiado y se añade Fabric IQ, que faltaba
 - [ ] V09: `terraform apply` en `infra/container-app` crea el servidor, las seis preguntas responden desde Copilot y `terraform destroy` lo borra todo. Hecho el 17 de diciembre de 2026, salvo el borrado; el detalle está [más abajo](#registro-de-v09)
 
 ### Registro de V06

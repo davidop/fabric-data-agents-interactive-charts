@@ -1,6 +1,6 @@
 # Qué se puede hacer hoy y qué falta por validar
 
-**Fecha de consulta de todas las fuentes:** 16 de diciembre de 2026, salvo donde se indica otra. Todo sale de documentación oficial. En un tenant solo se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06) y [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09)).
+**Fecha de consulta de todas las fuentes:** 17 de diciembre de 2026. Todo sale de documentación oficial. En un tenant solo se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06) y [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09)).
 
 | Estado | Qué significa aquí |
 |---|---|
@@ -20,6 +20,8 @@
 
 **La conclusión para la charla:** en Microsoft 365 Copilot se puede ofrecer un gráfico interactivo propio con MCP Apps. En Teams existen vías, pero la de esta demo no está confirmada.
 
+**Si no necesitas decidir cómo es el gráfico,** mira antes [Fabric IQ](#fabric-iq-la-alternativa-sin-servidor-propio): responde en Copilot sobre modelos semánticos de Power BI sin construir un servidor.
+
 ## Detalle
 
 ### Data Agent y sus gráficos
@@ -31,7 +33,7 @@
 | Reconstruir el gráfico a partir de su especificación | REQUIERE VALIDACIÓN | Se emite en los pasos de la ejecución, pero no consta que el endpoint MCP la devuelva | [Limitaciones](https://learn.microsoft.com/fabric/data-science/data-agent-visuals#limitations) |
 | Data Agent publicado como servidor MCP | DISPONIBLE | Una sola herramienta; el ejemplo oficial lee solo bloques de texto. Sin publicar, el endpoint da error | [Servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server) |
 | Registro dinámico de clientes en ese endpoint | NO SOPORTADO | El cliente debe obtener por su cuenta el token de Fabric | [Servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server#how-it-works) |
-| Llamar a ese endpoint en nombre de la persona | REQUIERE VALIDACIÓN | Foundry documenta el permiso delegado `DataAgent.Execute.All`; no consta para un servidor propio. Consultado el 17 de diciembre de 2026 | [Delegación en Foundry](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-user-delegation) |
+| Llamar a ese endpoint en nombre de la persona | REQUIERE VALIDACIÓN | Foundry documenta el permiso delegado `DataAgent.Execute.All`; no consta para un servidor propio | [Delegación en Foundry](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-user-delegation) |
 | Modelo semántico como fuente | DISPONIBLE | Basta permiso de lectura sobre el modelo; no hace falta acceso al workspace | [Permisos](https://learn.microsoft.com/fabric/data-science/data-agent-sharing) |
 | Consultas de ejemplo sobre un modelo semántico | VISTA PREVIA | Ver la contradicción C-01 | [Modelos semánticos](https://learn.microsoft.com/fabric/data-science/data-agent-semantic-model-sources#configuration-previews) |
 
@@ -42,17 +44,29 @@
 | Publicar un Data Agent en Microsoft 365 Copilot | DISPONIBLE | El orquestador de Copilot puede reescribir la respuesta | [Microsoft Copilot](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-365-copilot) |
 | Gráficos con *code interpreter* a partir de la respuesta | DISPONIBLE | La documentación lo menciona también dentro de Teams | [Microsoft Copilot](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-365-copilot#how-it-works) |
 | MCP Apps en agentes declarativos | DISPONIBLE desde marzo de 2026 | Servidor MCP remoto, con OAuth 2.1 o SSO de Entra. Anónimo, solo en desarrollo: así lo hemos probado nosotros el 17 de diciembre de 2026 | [Disponibilidad](https://learn.microsoft.com/power-apps/maker/model-driven-apps/generate-mcp-app-widgets) · [MCP Apps](https://learn.microsoft.com/plugins/plugin-mcp-apps) |
-| Descubrimiento de herramientas MCP al ejecutarse | DISPONIBLE | El paquete del agente no lleva una copia de la herramienta. Copilot valida los cambios antes de usarlos. Consultado el 17 de diciembre de 2026 | [Descubrimiento dinámico](https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery) |
+| Descubrimiento de herramientas MCP al ejecutarse | DISPONIBLE | El paquete del agente no lleva una copia de la herramienta. Copilot valida los cambios antes de usarlos | [Descubrimiento dinámico](https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery) |
 | Pantalla completa del widget | DISPONIBLE, no en todos los hosts | Hay que comprobarlo antes de mostrar el botón | [Solución de problemas](https://learn.microsoft.com/plugins/plugin-mcp-apps-troubleshooting#fullscreen-doesnt-work-in-some-copilot-hosts) |
 | Ese mismo widget al abrir el agente declarativo desde Teams | REQUIERE VALIDACIÓN | La documentación consultada no publica una lista de hosts compatibles | [MCP Apps](https://learn.microsoft.com/plugins/plugin-mcp-apps) |
 | Widgets HTML de un bot propio en Teams | VISTA PREVIA | Admite widgets de un servidor MCP. Su contenido no se puede exportar con las API de exportación | [Widgets HTML](https://learn.microsoft.com/microsoftteams/platform/html-widgets/send-html-widgets) · [Widgets de MCP](https://learn.microsoft.com/microsoftteams/platform/html-widgets/serve-html-widgets) |
+
+### Fabric IQ, la alternativa sin servidor propio
+
+Responde directamente sobre informes y modelos semánticos de Power BI. No usa el Data Agent.
+
+| Capacidad | Estado | Qué implica | Fuente |
+|---|---|---|---|
+| Preguntar a un informe o a un modelo semántico desde Microsoft 365 Copilot | DISPONIBLE desde septiembre de 2026 | Respeta los permisos y la seguridad por filas de cada persona. Requiere licencia Microsoft 365 Copilot Premium | [Copilot Chat](https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview) · [Novedades](https://learn.microsoft.com/fabric/fundamentals/whats-new#generally-available-features) |
+| Un agente declarativo propio sobre Fabric IQ, con gráficos de *code interpreter* | DISPONIBLE | Se le pueden dar pautas sobre el gráfico, pero lo genera Copilot. Puede añadir espera | [Agente declarativo](https://learn.microsoft.com/fabric/iq/connectors/declarative-agent) |
+| Gráfico interactivo en la respuesta, sin *code interpreter* | REQUIERE VALIDACIÓN | Las novedades de Copilot dicen que la capacidad `Fabric` permite "visualizar" datos; la referencia del manifiesto solo habla de basar las respuestas en ellos | [Novedades de Copilot](https://learn.microsoft.com/microsoft-365/copilot/extensibility/whats-new#october-2026) · [Manifiesto 1.9](https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9#fabric-object) |
+
+**Cuándo compensa la vía de esta demo:** cuando hay que decidir el tipo y el aspecto del gráfico, comprobar los datos antes de dibujarlos o usar fuentes del Data Agent que no son de Power BI.
 
 ### Copilot Studio
 
 | Capacidad | Estado | Qué implica | Fuente |
 |---|---|---|---|
 | Data Agent como herramienta (Fabric IQ Data MCP) | DISPONIBLE desde agosto de 2026 | Requiere un agente sobre el *harness* de GitHub Copilot | [Novedades](https://learn.microsoft.com/fabric/fundamentals/whats-new#generally-available-features) · [Como herramienta](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool) |
-| Data Agent como agente conectado | VISTA PREVIA | Es la experiencia anterior | [Agente conectado](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio) |
+| Data Agent como agente conectado | VISTA PREVIA | Es la experiencia anterior. Microsoft no la admite en Microsoft 365 Copilot; solo la ha validado en Teams | [Agente conectado](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio) |
 | MCP Apps en Microsoft Copilot y en el chat de vista previa | DISPONIBLE | Conectar un servidor MCP no basta: la herramienta debe declarar su interfaz | [MCP Apps](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps) |
 | MCP Apps en Teams o en el chat web | NO SOPORTADO | Un agente de Copilot Studio publicado en Teams no mostrará el widget | [MCP Apps](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/mcp-apps) |
 | Gráfico nativo del Data Agent en Copilot Studio | REQUIERE VALIDACIÓN | La lista oficial de clientes sin soporte no nombra Copilot Studio | [Limitaciones](https://learn.microsoft.com/fabric/data-science/data-agent-visuals#limitations) |
@@ -73,7 +87,7 @@
 | Definición del Data Agent en archivos | DISPONIBLE | Esquema JSON documentado | [Definición](https://learn.microsoft.com/rest/api/fabric/articles/item-management/definitions/data-agent-definition) |
 | Control de código fuente del Data Agent | VISTA PREVIA | No se debe editar a mano la carpeta `published/` | [Control de código](https://learn.microsoft.com/fabric/data-science/data-agent-source-control) |
 | Publicar el agente con el SDK de Python | VISTA PREVIA | Funciona fuera de Fabric. Publicarlo en Microsoft 365 Copilot todavía se hace desde Fabric | [SDK](https://learn.microsoft.com/fabric/data-science/fabric-data-agent-sdk#publish-the-data-agent) |
-| Alojar un servidor MCP propio en Azure Container Apps | DISPONIBLE (consultado el 17 de diciembre de 2026) | Con cero copias mínimas, la primera pregunta puede tardar entre 10 y 30 segundos más. Con una fija no hay espera. Desplegado así en [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09) | [Problemas frecuentes](https://learn.microsoft.com/azure/container-apps/mcp-troubleshooting#cold-start-latency) |
+| Alojar un servidor MCP propio en Azure Container Apps | DISPONIBLE | Con cero copias mínimas, la primera pregunta puede tardar entre 10 y 30 segundos más. Con una fija no hay espera. Desplegado así en [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09) | [Problemas frecuentes](https://learn.microsoft.com/azure/container-apps/mcp-troubleshooting#cold-start-latency) |
 
 ## Contradicciones en la documentación
 

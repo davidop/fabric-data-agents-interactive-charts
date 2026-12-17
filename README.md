@@ -56,7 +56,7 @@ Copilot pasa la pregunta, nunca las cifras. Si un modelo de lenguaje tuviera que
 | **Widget de MCP Apps (esta demo)** | – | ✅ Con agente declarativo | ✅ | ❔ Por validar |
 | Widget HTML de un bot propio | – | – | – | 🧪 Vista previa |
 
-Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye los matices y las fuentes oficiales, consultadas el 16 de diciembre de 2026. En Teams, el widget no funciona con agentes de Copilot Studio; con un agente declarativo está por validar.
+Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye los matices y las fuentes oficiales, consultadas el 17 de diciembre de 2026. En Teams, el widget no funciona con agentes de Copilot Studio; con un agente declarativo está por validar.
 
 ### Tecnología de un vistazo
 
@@ -408,6 +408,7 @@ El detalle, con los riesgos que quedan, está en [Seguridad](docs/SECURITY.md).
 | [Arquitectura](docs/architecture/ARCHITECTURE.md) | Qué piezas hay y qué se pasan unas a otras |
 | [Seguridad](docs/SECURITY.md) | Identidad, permisos, datos que salen de Fabric y riesgos |
 | [Guion de la demo](docs/demo/RUNBOOK.md) | Preparación, preguntas, frases y plan B |
+| [Guion de grabación](docs/demo/GRABACION.md) | Tomas, reparto, tiempos y qué comprobar antes de entregar |
 | [Contrato ejecutable](specs/001-graficos-conversacionales/solution.yml) | Entornos, ítems, datos y preguntas de la demo |
 | [ADR 0001](docs/adr/0001-libreria-de-graficos.md) | Por qué el widget dibuja con la librería de Fabric |
 | [Presentación en HTML](slides/README.md) | Teclas, notas del orador, exportación a PDF y cómo editarla |
@@ -454,7 +455,7 @@ assets/                                Presentación en PowerPoint, banner y log
 | **ENSAYO** | La validación, los tests de Python y `--dry-run`, en tu equipo y en cada cambio | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría. El paquete del agente declarativo cumple los esquemas de Microsoft |
 | **SIMULADO** | Terraform con un proveedor simulado, la imagen del servidor en Docker, el notebook en Spark 3.5 local, el servidor MCP y el widget en un navegador, con respuestas preparadas, y la conexión con Fabric contra un Entra y un Data Agent simulados | ✅ Hecho | La lógica funciona y cada pregunta llega con la identidad de su autor; **no** es evidencia de un despliegue |
 | **REAL, solo el gráfico** | El agente declarativo y el widget en Microsoft 365 Copilot, en el navegador, con datos simulados y sin autenticación | ✅ Hecho (V06) | Copilot llama al servidor y muestra el gráfico interactivo; **no** demuestra nada sobre Fabric ni sobre la identidad |
-| **REAL, completo** | Despliegue, respuestas del Data Agent e identidad de cada persona, en un tenant | ⏳ Pendiente | [Tareas V01 a V05, V07 y V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
+| **REAL, completo** | Despliegue, respuestas del Data Agent e identidad de cada persona, en un tenant | ⏳ Pendiente | [Tareas V01 a V05 y V07](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
 | **REAL, alojamiento** | El servidor simulado en Azure Container Apps, con las seis preguntas hechas desde Copilot | ✅ Hecho, salvo el borrado ([V09](specs/001-graficos-conversacionales/tasks.md#registro-de-v09)) | Copilot llega al servidor y las cifras de su texto coinciden con los datos |
 
 <br/>

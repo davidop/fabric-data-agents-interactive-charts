@@ -3,6 +3,8 @@
 **De los datos a la acción: gráficos interactivos con Microsoft Fabric Data Agents y Copilot**
 Fabric Christmas Presents 2026 · David Oliva y Érika Cepeda
 
+Para grabarla en vídeo, usad el [guion de grabación](GRABACION.md).
+
 La demo tiene tres versiones con las mismas preguntas. Elegid una antes de empezar:
 
 | | Dónde se pregunta | De dónde salen las respuestas | Estado |
@@ -125,6 +127,7 @@ No dediquéis más de un minuto a arreglar nada en directo.
 |---|---|
 | ¿Funciona en Teams? | Con este agente está por confirmar. Hay otras vías: [matriz de capacidades](../CAPABILITIES.md) |
 | ¿Por qué no usar el gráfico del Data Agent? | Porque solo se ve dentro de Fabric |
+| ¿Y Fabric IQ? | Responde en Copilot sobre modelos de Power BI sin programar un servidor. Si basta con eso, es lo primero que hay que probar. Esta demo es para decidir cómo es el gráfico y comprobar los datos: [matriz de capacidades](../CAPABILITIES.md#fabric-iq-la-alternativa-sin-servidor-propio) |
 | ¿Y Copilot Studio? | Muestra MCP Apps en Microsoft Copilot, pero no en Teams ni en el chat web |
 | ¿Cada persona ve solo sus datos? | El servidor pregunta con su identidad, pero el filtro lo pone Fabric y hay que configurarlo: [seguridad](../SECURITY.md) |
 | ¿Puede inventarse un gráfico? | Si los datos no cumplen el contrato, no lo dibuja. Una cifra errónea con el formato correcto sí pasaría, por eso importan el modelo semántico y las preguntas con respuesta conocida |
