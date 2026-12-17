@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.24/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.24",
+  "version": "1.0.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "David Oliva y Érika Cepeda",
+    "websiteUrl": "https://github.com/davidop/fabric-data-agents-interactive-charts",
+    "privacyUrl": "https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/docs/SECURITY.md",
+    "termsOfUseUrl": "https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/LICENSE"
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "name": { "short": "Gráficos de ventas", "full": "Gráficos de ventas de Contoso Retail" },
+  "description": {
+    "short": "Pregunta por las ventas y explora la respuesta en un gráfico.",
+    "full": "Ejemplo de la comunidad. Responde preguntas sobre las ventas de Contoso Retail en 2025 con un Fabric Data Agent y muestra un gráfico interactivo en la conversación. Los datos son sintéticos."
+  },
+  "accentColor": "#0E5A3E",
+  "copilotAgents": {
+    "declarativeAgents": [{ "id": "graficosVentas", "file": "declarativeAgent.json" }]
+  }
+}

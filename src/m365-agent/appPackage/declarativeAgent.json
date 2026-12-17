@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "name": "Gráficos de ventas",
+  "description": "Responde preguntas sobre las ventas de Contoso Retail en 2025 y muestra un gráfico interactivo.",
+  "instructions": "$[file('instruction.txt')]",
+  "conversation_starters": [
+    { "title": "Evolución", "text": "¿Cómo evolucionaron los ingresos mes a mes en 2025?" },
+    { "title": "Por región", "text": "Compara los ingresos de 2025 por región." },
+    { "title": "Desglose", "text": "Desglosa los ingresos de cada región por producto." },
+    { "title": "Reparto", "text": "¿Qué peso tiene cada producto en los ingresos?" },
+    { "title": "Margen", "text": "¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?" }
+  ],
+  "actions": [{ "id": "ventas", "file": "ai-plugin.json" }]
+}

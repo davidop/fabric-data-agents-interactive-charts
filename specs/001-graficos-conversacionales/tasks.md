@@ -40,11 +40,11 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 ## Fase 6 · Experiencia y cierre
 
-- [ ] T22 (RF-09): definir el agente declarativo → `src/m365-agent/appPackage/declarativeAgent.json`
-- [ ] T23 (RNF-05): documentar identidad, permisos y riesgos → `docs/SECURITY.md`
-- [ ] T24 (RNF-04): escribir el guion de la demo y el plan B → `docs/demo/RUNBOOK.md`
-- [ ] T25 (RNF-04): separar ENSAYO, SIMULADO y REAL → `README.md`
-- [ ] T26 (RNF-08): validar cada PR → `.github/workflows/validate.yml`
+- [x] T22 (RF-09): definir el agente declarativo → `src/m365-agent/appPackage/declarativeAgent.json`
+- [x] T23 (RNF-05): documentar identidad, permisos y riesgos → `docs/SECURITY.md`
+- [x] T24 (RNF-04): escribir el guion de la demo y el plan B → `docs/demo/RUNBOOK.md`
+- [x] T25 (RNF-04): separar ENSAYO, SIMULADO y REAL → `README.md`
+- [x] T26 (RNF-08): validar cada PR → `.github/workflows/validate.yml`
 
 ## Verificación contra un tenant real
 

@@ -1,0 +1,67 @@
+name: validate
+
+# Ningún job usa credenciales ni llama a Fabric, Azure o Microsoft 365.
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    name: Especificación y artefactos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Puerta de la especificación
+        run: python scripts/sdd/validate_spec.py
+      - name: Tests
+        run: python -m pytest -q
+      - name: Ensayo del despliegue
+        run: |
+          python scripts/sdd/deploy.py --environment test --dry-run
+          python scripts/sdd/smoke_test.py --environment test --dry-run
+          python scripts/sdd/publish_agent.py --environment test --dry-run
+
+  node:
+    name: Servidor MCP y widget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/*/package-lock.json
+      - run: npm ci --prefix src/mcp-server
+      - run: npm ci --prefix src/widget
+      - name: Tipos
+        run: |
+          npm run typecheck --prefix src/mcp-server
+          npm run typecheck --prefix src/widget
+      - name: Tests del servidor
+        run: npm test --prefix src/mcp-server
+      - name: Compilación y tests del widget
+        run: npm test --prefix src/widget
+
+  terraform:
+    name: Infraestructura
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - name: Tests con un proveedor simulado
+        run: terraform test

@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.sample
+!.env.*.sample
 *.log
 __pycache__/
 .pytest_cache/
@@ -20,3 +21,6 @@ fabric-export/
 
 # Widget empaquetado: se genera con npm run build
 src/widget/dist/
+
+# Paquete del agente declarativo: lleva la dirección y los IDs de tu entorno
+src/m365-agent/appPackage/build/

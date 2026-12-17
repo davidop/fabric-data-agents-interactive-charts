@@ -64,6 +64,8 @@ Cada recurso tiene un solo dueño.
 | D-16 | Validar los tokens de Entra con `jose` y canjearlos con una petición HTTP, sin MSAL. | Validar firmas a mano es un riesgo y `jose` ya venía con el SDK de MCP. El canje es una sola petición documentada. |
 | D-17 | El canje se hace al comprobar el acceso, antes de atender la petición MCP, y no se guarda ningún token. | Si falta el consentimiento, la respuesta es un 401 y el cliente puede pedírselo a la persona. A cambio hay una llamada a Entra por petición, asumible en una demo. |
 | D-18 | El token de Fabric solo se envía a direcciones https de `fabric.microsoft.com`. | Un error en la configuración no debe entregar la identidad de una persona a otro servidor. |
+| D-19 | El agente declarativo descubre la herramienta al ejecutarse, en vez de llevar una copia. | Es el comportamiento por defecto que documenta Microsoft y evita que la copia se quede vieja. |
+| D-20 | El registro de autenticación de Copilot se crea a mano y el paquete solo guarda su marcador. | Se hace una vez por tenant, y así el repositorio no lleva ningún dato del entorno. |
 
 ### Alternativa si D-03 no resulta fiable
 
