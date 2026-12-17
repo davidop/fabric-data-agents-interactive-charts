@@ -74,7 +74,7 @@ Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye l
 | Data Agent | Responder preguntas de ventas, solo con el modelo semántico | [`fabric-src/da_ventas.DataAgent/`](fabric-src/da_ventas.DataAgent/) | Hecho |
 | Scripts de despliegue | Validar, publicar, comprobar y activar el agente | [`scripts/sdd/`](scripts/sdd/) | Hecho |
 | Servidor MCP | Consultar el Data Agent en nombre de quien pregunta y validar los datos | [`src/mcp-server/`](src/mcp-server/) | Hecho; falta probarlo con un Data Agent real |
-| Alojamiento para la sesión | El servidor con datos simulados en Azure Container Apps | [`infra/container-app/`](infra/container-app/) | Hecho; falta desplegarlo |
+| Alojamiento para la sesión | El servidor con datos simulados en Azure Container Apps | [`infra/container-app/`](infra/container-app/) | Hecho y desplegado en una prueba |
 | Widget | Dibujar el gráfico interactivo dentro del chat | [`src/widget/`](src/widget/) | Hecho y visto en Copilot, con datos simulados |
 | Agente declarativo | Llevar la herramienta a Microsoft 365 Copilot | [`src/m365-agent/`](src/m365-agent/) | Hecho y cargado en Copilot sin autenticación; falta probarlo con Entra |
 
@@ -267,7 +267,7 @@ Para el Codespace, desinstala el agente y deja la política como estaba. Un Code
 ### Aloja el servidor simulado en Azure para la sesión
 
 <details>
-  <summary>Azure Container Apps, con una dirección que no se apaga (sin desplegar todavía)</summary>
+  <summary>Azure Container Apps, con una dirección que no se apaga (probado el 17 de diciembre de 2026)</summary>
 
 Sustituye al Codespace del apartado anterior, que se para si no se usa. Necesitas Terraform, Azure CLI y permiso en una suscripción para crear recursos.
 
@@ -455,7 +455,7 @@ assets/                                Presentación en PowerPoint, banner y log
 | **SIMULADO** | Terraform con un proveedor simulado, la imagen del servidor en Docker, el notebook en Spark 3.5 local, el servidor MCP y el widget en un navegador, con respuestas preparadas, y la conexión con Fabric contra un Entra y un Data Agent simulados | ✅ Hecho | La lógica funciona y cada pregunta llega con la identidad de su autor; **no** es evidencia de un despliegue |
 | **REAL, solo el gráfico** | El agente declarativo y el widget en Microsoft 365 Copilot, en el navegador, con datos simulados y sin autenticación | ✅ Hecho (V06) | Copilot llama al servidor y muestra el gráfico interactivo; **no** demuestra nada sobre Fabric ni sobre la identidad |
 | **REAL, completo** | Despliegue, respuestas del Data Agent e identidad de cada persona, en un tenant | ⏳ Pendiente | [Tareas V01 a V05, V07 y V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
-| **REAL, alojamiento** | El servidor simulado en Azure Container Apps | ⏳ Pendiente | [Tarea V09](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
+| **REAL, alojamiento** | El servidor simulado en Azure Container Apps, con las seis preguntas hechas desde Copilot | ✅ Hecho, salvo el borrado ([V09](specs/001-graficos-conversacionales/tasks.md#registro-de-v09)) | Copilot llega al servidor y las cifras de su texto coinciden con los datos |
 
 <br/>
 

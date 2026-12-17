@@ -1,6 +1,6 @@
 # Qué se puede hacer hoy y qué falta por validar
 
-**Fecha de consulta de todas las fuentes:** 16 de diciembre de 2026, salvo donde se indica otra. Todo sale de documentación oficial. En un tenant solo se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06)).
+**Fecha de consulta de todas las fuentes:** 16 de diciembre de 2026, salvo donde se indica otra. Todo sale de documentación oficial. En un tenant solo se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06) y [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09)).
 
 | Estado | Qué significa aquí |
 |---|---|
@@ -73,7 +73,7 @@
 | Definición del Data Agent en archivos | DISPONIBLE | Esquema JSON documentado | [Definición](https://learn.microsoft.com/rest/api/fabric/articles/item-management/definitions/data-agent-definition) |
 | Control de código fuente del Data Agent | VISTA PREVIA | No se debe editar a mano la carpeta `published/` | [Control de código](https://learn.microsoft.com/fabric/data-science/data-agent-source-control) |
 | Publicar el agente con el SDK de Python | VISTA PREVIA | Funciona fuera de Fabric. Publicarlo en Microsoft 365 Copilot todavía se hace desde Fabric | [SDK](https://learn.microsoft.com/fabric/data-science/fabric-data-agent-sdk#publish-the-data-agent) |
-| Alojar un servidor MCP propio en Azure Container Apps | DISPONIBLE (consultado el 17 de diciembre de 2026) | Con cero copias mínimas, la primera pregunta puede tardar entre 10 y 30 segundos más. Con una fija no hay espera. Sin desplegar todavía (V09) | [Problemas frecuentes](https://learn.microsoft.com/azure/container-apps/mcp-troubleshooting#cold-start-latency) |
+| Alojar un servidor MCP propio en Azure Container Apps | DISPONIBLE (consultado el 17 de diciembre de 2026) | Con cero copias mínimas, la primera pregunta puede tardar entre 10 y 30 segundos más. Con una fija no hay espera. Desplegado así en [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09) | [Problemas frecuentes](https://learn.microsoft.com/azure/container-apps/mcp-troubleshooting#cold-start-latency) |
 
 ## Contradicciones en la documentación
 

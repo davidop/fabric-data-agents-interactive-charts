@@ -9,7 +9,7 @@ La demo tiene tres versiones con las mismas preguntas. Elegid una antes de empez
 |---|---|---|---|
 | **A. Local** | Host de pruebas, en el navegador | Preparadas a partir del CSV, con la etiqueta "Datos simulados" | ✅ Probada |
 | **B. Real** | Microsoft 365 Copilot | Data Agent de Fabric | ⏳ Sin probar. No la uséis en directo hasta completar [V01 a V05](../../specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
-| **C. Copilot simulado** | Microsoft 365 Copilot | Las mismas que en la A | ⏳ [Probada con dos preguntas](../../specs/001-graficos-conversacionales/tasks.md#registro-de-v06). Falta ensayarla entera |
+| **C. Copilot simulado** | Microsoft 365 Copilot | Las mismas que en la A | ⏳ [Probada con las seis preguntas](../../specs/001-graficos-conversacionales/tasks.md#registro-de-v09). Falta ensayarla con el guion y el equipo de la sesión |
 
 Con la versión A, decidlo al empezar: "Esto es el servidor y el gráfico de verdad, con respuestas preparadas. No es Copilot".
 
@@ -94,6 +94,7 @@ Los tiempos son una propuesta: ajustadlos en el ensayo. En la versión A cada re
 
 - **Qué se ve:** un texto, el motivo y ningún gráfico.
 - **Decir:** "No hay previsiones en el modelo, así que no dibuja nada. Esto también es una función."
+- **Cuidado en la versión C:** en la prueba, Copilot se ofreció a hacer una estimación. No la aceptéis: las cifras no saldrían de los datos.
 
 ### 6. Cómo está hecho · 2 min
 

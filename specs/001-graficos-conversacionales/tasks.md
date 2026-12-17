@@ -56,7 +56,7 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 ## Verificación contra un tenant real
 
-Solo está hecha V06, y con datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
+Solo está hecha V06, y V09 en parte, ambas con datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
 
 - [ ] V01: `terraform apply` crea los dos workspaces
 - [ ] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino
@@ -66,7 +66,7 @@ Solo está hecha V06, y con datos simulados. Hasta que se haga el resto, la char
 - [x] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador. Hecho el 17 de diciembre de 2026 con el adaptador `fixture` y sin autenticación; el detalle está [más abajo](#registro-de-v06)
 - [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)
 - [ ] V08: repasar las fuentes de `docs/CAPABILITIES.md` el día antes de la sesión
-- [ ] V09: `terraform apply` en `infra/container-app` crea el servidor, las seis preguntas responden desde Copilot y `terraform destroy` lo borra todo
+- [ ] V09: `terraform apply` en `infra/container-app` crea el servidor, las seis preguntas responden desde Copilot y `terraform destroy` lo borra todo. Hecho el 17 de diciembre de 2026, salvo el borrado; el detalle está [más abajo](#registro-de-v09)
 
 ### Registro de V06
 
@@ -83,3 +83,19 @@ Solo está hecha V06, y con datos simulados. Hasta que se haga el resto, la char
 | Tiempo hasta ver el primer gráfico | Más de 20 segundos, sin medirlo con precisión |
 
 **Qué no demuestra:** nada sobre Fabric, el Data Agent ni la identidad de la persona. Tampoco se probaron las otras cuatro preguntas de la demo, la leyenda, el tema claro ni Teams.
+
+### Registro de V09
+
+**Cómo se hizo:** 17 de diciembre de 2026. `terraform apply` creó el servidor en Spain Central en unos tres minutos, con la imagen publicada por el workflow `image`. El agente se actualizó con la nueva dirección y una persona hizo las seis preguntas en Microsoft 365 Copilot, en el mismo tenant que V06 y con `auth` en `None`.
+
+| Comprobación | Resultado |
+|---|---|
+| Las seis preguntas, con un cliente MCP desde internet | Respuestas idénticas a las de local |
+| Peticiones sin cifrar o con un origen ajeno | Redirigidas a https o rechazadas |
+| Estado del servidor durante la prueba | Sin errores ni reinicios |
+| Preguntas 1 a 5 en Copilot | Todas las cifras y conclusiones del texto coinciden con los datos. Copilot avisa de que son simulados |
+| Gráficos en Copilot | Captura del de la pregunta 1. De los demás solo se guardó el texto |
+| Pregunta 6 en Copilot | Dice que no hay previsiones y no da ninguna cifra, pero **se ofrece a hacer una estimación**, algo que no debía hacer. Después se añadió una regla a sus instrucciones; falta repetir la pregunta |
+| `terraform destroy` | Pendiente |
+
+**Qué no demuestra:** nada sobre Fabric, el Data Agent ni la identidad de la persona. Tampoco se anotó cuánto tarda cada respuesta, ni se probó qué hace Copilot si se acepta la estimación.
