@@ -51,12 +51,24 @@ jobs:
       - name: Compilación y tests del widget
         run: npm test --prefix src/widget
 
+  image:
+    name: Imagen del servidor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag servidor-mcp .
+      - name: Arranque y direcciones aceptadas
+        run: bash scripts/sdd/smoke_image.sh servidor-mcp
+
   terraform:
     name: Infraestructura
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        folder: [ terraform, container-app ]
     defaults:
       run:
-        working-directory: infra/terraform
+        working-directory: infra/${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v7
       - uses: hashicorp/setup-terraform@v4

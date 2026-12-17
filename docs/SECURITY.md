@@ -63,13 +63,15 @@ Una pregunta, o un texto guardado en los datos, puede intentar cambiar el compor
 
 ## La dirección pública
 
-Copilot necesita una dirección https pública y el servidor solo escucha en el equipo donde se ejecuta, así que la demo usa un túnel o el puerto público de un Codespace. **Mientras está abierto, cualquiera que conozca la dirección puede llegar al servidor.**
+Copilot necesita una dirección https pública. Por defecto, el servidor solo escucha en el equipo donde se ejecuta, así que la demo usa un túnel, el puerto público de un Codespace o un [servidor temporal en Azure](../infra/container-app/main.tf). **Mientras está abierto, cualquiera que conozca la dirección puede llegar al servidor.**
 
 - Con `DATA_AGENT_ADAPTER=fabric`, toda petición necesita un token válido.
 - Con `fixture` no se pide autenticación. Es aceptable solo porque los datos son sintéticos.
 - Un túnel publica lo que haya en el puerto, sea o no este servidor. Compruébalo antes de abrirlo.
 - Si tu empresa bloquea los túneles en sus equipos, no busques otra forma de abrirlos: pide permiso o usa un servidor que no esté en el equipo.
-- Ciérralo al terminar.
+- El servidor rechaza las peticiones dirigidas a cualquier dirección que no sea local o la de `PUBLIC_URL`.
+- En Azure hay una sola copia, así que el gasto de cómputo está acotado. El tráfico no lo está: una alerta de presupuesto avisa, pero no lo corta.
+- Ciérralo al terminar. En Azure, con `terraform destroy`.
 
 ## Secretos
 

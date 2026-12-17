@@ -1,0 +1,8 @@
+# Solo entra lo que necesita la imagen. Así no se cuela ningún .env.
+*
+!src/mcp-server
+!src/widget
+**/.env
+**/.env.*
+**/node_modules
+**/dist

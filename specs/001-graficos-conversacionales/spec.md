@@ -37,6 +37,7 @@ Una persona pregunta por las ventas en Microsoft 365 Copilot y recibe un gráfic
 | RNF-07 | El widget es autónomo y accesible. | Es un único HTML sin peticiones a dominios externos. Se usa con teclado, tiene una tabla equivalente, respeta los temas claro y oscuro y cubre los estados de carga, vacío y error. |
 | RNF-08 | Ningún cambio se integra sin validación. | Cada PR pasa la puerta, los tests de Python y Node, la compilación del widget y los tests de Terraform. |
 | RNF-09 | Las afirmaciones sobre el producto son verificables. | Cada fila de `docs/CAPABILITIES.md` tiene estado, fuente oficial y fecha de consulta. |
+| RNF-10 | El servidor simulado se puede alojar en Azure durante la sesión. | Terraform crea un servidor con dirección https propia, siempre encendido, con una sola copia y sin secretos, y lo borra entero. Solo sirve datos simulados. Se prueba con un proveedor simulado. |
 
 ## Preguntas de la demo
 
@@ -55,7 +56,7 @@ Solo se resuelven con un tenant. Hasta entonces, ni el código ni la charla las 
 
 ## Fuera de alcance
 
-- Desplegar el servidor MCP en Azure. La demo lo ejecuta en local.
+- Alojar en Azure el servidor con datos reales. Necesita la autenticación y los secretos que se comprueban en V05.
 - Un bot de Teams con widgets HTML. Se documenta, pero no se construye: la función está en vista previa.
 - Consultas de ejemplo en el modelo semántico. Están en vista previa y el formato de su archivo no está documentado.
 - Informe de Power BI, presentación de la charla y producción.

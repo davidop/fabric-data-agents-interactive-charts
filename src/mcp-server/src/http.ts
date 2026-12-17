@@ -9,20 +9,21 @@ import {
 
 import type { DataAgent } from "./adapters/index.ts";
 import type { Access } from "./entra.ts";
+import type { Network } from "./network.ts";
 import { createServer } from "./server.ts";
 
 const METADATA_PATH = "/.well-known/oauth-protected-resource";
 
 /**
- * Sirve el MCP en http://127.0.0.1:<port>/mcp. Solo escucha en el propio equipo: para usarlo desde fuera hace
- * falta un túnel o un proxy con https. Con datos reales, cada petición debe traer el token de una persona.
+ * Sirve el MCP en http://<host>:<port>/mcp. Solo acepta direcciones locales y la pública que se haya declarado; el
+ * https lo pone quien esté delante. Con datos reales, cada petición debe traer el token de una persona.
  */
-export async function listen(agent: DataAgent, { port, widget }: { port: number; widget: string }): Promise<Server> {
+export async function listen(agent: DataAgent, { port, host = "127.0.0.1", publicUrl, widget }: Partial<Network> & { widget: string }): Promise<Server> {
   const { access } = agent;
   if (!agent.simulated && !access) throw new Error("No se pueden servir datos reales sin control de acceso.");
 
   const handle = toNodeHandler(createMcpHandler(() => createServer(agent, widget)));
-  const hostnames = [...localhostAllowedHostnames(), ...(access ? [access.resource.hostname] : [])];
+  const hostnames = [...localhostAllowedHostnames(), ...[access?.resource, publicUrl].flatMap((url) => url?.hostname ?? [])];
   const validHost = hostHeaderValidation(hostnames);
   const validOrigin = originValidation(hostnames);
 
@@ -45,7 +46,7 @@ export async function listen(agent: DataAgent, { port, widget }: { port: number;
     }
     await handle(request, response);
   });
-  server.listen(port, "127.0.0.1");
+  server.listen(port, host);
   await once(server, "listening");
   return server;
 }

@@ -1,0 +1,28 @@
+name: image
+
+# Publica la imagen del servidor en GitHub Container Registry. Solo a mano: es la que se despliega para la sesión.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construir
+        run: docker build --tag "$IMAGE:$GITHUB_SHA" --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+      - name: Probar
+        run: bash scripts/sdd/smoke_image.sh "$IMAGE:$GITHUB_SHA"
+      - name: Publicar
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          echo "Valor de \`image\` para Terraform: \`$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA")\`" >> "$GITHUB_STEP_SUMMARY"

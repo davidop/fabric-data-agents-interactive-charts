@@ -9,6 +9,7 @@ python scripts/sdd/validate_spec.py && python -m pytest -q
 npm test --prefix src/mcp-server
 npm test --prefix src/widget
 terraform -chdir=infra/terraform test
+terraform -chdir=infra/container-app test
 ```
 
 ## Reglas

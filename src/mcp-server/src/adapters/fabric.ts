@@ -1,6 +1,7 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 
 import { entraAccess } from "../entra.ts";
+import { httpsUrl } from "../network.ts";
 import type { DataAgent } from "./index.ts";
 
 const SETTINGS = ["ENTRA_TENANT_ID", "ENTRA_CLIENT_ID", "ENTRA_CLIENT_SECRET", "DATA_AGENT_MCP_URL", "PUBLIC_URL"] as const;
@@ -38,10 +39,4 @@ export function fabric(env: NodeJS.ProcessEnv, fetch: typeof globalThis.fetch): 
       }
     },
   };
-}
-
-function httpsUrl(env: NodeJS.ProcessEnv, name: string): URL {
-  const url = URL.parse(env[name]!);
-  if (url?.protocol !== "https:") throw new Error(`${name} debe ser una dirección https.`);
-  return url;
 }

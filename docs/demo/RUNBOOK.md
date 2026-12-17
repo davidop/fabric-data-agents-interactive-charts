@@ -39,7 +39,7 @@ Solo para la versión B:
 
 Solo para la versión C:
 
-- [ ] Servidor simulado con una dirección https pública y agente cargado sin autenticación. Los pasos están en el [README](../../README.md#míralo-en-microsoft-365-copilot-con-datos-simulados). Si usáis Codespaces, recordad que se para solo si no se usa.
+- [ ] Servidor simulado con una dirección https pública y agente cargado sin autenticación. Los pasos están en el [README](../../README.md#míralo-en-microsoft-365-copilot-con-datos-simulados). Para la sesión, mejor [alojarlo en Azure](../../README.md#aloja-el-servidor-simulado-en-azure-para-la-sesión) y hacer ahí el ensayo del día antes (V09). Un Codespace se para solo si no se usa.
 - [ ] Haber pulsado **Permitir** en Copilot y hecho las seis preguntas con la cuenta de la demo.
 - [ ] Tener una grabación por si el servidor no responde.
 
@@ -109,7 +109,7 @@ Los tiempos son una propuesta: ajustadlos en el ensayo. En la versión A cada re
 
 | Si falla… | Haced esto |
 |---|---|
-| Copilot, el túnel, el Codespace o Fabric | Pasad a la versión A y decidlo: "Seguimos en local, con datos simulados" |
+| Copilot, el túnel, el Codespace, Azure o Fabric | Pasad a la versión A y decidlo: "Seguimos en local, con datos simulados" |
 | El host de pruebas | Usad la diapositiva ["Pregunta, filtra y compara"](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta), que responde a las seis preguntas |
 | La red | Las dos opciones anteriores funcionan sin ella, con la presentación abierta en local |
 | El navegador | Usad las capturas de este documento |
@@ -130,4 +130,5 @@ No dediquéis más de un minuto a arreglar nada en directo.
 ## Al terminar
 
 - [ ] Cerrar el túnel y el servidor con `Ctrl + C`, o parar el Codespace.
+- [ ] Si el servidor está en Azure, `terraform destroy` en `infra/container-app`.
 - [ ] Pausar la capacidad de Fabric si se ha usado.

@@ -36,6 +36,7 @@ Cada recurso tiene un solo dueño.
 |---|---|---|---|
 | Intención | `specs/` | Requisitos, decisiones y contrato | Artefactos desplegables |
 | Infraestructura | Terraform (`microsoft/fabric`) | Workspaces, capacidad asignada y permisos | Ítems de Fabric |
+| Alojamiento | Terraform (`hashicorp/azurerm`) | El servidor simulado en Azure, durante la sesión | La imagen y el agente |
 | Artefactos | `fabric-cicd` | Lakehouse, notebook, modelo semántico y borrador del Data Agent | Workspaces |
 | Publicación del agente | Script propio (`publish_agent.py`) | Pasar el borrador a publicado | Contenido del agente |
 | Operaciones | Fabric CLI | Subir datos, ejecutar el notebook y comprobar tablas | Definiciones |
@@ -60,13 +61,16 @@ Cada recurso tiene un solo dueño.
 | D-12 | Las respuestas del adaptador `fixture` se preparan desde el CSV con `scripts/data/generate_fixtures.py`. | Las cifras cuadran con los datos, pero no demuestran cómo responde el agente. Cuando se complete V04 se podrán sustituir por respuestas reales. |
 | D-13 | TypeScript con el SDK de MCP v2, ejecutado directamente por Node 24. | No hay paso de compilación, y el mismo endpoint atiende a clientes con el protocolo nuevo y con el anterior. |
 | D-14 | El servidor entrega el widget ya empaquetado y no arranca si falta. | Así la herramienta nunca declara una interfaz que no existe. El archivo no se guarda en Git: se genera con `npm run build`. |
-| D-15 | El servidor solo escucha en `127.0.0.1`. Sin autenticación solo sirve datos simulados. | Basta para la demo local. Para usarlo desde Copilot hace falta un túnel, un Codespace o un proxy con https. Un adaptador con datos reales y sin control de acceso impide el arranque. |
+| D-15 | Por defecto, el servidor solo escucha en `127.0.0.1` y solo acepta direcciones locales. `HOST` cambia dónde escucha y `PUBLIC_URL` añade una única dirección pública. Sin autenticación solo sirve datos simulados. | En local nadie más llega a él. Abrirlo exige dos pasos explícitos, y una dirección que no se haya declarado se rechaza. Un adaptador con datos reales y sin control de acceso impide el arranque. |
 | D-16 | Validar los tokens de Entra con `jose` y canjearlos con una petición HTTP, sin MSAL. | Validar firmas a mano es un riesgo y `jose` ya venía con el SDK de MCP. El canje es una sola petición documentada. |
 | D-17 | El canje se hace al comprobar el acceso, antes de atender la petición MCP, y no se guarda ningún token. | Si falta el consentimiento, la respuesta es un 401 y el cliente puede pedírselo a la persona. A cambio hay una llamada a Entra por petición, asumible en una demo. |
 | D-18 | El token de Fabric solo se envía a direcciones https de `fabric.microsoft.com`. | Un error en la configuración no debe entregar la identidad de una persona a otro servidor. |
 | D-19 | El agente declarativo descubre la herramienta al ejecutarse, en vez de llevar una copia. | Es el comportamiento por defecto que documenta Microsoft y evita que la copia se quede vieja. |
 | D-20 | El registro de autenticación de Copilot se crea a mano y el paquete solo guarda su marcador. | Se hace una vez por tenant, y así el repositorio no lleva ningún dato del entorno. |
 | D-21 | Un devcontainer permite ejecutar el servidor simulado en GitHub Codespaces. | Copilot llega a él sin abrir un túnel desde el equipo, que algunas empresas bloquean. Incluye SSH para manejarlo con la CLI de GitHub. No es para la sesión: se para solo si no se usa. |
+| D-22 | Para la sesión, el servidor simulado se aloja en Azure Container Apps con una copia fija. | No se para solo, como un Codespace, ni tiene que arrancar con la primera pregunta. Se crea para esos días y se borra después. |
+| D-23 | La imagen se publica a mano en GitHub Container Registry y Terraform la referencia por su resumen (`sha256`). | Es gratis para una imagen pública y Azure la descarga sin credenciales. El resumen garantiza que se ejecuta lo que se probó. |
+| D-24 | La infraestructura de Azure va en su propia carpeta, separada de los workspaces. | Alojar la demo simulada no depende de una capacidad de Fabric, y borrarla no toca nada más. |
 
 ### Alternativa si D-03 no resulta fiable
 
@@ -85,6 +89,7 @@ Si V04 demuestra que el agente no mantiene el formato, hay dos salidas, en este 
 | 4 | Widget | Navegador con un host de pruebas y capturas |
 | 5 | Adaptador `fabric` | Tests contra un servidor MCP simulado |
 | 6 | Agente declarativo, documentación y CI | Puerta completa en GitHub Actions |
+| 7 | Servidor simulado en Azure para la sesión | Tests del servidor, contenedor en local y `terraform test` |
 
 ## Riesgos
 

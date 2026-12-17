@@ -1,0 +1,6 @@
+# Copia este archivo a terraform.tfvars (ignorado por Git).
+image = "ghcr.io/davidop/fabric-data-agents-interactive-charts@sha256:<resumen-que-muestra-el-workflow-image>"
+
+# Opcionales
+# location = "spaincentral"
+# name     = "graficos-ventas"

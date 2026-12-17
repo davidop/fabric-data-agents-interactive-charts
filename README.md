@@ -74,6 +74,7 @@ Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye l
 | Data Agent | Responder preguntas de ventas, solo con el modelo semántico | [`fabric-src/da_ventas.DataAgent/`](fabric-src/da_ventas.DataAgent/) | Hecho |
 | Scripts de despliegue | Validar, publicar, comprobar y activar el agente | [`scripts/sdd/`](scripts/sdd/) | Hecho |
 | Servidor MCP | Consultar el Data Agent en nombre de quien pregunta y validar los datos | [`src/mcp-server/`](src/mcp-server/) | Hecho; falta probarlo con un Data Agent real |
+| Alojamiento para la sesión | El servidor con datos simulados en Azure Container Apps | [`infra/container-app/`](infra/container-app/) | Hecho; falta desplegarlo |
 | Widget | Dibujar el gráfico interactivo dentro del chat | [`src/widget/`](src/widget/) | Hecho y visto en Copilot, con datos simulados |
 | Agente declarativo | Llevar la herramienta a Microsoft 365 Copilot | [`src/m365-agent/`](src/m365-agent/) | Hecho y cargado en Copilot sin autenticación; falta probarlo con Entra |
 
@@ -110,6 +111,10 @@ python scripts/sdd/publish_agent.py --environment test --dry-run
 # Un workspace por entorno, con un proveedor simulado
 terraform -chdir=infra/terraform init -backend=false
 terraform -chdir=infra/terraform test
+
+# El servidor para la sesión, también con un proveedor simulado
+terraform -chdir=infra/container-app init -backend=false
+terraform -chdir=infra/container-app test
 ```
 
 ### Prueba el widget y el servidor MCP
@@ -136,7 +141,7 @@ npm start --prefix src/mcp-server  # http://127.0.0.1:3000/mcp
 
 Así arrancado, el servidor no pide autenticación y solo escucha en tu equipo. Conecta tu cliente por HTTP y llama a `ask_sales_chart` con una de las [preguntas de la demo](#escenario-de-la-sesión). Devuelve el texto, los datos del gráfico, marcados como simulados, y la interfaz para dibujarlos. No llama a Fabric.
 
-Las respuestas están preparadas a partir del CSV: no las ha escrito un Data Agent. Para usar otro puerto, define la variable `PORT`.
+Las respuestas están preparadas a partir del CSV: no las ha escrito un Data Agent. Para usar otro puerto, define la variable `PORT`. Con `HOST` y `PUBLIC_URL` se abre a una dirección pública; sin ellas, solo acepta direcciones locales.
 
 ### Despliega la parte de Fabric
 
@@ -259,6 +264,51 @@ Para el Codespace, desinstala el agente y deja la política como estaba. Un Code
 
 </details>
 
+### Aloja el servidor simulado en Azure para la sesión
+
+<details>
+  <summary>Azure Container Apps, con una dirección que no se apaga (sin desplegar todavía)</summary>
+
+Sustituye al Codespace del apartado anterior, que se para si no se usa. Necesitas Terraform, Azure CLI y permiso en una suscripción para crear recursos.
+
+> [!CAUTION]
+> El servidor no pide autenticación: quien conozca la dirección puede usarlo. Solo sirve datos sintéticos. No lo uses con el adaptador `fabric` y bórralo al terminar.
+
+**1. Publica la imagen**
+
+1. En la pestaña **Actions**, ejecuta el workflow **image**. Al terminar, su resumen muestra el valor de `image` para Terraform.
+2. La primera vez, la imagen es privada. Cámbiala a [**pública**](https://docs.github.com/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility) en los ajustes del paquete. GitHub no permite volver a hacerla privada.
+
+Para probarla antes en tu equipo, con Docker:
+
+```bash
+docker build -t graficos-mcp .
+bash scripts/sdd/smoke_image.sh graficos-mcp
+```
+
+**2. Crea el servidor**
+
+```bash
+az login
+cd infra/container-app
+cp terraform.tfvars.example terraform.tfvars   # pega el valor de `image`
+terraform init
+terraform plan -out demo.tfplan
+terraform apply demo.tfplan
+```
+
+Antes de aplicar, comprueba en el plan que la suscripción es la correcta. Al terminar, `mcp_server_url` es la dirección para el agente. Sigue con los pasos 2 a 4 del [apartado anterior](#míralo-en-microsoft-365-copilot-con-datos-simulados).
+
+**3. Bórralo al terminar**
+
+```bash
+terraform destroy
+```
+
+**Coste:** con los precios públicos de Spain Central del 17 de diciembre de 2026, entre 0,47 y 1,65 € al día, sin IVA. Si la suscripción no ha gastado el [cupo gratuito del mes](https://learn.microsoft.com/azure/container-apps/billing), las primeras 100 horas no cuestan nada. El número de copias está limitado a una, pero el tráfico no tiene tope.
+
+</details>
+
 ### Llévalo a Microsoft 365 Copilot
 
 <details>
@@ -294,7 +344,7 @@ En esa misma aplicación, añade la dirección de retorno y el cliente autorizad
 3. En Agents Toolkit, inicia sesión en Microsoft 365 y pulsa **Provision**.
 4. Abre [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat), elige **Gráficos de ventas** y haz una pregunta.
 
-Para ver solo el gráfico, sin Fabric ni Entra, sigue el [apartado anterior](#míralo-en-microsoft-365-copilot-con-datos-simulados).
+Para ver solo el gráfico, sin Fabric ni Entra, sigue [estos otros pasos](#míralo-en-microsoft-365-copilot-con-datos-simulados).
 
 Si el gráfico no aparece, escribe `-developer on` en el chat para ver qué ha ocurrido y consulta la [guía de problemas](https://learn.microsoft.com/plugins/plugin-mcp-apps-troubleshooting).
 
@@ -368,8 +418,10 @@ El detalle, con los riesgos que quedan, está en [Seguridad](docs/SECURITY.md).
 specs/001-graficos-conversacionales/   Especificación, plan, tareas y contrato ejecutable
 docs/                                  Capacidades, seguridad, arquitectura, decisiones y guion de la demo
 infra/terraform/                       Workspaces y permisos, con tests sobre un proveedor simulado
+infra/container-app/                   El servidor simulado en Azure, para la sesión
 fabric-src/                            Lakehouse, notebook, modelo semántico, Data Agent y parameter.yml
 src/mcp-server/                        Servidor MCP, contrato del gráfico y respuestas preparadas
+Dockerfile                             Imagen del servidor con el widget empaquetado
 src/widget/                            Gráfico interactivo y host de pruebas local
 src/m365-agent/                        Agente declarativo para Microsoft 365 Copilot
 .devcontainer/                         Entorno para abrir la demo en GitHub Codespaces
@@ -400,9 +452,10 @@ assets/                                Presentación en PowerPoint, banner y log
 | Modo | Qué se ejecuta | Estado | Qué demuestra |
 |---|---|---|---|
 | **ENSAYO** | La validación, los tests de Python y `--dry-run`, en tu equipo y en cada cambio | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría. El paquete del agente declarativo cumple los esquemas de Microsoft |
-| **SIMULADO** | Terraform con un proveedor simulado, el notebook en Spark 3.5 local, el servidor MCP y el widget en un navegador, con respuestas preparadas, y la conexión con Fabric contra un Entra y un Data Agent simulados | ✅ Hecho | La lógica funciona y cada pregunta llega con la identidad de su autor; **no** es evidencia de un despliegue |
+| **SIMULADO** | Terraform con un proveedor simulado, la imagen del servidor en Docker, el notebook en Spark 3.5 local, el servidor MCP y el widget en un navegador, con respuestas preparadas, y la conexión con Fabric contra un Entra y un Data Agent simulados | ✅ Hecho | La lógica funciona y cada pregunta llega con la identidad de su autor; **no** es evidencia de un despliegue |
 | **REAL, solo el gráfico** | El agente declarativo y el widget en Microsoft 365 Copilot, en el navegador, con datos simulados y sin autenticación | ✅ Hecho (V06) | Copilot llama al servidor y muestra el gráfico interactivo; **no** demuestra nada sobre Fabric ni sobre la identidad |
 | **REAL, completo** | Despliegue, respuestas del Data Agent e identidad de cada persona, en un tenant | ⏳ Pendiente | [Tareas V01 a V05, V07 y V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
+| **REAL, alojamiento** | El servidor simulado en Azure Container Apps | ⏳ Pendiente | [Tarea V09](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
 
 <br/>
 

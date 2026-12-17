@@ -47,6 +47,13 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 - [x] T26 (RNF-08): validar cada PR → `.github/workflows/validate.yml`
 - [x] T27 (RF-09): abrir la demo en GitHub Codespaces → `.devcontainer/devcontainer.json`
 
+## Fase 7 · Alojamiento para la sesión
+
+- [x] T28 (RNF-10): aceptar una dirección pública declarada → `src/mcp-server/src/http.ts`
+- [x] T29 (RNF-10): empaquetar el servidor y el widget en una imagen → `Dockerfile`
+- [x] T30 (RNF-10): publicar la imagen a mano → `.github/workflows/image.yml`
+- [x] T31 (RNF-10): crear y borrar el servidor en Azure → `infra/container-app/main.tf`
+
 ## Verificación contra un tenant real
 
 Solo está hecha V06, y con datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
@@ -59,6 +66,7 @@ Solo está hecha V06, y con datos simulados. Hasta que se haga el resto, la char
 - [x] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador. Hecho el 17 de diciembre de 2026 con el adaptador `fixture` y sin autenticación; el detalle está [más abajo](#registro-de-v06)
 - [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)
 - [ ] V08: repasar las fuentes de `docs/CAPABILITIES.md` el día antes de la sesión
+- [ ] V09: `terraform apply` en `infra/container-app` crea el servidor, las seis preguntas responden desde Copilot y `terraform destroy` lo borra todo
 
 ### Registro de V06
 
