@@ -26,7 +26,7 @@ La prueba de `fabric-visuals` incluye React; la de ECharts, solo la librería.
 
 ## Consecuencias
 
-- **El widget pesa 3,4 MB** (1 MB con gzip). La documentación de Microsoft consultada no indica un límite. Hay que medir cuánto tarda en Copilot cuando haya un tenant (V06).
+- **El widget pesa 3,4 MB** (1 MB con gzip). La documentación de Microsoft consultada no indica un límite. En la primera prueba en Copilot (V06) se vio bien, pero tardó más de 20 segundos en aparecer. Falta medir qué parte se debe al tamaño.
 - El widget necesita React.
 - Los colores son propios. La paleta clásica de Power BI no pasó nuestra comprobación de luminosidad; la elegida la pasa en los temas claro y oscuro, también con daltonismo.
 - La leyenda es propia, para filtrar series con el teclado sin que las demás cambien de color.

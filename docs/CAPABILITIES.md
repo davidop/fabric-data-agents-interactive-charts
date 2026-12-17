@@ -1,6 +1,6 @@
 # Qué se puede hacer hoy y qué falta por validar
 
-**Fecha de consulta de todas las fuentes:** 16 de diciembre de 2026. Todo sale de documentación oficial; nada se ha probado todavía en un tenant.
+**Fecha de consulta de todas las fuentes:** 16 de diciembre de 2026, salvo donde se indica otra. Todo sale de documentación oficial. En un tenant solo se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06)).
 
 | Estado | Qué significa aquí |
 |---|---|
@@ -41,7 +41,7 @@
 |---|---|---|---|
 | Publicar un Data Agent en Microsoft 365 Copilot | DISPONIBLE | El orquestador de Copilot puede reescribir la respuesta | [Microsoft Copilot](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-365-copilot) |
 | Gráficos con *code interpreter* a partir de la respuesta | DISPONIBLE | La documentación lo menciona también dentro de Teams | [Microsoft Copilot](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-365-copilot#how-it-works) |
-| MCP Apps en agentes declarativos | DISPONIBLE desde marzo de 2026 | Servidor MCP remoto, con OAuth 2.1 o SSO de Entra. Anónimo, solo en desarrollo | [Disponibilidad](https://learn.microsoft.com/power-apps/maker/model-driven-apps/generate-mcp-app-widgets) · [MCP Apps](https://learn.microsoft.com/plugins/plugin-mcp-apps) |
+| MCP Apps en agentes declarativos | DISPONIBLE desde marzo de 2026 | Servidor MCP remoto, con OAuth 2.1 o SSO de Entra. Anónimo, solo en desarrollo: así lo hemos probado nosotros el 17 de diciembre de 2026 | [Disponibilidad](https://learn.microsoft.com/power-apps/maker/model-driven-apps/generate-mcp-app-widgets) · [MCP Apps](https://learn.microsoft.com/plugins/plugin-mcp-apps) |
 | Descubrimiento de herramientas MCP al ejecutarse | DISPONIBLE | El paquete del agente no lleva una copia de la herramienta. Copilot valida los cambios antes de usarlos. Consultado el 17 de diciembre de 2026 | [Descubrimiento dinámico](https://learn.microsoft.com/plugins/plugin-dynamic-tool-discovery) |
 | Pantalla completa del widget | DISPONIBLE, no en todos los hosts | Hay que comprobarlo antes de mostrar el botón | [Solución de problemas](https://learn.microsoft.com/plugins/plugin-mcp-apps-troubleshooting#fullscreen-doesnt-work-in-some-copilot-hosts) |
 | Ese mismo widget al abrir el agente declarativo desde Teams | REQUIERE VALIDACIÓN | La documentación consultada no publica una lista de hosts compatibles | [MCP Apps](https://learn.microsoft.com/plugins/plugin-mcp-apps) |

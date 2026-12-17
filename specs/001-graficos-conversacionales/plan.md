@@ -60,12 +60,13 @@ Cada recurso tiene un solo dueño.
 | D-12 | Las respuestas del adaptador `fixture` se preparan desde el CSV con `scripts/data/generate_fixtures.py`. | Las cifras cuadran con los datos, pero no demuestran cómo responde el agente. Cuando se complete V04 se podrán sustituir por respuestas reales. |
 | D-13 | TypeScript con el SDK de MCP v2, ejecutado directamente por Node 24. | No hay paso de compilación, y el mismo endpoint atiende a clientes con el protocolo nuevo y con el anterior. |
 | D-14 | El servidor entrega el widget ya empaquetado y no arranca si falta. | Así la herramienta nunca declara una interfaz que no existe. El archivo no se guarda en Git: se genera con `npm run build`. |
-| D-15 | El servidor solo escucha en `127.0.0.1`. Sin autenticación solo sirve datos simulados. | Basta para la demo local. Para usarlo desde Copilot hace falta un túnel o un proxy con https. Un adaptador con datos reales y sin control de acceso impide el arranque. |
+| D-15 | El servidor solo escucha en `127.0.0.1`. Sin autenticación solo sirve datos simulados. | Basta para la demo local. Para usarlo desde Copilot hace falta un túnel, un Codespace o un proxy con https. Un adaptador con datos reales y sin control de acceso impide el arranque. |
 | D-16 | Validar los tokens de Entra con `jose` y canjearlos con una petición HTTP, sin MSAL. | Validar firmas a mano es un riesgo y `jose` ya venía con el SDK de MCP. El canje es una sola petición documentada. |
 | D-17 | El canje se hace al comprobar el acceso, antes de atender la petición MCP, y no se guarda ningún token. | Si falta el consentimiento, la respuesta es un 401 y el cliente puede pedírselo a la persona. A cambio hay una llamada a Entra por petición, asumible en una demo. |
 | D-18 | El token de Fabric solo se envía a direcciones https de `fabric.microsoft.com`. | Un error en la configuración no debe entregar la identidad de una persona a otro servidor. |
 | D-19 | El agente declarativo descubre la herramienta al ejecutarse, en vez de llevar una copia. | Es el comportamiento por defecto que documenta Microsoft y evita que la copia se quede vieja. |
 | D-20 | El registro de autenticación de Copilot se crea a mano y el paquete solo guarda su marcador. | Se hace una vez por tenant, y así el repositorio no lleva ningún dato del entorno. |
+| D-21 | Un devcontainer permite ejecutar el servidor simulado en GitHub Codespaces. | Copilot llega a él sin abrir un túnel desde el equipo, que algunas empresas bloquean. Incluye SSH para manejarlo con la CLI de GitHub. No es para la sesión: se para solo si no se usa. |
 
 ### Alternativa si D-03 no resulta fiable
 

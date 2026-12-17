@@ -5,7 +5,7 @@
 <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-0e5a3e?style=flat-square"/></a>
 <img alt="Terraform 1.8 o posterior" src="https://img.shields.io/badge/Terraform-1.8%2B-844fba?style=flat-square"/>
 <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776ab?style=flat-square"/>
-<img alt="Sin probar en un tenant real" src="https://img.shields.io/badge/tenant%20real-SIN%20PROBAR-d91c24?style=flat-square"/>
+<img alt="En un tenant real solo se ha probado el gráfico" src="https://img.shields.io/badge/tenant%20real-SOLO%20EL%20GR%C3%81FICO-b7791f?style=flat-square"/>
 </p>
 
 # De los datos a la acción · Gráficos interactivos con Fabric Data Agents y Copilot
@@ -30,7 +30,7 @@ La pieza que lo hace posible es un servidor MCP propio. Recibe la pregunta, cons
 <br/>
 
 > [!IMPORTANT]
-> **Todas las piezas están escritas, pero nada se ha probado en un tenant real.** El servidor MCP y el gráfico funcionan en local con datos simulados. La conexión con Fabric solo se ha probado contra servicios simulados, y el gráfico todavía no se ha visto dentro de Copilot: consulta [qué está comprobado](#qué-está-comprobado).
+> **El gráfico ya se ha visto dentro de Microsoft 365 Copilot, pero con datos simulados.** El despliegue en Fabric, el Data Agent y la autenticación con Entra todavía no se han probado en un tenant real: consulta [qué está comprobado](#qué-está-comprobado).
 
 > [!NOTE]
 > **Ejemplo de la comunidad, no un repositorio oficial de Microsoft.** Todos los datos de ventas son **sintéticos**.
@@ -74,10 +74,10 @@ Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye l
 | Data Agent | Responder preguntas de ventas, solo con el modelo semántico | [`fabric-src/da_ventas.DataAgent/`](fabric-src/da_ventas.DataAgent/) | Hecho |
 | Scripts de despliegue | Validar, publicar, comprobar y activar el agente | [`scripts/sdd/`](scripts/sdd/) | Hecho |
 | Servidor MCP | Consultar el Data Agent en nombre de quien pregunta y validar los datos | [`src/mcp-server/`](src/mcp-server/) | Hecho; falta probarlo con un Data Agent real |
-| Widget | Dibujar el gráfico interactivo dentro del chat | [`src/widget/`](src/widget/) | Hecho; falta probarlo en Copilot |
-| Agente declarativo | Llevar la herramienta a Microsoft 365 Copilot | [`src/m365-agent/`](src/m365-agent/) | Hecho; falta probarlo en Copilot |
+| Widget | Dibujar el gráfico interactivo dentro del chat | [`src/widget/`](src/widget/) | Hecho y visto en Copilot, con datos simulados |
+| Agente declarativo | Llevar la herramienta a Microsoft 365 Copilot | [`src/m365-agent/`](src/m365-agent/) | Hecho y cargado en Copilot sin autenticación; falta probarlo con Entra |
 
-"Hecho" significa escrito y probado en local, no desplegado.
+"Hecho" significa escrito y probado en local, no desplegado en Fabric.
 
 <br/>
 
@@ -216,6 +216,49 @@ En PowerShell, define antes la variable con `$env:DATA_AGENT_ADAPTER = "fabric"`
 
 </details>
 
+### Míralo en Microsoft 365 Copilot, con datos simulados
+
+<details>
+  <summary>Codespaces y carga del agente, sin Fabric ni Entra (probado el 17 de diciembre de 2026)</summary>
+
+El servidor se ejecuta en GitHub Codespaces, así que no hace falta abrir un túnel desde tu equipo. Necesitas Node.js 24 en tu equipo, una cuenta de GitHub, una de Microsoft 365 con Copilot y permiso para subir aplicaciones personalizadas. El Codespace consume tu cuota de GitHub.
+
+**1. Arranca el servidor**
+
+1. [Abre el repositorio en un Codespace](https://codespaces.new/davidop/fabric-data-agents-interactive-charts). Al crearse, instala las dependencias y empaqueta el widget.
+2. En su terminal, ejecuta `npm start --prefix src/mcp-server`.
+3. En la pestaña **Puertos**, cambia la visibilidad del puerto 3000 a [**pública**](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace) y copia su dirección.
+
+Cualquiera que conozca esa dirección puede consultar el servidor. Es aceptable porque los datos son sintéticos: no lo hagas con el adaptador `fabric`, que no se ha probado así.
+
+**2. Prepara el agente**
+
+En tu equipo:
+
+1. En `src/m365-agent/appPackage/ai-plugin.json`, cambia `auth` por `{ "type": "None" }`. Copilot lo admite [solo para desarrollo](https://learn.microsoft.com/plugins/plugin-mcp-apps#mcp-server-requirements-for-mcp-apps). No subas ese cambio.
+2. Copia `src/m365-agent/env/.env.dev.sample` como `.env.dev` y rellena `MCP_SERVER_URL` con la dirección del puerto y `/mcp` al final. Deja `MCP_AUTH_ID` vacío.
+
+**3. Cárgalo en tu cuenta**
+
+```bash
+cd src/m365-agent
+npx @microsoft/m365agentstoolkit-cli@1.1.19 auth login m365
+npx @microsoft/m365agentstoolkit-cli@1.1.19 doctor
+npx @microsoft/m365agentstoolkit-cli@1.1.19 provision --env dev
+```
+
+`doctor` indica si tu cuenta puede subir aplicaciones. Si no puede, un administrador debe activar **Upload custom apps** en el centro de administración de Teams, en **Teams apps > Setup policies**. La política **Global** afecta a todo el tenant: para limitar el cambio, crea otra y [asígnala solo a quien lo necesite](https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings).
+
+**4. Pregunta**
+
+Abre [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat), elige **Gráficos de ventas**, haz una pregunta y pulsa **Permitir** la primera vez.
+
+**5. Recoge**
+
+Para el Codespace, desinstala el agente y deja la política como estaba. Un Codespace sin uso [se para solo](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle), a los 30 minutos si no lo has cambiado, y el agente deja de responder. Si creas otro, la dirección cambia: actualiza `.env.dev`, sube `version` en `manifest.json` y repite `provision`.
+
+</details>
+
 ### Llévalo a Microsoft 365 Copilot
 
 <details>
@@ -229,6 +272,9 @@ Necesitas permiso para cargar aplicaciones personalizadas, Visual Studio Code co
 devtunnel user login
 devtunnel host --port-numbers 3000 --allow-anonymous --host-header localhost
 ```
+
+> [!CAUTION]
+> El túnel publica lo que haya en ese puerto. Antes de abrirlo, comprueba que el 3000 lo ocupa este servidor y no otro programa. Algunas empresas bloquean dev tunnels en sus equipos: pide permiso antes de usarlo.
 
 `--allow-anonymous` permite que Copilot llegue al túnel. Con el adaptador `fabric`, el servidor sigue pidiendo el token de cada persona. Usa la dirección https que aparece como `PUBLIC_URL` y cierra el túnel al terminar.
 
@@ -248,7 +294,7 @@ En esa misma aplicación, añade la dirección de retorno y el cliente autorizad
 3. En Agents Toolkit, inicia sesión en Microsoft 365 y pulsa **Provision**.
 4. Abre [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat), elige **Gráficos de ventas** y haz una pregunta.
 
-**Para ver solo el gráfico, sin Fabric ni Entra:** arranca el servidor con `npm start --prefix src/mcp-server`, abre el túnel y cambia `auth` por `{ "type": "None" }` en `ai-plugin.json`. Copilot lo admite [solo para desarrollo](https://learn.microsoft.com/plugins/plugin-mcp-apps#mcp-server-requirements-for-mcp-apps), y los datos serán los simulados. No subas ese cambio.
+Para ver solo el gráfico, sin Fabric ni Entra, sigue el [apartado anterior](#míralo-en-microsoft-365-copilot-con-datos-simulados).
 
 Si el gráfico no aparece, escribe `-developer on` en el chat para ver qué ha ocurrido y consulta la [guía de problemas](https://learn.microsoft.com/plugins/plugin-mcp-apps-troubleshooting).
 
@@ -326,6 +372,7 @@ fabric-src/                            Lakehouse, notebook, modelo semántico, D
 src/mcp-server/                        Servidor MCP, contrato del gráfico y respuestas preparadas
 src/widget/                            Gráfico interactivo y host de pruebas local
 src/m365-agent/                        Agente declarativo para Microsoft 365 Copilot
+.devcontainer/                         Entorno para abrir la demo en GitHub Codespaces
 scripts/data/                          Generador de ventas, respuestas preparadas y datos de la presentación
 scripts/sdd/                           Validación, despliegue, comprobación y publicación del agente
 tests/                                 Tests de los datos, la validación, el despliegue, el agente y la presentación
@@ -354,7 +401,8 @@ assets/                                Presentación en PowerPoint, banner y log
 |---|---|---|---|
 | **ENSAYO** | La validación, los tests de Python y `--dry-run`, en tu equipo y en cada cambio | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría. El paquete del agente declarativo cumple los esquemas de Microsoft |
 | **SIMULADO** | Terraform con un proveedor simulado, el notebook en Spark 3.5 local, el servidor MCP y el widget en un navegador, con respuestas preparadas, y la conexión con Fabric contra un Entra y un Data Agent simulados | ✅ Hecho | La lógica funciona y cada pregunta llega con la identidad de su autor; **no** es evidencia de un despliegue |
-| **REAL** | Despliegue, respuestas del agente y gráfico en Copilot, en un tenant | ⏳ Pendiente | [Tareas V01 a V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
+| **REAL, solo el gráfico** | El agente declarativo y el widget en Microsoft 365 Copilot, en el navegador, con datos simulados y sin autenticación | ✅ Hecho (V06) | Copilot llama al servidor y muestra el gráfico interactivo; **no** demuestra nada sobre Fabric ni sobre la identidad |
+| **REAL, completo** | Despliegue, respuestas del Data Agent e identidad de cada persona, en un tenant | ⏳ Pendiente | [Tareas V01 a V05, V07 y V08](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
 
 <br/>
 

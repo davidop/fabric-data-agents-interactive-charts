@@ -45,16 +45,33 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 - [x] T24 (RNF-04): escribir el guion de la demo y el plan B → `docs/demo/RUNBOOK.md`
 - [x] T25 (RNF-04): separar ENSAYO, SIMULADO y REAL → `README.md`
 - [x] T26 (RNF-08): validar cada PR → `.github/workflows/validate.yml`
+- [x] T27 (RF-09): abrir la demo en GitHub Codespaces → `.devcontainer/devcontainer.json`
 
 ## Verificación contra un tenant real
 
-Nada de esto está hecho. Hasta que se haga, la charla lo presenta como pendiente.
+Solo está hecha V06, y con datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
 
 - [ ] V01: `terraform apply` crea los dos workspaces
 - [ ] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino
 - [ ] V03: `publish_agent.py --environment test` publica el agente y el endpoint MCP responde
 - [ ] V04: registrar qué devuelve el endpoint a las seis preguntas y cuántas veces, de diez intentos por pregunta, cumple `ChartSpec` (P-01, P-02)
 - [ ] V05: con el modelo sobre una conexión de identidad fija (D-11), dos personas con roles distintos hacen la misma pregunta y cada una ve solo su región (P-03)
-- [ ] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador
+- [x] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador. Hecho el 17 de diciembre de 2026 con el adaptador `fixture` y sin autenticación; el detalle está [más abajo](#registro-de-v06)
 - [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)
 - [ ] V08: repasar las fuentes de `docs/CAPABILITIES.md` el día antes de la sesión
+
+### Registro de V06
+
+**Cómo se hizo:** 17 de diciembre de 2026, en un tenant de pruebas con licencia de Copilot, con Chrome y el tema oscuro. El servidor se ejecutó en GitHub Codespaces, con el puerto público, y el agente se cargó con Agents Toolkit 1.1.19 y `auth` en `None`.
+
+| Comprobación | Resultado |
+|---|---|
+| Copilot descubre la herramienta y pide permiso para conectarse la primera vez | Sí |
+| "Compara los ingresos de 2025 por región" | Columnas, con las mismas cifras que en local |
+| Detalle al pasar el ratón y cambio a circular y a tabla | Funcionan |
+| "Desglosa los ingresos de cada región por producto" | Columnas apiladas |
+| Etiqueta "Datos simulados" | Visible en el gráfico. En la primera respuesta, también en el texto |
+| Texto de Copilot | Añade su propio resumen, una tabla y una conclusión debajo del gráfico |
+| Tiempo hasta ver el primer gráfico | Más de 20 segundos, sin medirlo con precisión |
+
+**Qué no demuestra:** nada sobre Fabric, el Data Agent ni la identidad de la persona. Tampoco se probaron las otras cuatro preguntas de la demo, la leyenda, el tema claro ni Teams.

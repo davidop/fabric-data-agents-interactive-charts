@@ -61,12 +61,14 @@ Una pregunta, o un texto guardado en los datos, puede intentar cambiar el compor
 - Los textos se dibujan como texto, nunca como HTML.
 - No recibe ningún token.
 
-## El túnel
+## La dirección pública
 
-Copilot necesita una dirección https pública y el servidor solo escucha en tu equipo, así que la demo usa un túnel. **Mientras está abierto, cualquiera que conozca la dirección puede llegar al servidor.**
+Copilot necesita una dirección https pública y el servidor solo escucha en el equipo donde se ejecuta, así que la demo usa un túnel o el puerto público de un Codespace. **Mientras está abierto, cualquiera que conozca la dirección puede llegar al servidor.**
 
 - Con `DATA_AGENT_ADAPTER=fabric`, toda petición necesita un token válido.
 - Con `fixture` no se pide autenticación. Es aceptable solo porque los datos son sintéticos.
+- Un túnel publica lo que haya en el puerto, sea o no este servidor. Compruébalo antes de abrirlo.
+- Si tu empresa bloquea los túneles en sus equipos, no busques otra forma de abrirlos: pide permiso o usa un servidor que no esté en el equipo.
 - Ciérralo al terminar.
 
 ## Secretos

@@ -37,7 +37,7 @@ flowchart LR
 | Autenticación | Ninguna, con datos sintéticos | Microsoft Entra, obligatoria |
 | Servidor MCP, contrato y widget | Los mismos | Los mismos |
 
-El servidor se ejecuta en tu equipo en los dos casos. Para que Copilot llegue hasta él hace falta un túnel.
+El servidor solo escucha en el equipo donde se ejecuta. Para que Copilot llegue hasta él hace falta un túnel o un Codespace con el puerto público. Con un Codespace se ha probado también la combinación intermedia: Copilot con el adaptador `fixture` y sin autenticación.
 
 ## Más detalle
 

@@ -3,21 +3,24 @@
 **De los datos a la acción: gráficos interactivos con Microsoft Fabric Data Agents y Copilot**
 Fabric Christmas Presents 2026 · David Oliva y Érika Cepeda
 
-La demo tiene dos versiones con las mismas preguntas. Elegid una antes de empezar:
+La demo tiene tres versiones con las mismas preguntas. Elegid una antes de empezar:
 
 | | Dónde se pregunta | De dónde salen las respuestas | Estado |
 |---|---|---|---|
 | **A. Local** | Host de pruebas, en el navegador | Preparadas a partir del CSV, con la etiqueta "Datos simulados" | ✅ Probada |
-| **B. Real** | Microsoft 365 Copilot | Data Agent de Fabric | ⏳ Sin probar. No la uséis en directo hasta completar [V01 a V06](../../specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
+| **B. Real** | Microsoft 365 Copilot | Data Agent de Fabric | ⏳ Sin probar. No la uséis en directo hasta completar [V01 a V05](../../specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
+| **C. Copilot simulado** | Microsoft 365 Copilot | Las mismas que en la A | ⏳ [Probada con dos preguntas](../../specs/001-graficos-conversacionales/tasks.md#registro-de-v06). Falta ensayarla entera |
 
 Con la versión A, decidlo al empezar: "Esto es el servidor y el gráfico de verdad, con respuestas preparadas. No es Copilot".
+
+Con la C: "Esto sí es Copilot, con nuestro servidor y nuestro gráfico. Las respuestas están preparadas: todavía no consulta Fabric".
 
 ## Antes de la sesión
 
 El día antes:
 
 - [ ] Repasar las fuentes de la [matriz de capacidades](../CAPABILITIES.md) (V08) y actualizar la diapositiva "Qué está comprobado".
-- [ ] Decidir la versión, A o B, y ensayarla entera en el equipo de la sesión.
+- [ ] Decidir la versión, A, B o C, y ensayarla entera en el equipo de la sesión.
 - [ ] `npm ci` en `src/mcp-server` y en `src/widget`. Necesita red.
 
 Una hora antes:
@@ -34,9 +37,15 @@ Solo para la versión B:
 - [ ] Servidor en modo `fabric`, túnel abierto y agente cargado en Copilot. Los pasos están en el [README](../../README.md#llévalo-a-microsoft-365-copilot).
 - [ ] Haber iniciado sesión y dado el consentimiento con la cuenta de la demo.
 
+Solo para la versión C:
+
+- [ ] Servidor simulado con una dirección https pública y agente cargado sin autenticación. Los pasos están en el [README](../../README.md#míralo-en-microsoft-365-copilot-con-datos-simulados). Si usáis Codespaces, recordad que se para solo si no se usa.
+- [ ] Haber pulsado **Permitir** en Copilot y hecho las seis preguntas con la cuenta de la demo.
+- [ ] Tener una grabación por si el servidor no responde.
+
 ## Guion, 12 minutos
 
-Los tiempos son una propuesta: ajustadlos en el ensayo. En la versión A cada respuesta es inmediata. En la B no se ha medido.
+Los tiempos son una propuesta: ajustadlos en el ensayo. En la versión A cada respuesta es inmediata. En la C, el primer gráfico tardó más de 20 segundos en la prueba: contad algo mientras carga. En la B no se ha medido.
 
 ### 1. El caso · 1 min
 
@@ -100,7 +109,7 @@ Los tiempos son una propuesta: ajustadlos en el ensayo. En la versión A cada re
 
 | Si falla… | Haced esto |
 |---|---|
-| Copilot, el túnel o Fabric | Pasad a la versión A y decidlo: "Seguimos en local, con datos simulados" |
+| Copilot, el túnel, el Codespace o Fabric | Pasad a la versión A y decidlo: "Seguimos en local, con datos simulados" |
 | El host de pruebas | Usad la diapositiva ["Pregunta, filtra y compara"](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta), que responde a las seis preguntas |
 | La red | Las dos opciones anteriores funcionan sin ella, con la presentación abierta en local |
 | El navegador | Usad las capturas de este documento |
@@ -120,5 +129,5 @@ No dediquéis más de un minuto a arreglar nada en directo.
 
 ## Al terminar
 
-- [ ] Cerrar el túnel y el servidor con `Ctrl + C`.
+- [ ] Cerrar el túnel y el servidor con `Ctrl + C`, o parar el Codespace.
 - [ ] Pausar la capacidad de Fabric si se ha usado.
