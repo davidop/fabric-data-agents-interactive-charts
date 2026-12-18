@@ -258,7 +258,41 @@ npx @microsoft/m365agentstoolkit-cli@1.1.19 provision --env dev
 
 Abre [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat), elige **Gráficos de ventas**, haz una pregunta y pulsa **Permitir** la primera vez.
 
-**5. Recoge**
+**5. Compártelo, si hace falta**
+
+Con los pasos anteriores, el agente queda instalado solo para tu cuenta y Microsoft no deja compartirlo. Para que otra persona del mismo tenant lo use, instálalo como agente compartido (probado el 18 de diciembre de 2026):
+
+1. En `src/m365-agent/m365agents.yml`, cambia `version: v1.11` por `version: v1.12` y sustituye el paso `teamsApp/extendToM365` por este:
+
+   ```yaml
+     - uses: copilotAgent/publish
+       with:
+         appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+         scope: shared
+       writeToEnvironmentFile:
+         titleId: M365_TITLE_ID
+         appId: M365_APP_ID
+         shareLink: SHARE_LINK
+   ```
+
+2. Sube `version` en `manifest.json`, repite `provision` y compártelo:
+
+   ```bash
+   npx @microsoft/m365agentstoolkit-cli@1.1.19 provision --env dev
+   npx @microsoft/m365agentstoolkit-cli@1.1.19 share --env dev --scope users --email persona@tu-tenant.onmicrosoft.com
+   ```
+
+3. Envía a esa persona el enlace que queda en `SHARE_LINK`, dentro de `.env.dev`. Necesita licencia de Copilot y pulsar **Permitir** la primera vez.
+
+Así se crea un agente nuevo, con otro enlace, y el anterior sigue instalado en tu cuenta. Para no tener dos con el mismo nombre, desinstala el anterior con el `M365_TITLE_ID` que tenía antes del cambio:
+
+```bash
+npx @microsoft/m365agentstoolkit-cli@1.1.19 uninstall -i false --mode title-id --title-id <M365_TITLE_ID anterior>
+```
+
+No uses `--mode manifest-id`: borraría también la aplicación que comparten los dos.
+
+**6. Recoge**
 
 Para el Codespace, desinstala el agente y deja la política como estaba. Un Codespace sin uso [se para solo](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle), a los 30 minutos si no lo has cambiado, y el agente deja de responder. Si creas otro, la dirección cambia: actualiza `.env.dev`, sube `version` en `manifest.json` y repite `provision`.
 
