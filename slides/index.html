@@ -113,7 +113,8 @@
 <p>Tercera fila: la vía de esta demo. Disponible en Microsoft 365 Copilot desde marzo de 2026 con un agente declarativo. En Copilot Studio se ve en Microsoft Copilot y en el chat de vista previa, no en Teams.</p>
 <p>Por validar significa que la documentación no lo aclara y que todavía no lo hemos probado. No es un no.</p>
 <p>Falta una alternativa en la tabla: Fabric IQ, disponible en Copilot desde septiembre de 2026. Responde sobre informes y modelos de Power BI sin programar un servidor, y su gráfico documentado es el de la segunda fila, code interpreter. Si con eso basta, hay que empezar por ahí. La vía de esta demo es para decidir cómo es el gráfico y comprobar los datos.</p>
-<p>Fuentes repasadas el 17 de diciembre de 2026.</p>
+<p>Un límite que no está en la tabla: el Data Agent solo admite inglés. Por eso el agente real de la demo está en inglés.</p>
+<p>Fuentes repasadas el 17 de diciembre de 2026; la del idioma, el 18.</p>
 </aside>
 </section>
 
@@ -263,7 +264,7 @@
 <aside class="notes">
 <p>El Data Agent también se versiona: instrucciones, fuente y elementos seleccionados son archivos del repositorio.</p>
 <p>Antes de estos comandos, Terraform crea los workspaces de dev y test.</p>
-<p>Los tres últimos tienen --dry-run. Es la misma base que la sesión Fabric as Code de este evento.</p>
+<p>Los tres últimos tienen --dry-run. El 18 de diciembre de 2026 los ejecutamos contra un Fabric real, con una capacidad F2 que también crea y borra Terraform. Es la misma base que la sesión Fabric as Code de este evento.</p>
 </aside>
 </section>
 
@@ -273,12 +274,13 @@
 <div class="method three">
 <div class="dim" data-at="0" style="--c:#2f9d70"><h3>Ensayo</h3><code>Hecho</code><p class="soft">Validación, tests y despliegue en modo de ensayo, en local</p></div>
 <div class="dim" data-at="1" style="--c:#f4c430"><h3>Simulado</h3><code>Hecho</code><p class="soft">Terraform, notebook, servidor MCP, widget y conexión con Fabric, contra servicios simulados</p></div>
-<div class="dim" data-at="2" style="--c:#d91c24"><h3>Real</h3><code style="color:#b3141b">En parte</code><p class="soft">El gráfico ya se ve en Copilot, con datos simulados. Faltan Fabric, las respuestas del agente y la identidad</p></div>
+<div class="dim" data-at="2" style="--c:#d91c24"><h3>Real</h3><code style="color:#b3141b">En parte</code><p class="soft">El Data Agent ya responde con datos reales. El gráfico se ve en Copilot, con datos simulados. Falta unirlos</p></div>
 </div>
-<p class="rules in" data-at="3"><b>Lo simulado lleva etiqueta.</b> Ninguna cifra de esta presentación viene todavía de un Data Agent real.</p>
+<p class="rules in" data-at="3"><b>Lo simulado lleva etiqueta.</b> Las cifras del gráfico son preparadas. El agente real coincide en la primera pregunta.</p>
 <aside class="notes">
-<p>Actualizad esta diapositiva antes de la sesión: refleja el estado a 17 de diciembre de 2026.</p>
-<p>La tarea V06 está hecha: el gráfico se vio en Microsoft 365 Copilot, en el navegador, con respuestas preparadas y sin autenticación. Siguen pendientes V01 a V05 y V07, en specs/001-graficos-conversacionales/tasks.md.</p>
+<p>Actualizad esta diapositiva antes de la sesión: refleja el estado a 18 de diciembre de 2026.</p>
+<p>Hechas: V06, el gráfico en Microsoft 365 Copilot con respuestas preparadas y sin autenticación, y V01 a V03, el Data Agent real desplegado y publicado sobre una F2 creada con Terraform. Responde en inglés y en la primera pregunta da las mismas cifras que el CSV.</p>
+<p>Pendientes V04, V05 y V07, en specs/001-graficos-conversacionales/tasks.md. Falta sobre todo que el servidor pregunte al agente real con la identidad de cada persona.</p>
 </aside>
 </section>
 
