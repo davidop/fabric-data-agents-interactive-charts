@@ -1,0 +1,7 @@
+# Copia este archivo a terraform.tfvars (ignorado por Git).
+administrators = ["<tu-correo>@<tu-tenant>.onmicrosoft.com"]
+
+# Opcionales
+# location = "spaincentral"
+# name     = "fcgraficosventas"
+# sku      = "F2"

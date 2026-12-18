@@ -1,6 +1,6 @@
 # Qué se puede hacer hoy y qué falta por validar
 
-**Fecha de consulta de todas las fuentes:** 17 de diciembre de 2026. Todo sale de documentación oficial. En un tenant solo se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06) y [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09)).
+**Fecha de consulta de todas las fuentes:** 17 de diciembre de 2026, salvo las filas de idioma y capacidad de prueba, del 18. Todo sale de documentación oficial. En un tenant se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06) y [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09)), y el despliegue del Data Agent hasta su endpoint MCP (V01 a V03).
 
 | Estado | Qué significa aquí |
 |---|---|
@@ -35,6 +35,8 @@
 | Registro dinámico de clientes en ese endpoint | NO SOPORTADO | El cliente debe obtener por su cuenta el token de Fabric | [Servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server#how-it-works) |
 | Llamar a ese endpoint en nombre de la persona | REQUIERE VALIDACIÓN | Foundry documenta el permiso delegado `DataAgent.Execute.All`; no consta para un servidor propio | [Delegación en Foundry](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-user-delegation) |
 | Modelo semántico como fuente | DISPONIBLE | Basta permiso de lectura sobre el modelo; no hace falta acceso al workspace | [Permisos](https://learn.microsoft.com/fabric/data-science/data-agent-sharing) |
+| Preguntas, instrucciones y ejemplos en otro idioma que el inglés | NO SOPORTADO | Por eso el agente de esta demo está en inglés (D-26). Los nombres del modelo pueden seguir en español | [Limitaciones](https://learn.microsoft.com/fabric/data-science/concept-data-agent#limitations) |
+| Data Agent en una capacidad de prueba | NO SOPORTADO | Hace falta una F2 o superior de pago, o una P1 | [Prueba de Fabric](https://learn.microsoft.com/fabric/fundamentals/fabric-trial) |
 | Consultas de ejemplo sobre un modelo semántico | VISTA PREVIA | Ver la contradicción C-01 | [Modelos semánticos](https://learn.microsoft.com/fabric/data-science/data-agent-semantic-model-sources#configuration-previews) |
 
 ### Microsoft 365 Copilot y Teams
@@ -100,7 +102,7 @@ Dos páginas oficiales dicen cosas distintas. Conviene saberlo antes de que lo p
 
 ## Requisitos para probarlo de verdad
 
-- Capacidad de Fabric F2 o superior, de pago, o Power BI Premium P1 con Fabric activado.
+- Capacidad de Fabric F2 o superior, de pago, o Power BI Premium P1 con Fabric activado. La de prueba no sirve. `infra/fabric-capacity` crea una F2 con Terraform.
 - Copilot y Azure OpenAI activados en los ajustes del tenant de Fabric. Fuera de la UE y de Estados Unidos, también el procesamiento y el almacenamiento entre regiones.
 - Fabric y Microsoft 365 Copilot en el mismo tenant y con la misma cuenta.
 - Licencia de Microsoft Copilot o suscripción comercial de Office 365, según la vía.

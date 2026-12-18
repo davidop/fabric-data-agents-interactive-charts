@@ -36,7 +36,7 @@ Cada recurso tiene un solo dueño.
 |---|---|---|---|
 | Intención | `specs/` | Requisitos, decisiones y contrato | Artefactos desplegables |
 | Infraestructura | Terraform (`microsoft/fabric`) | Workspaces, capacidad asignada y permisos | Ítems de Fabric |
-| Alojamiento | Terraform (`hashicorp/azurerm`) | El servidor simulado en Azure, durante la sesión | La imagen y el agente |
+| Alojamiento | Terraform (`hashicorp/azurerm`) | El servidor simulado en Azure, durante la sesión, y la capacidad de Fabric | La imagen, el agente y los workspaces |
 | Artefactos | `fabric-cicd` | Lakehouse, notebook, modelo semántico y borrador del Data Agent | Workspaces |
 | Publicación del agente | Script propio (`publish_agent.py`) | Pasar el borrador a publicado | Contenido del agente |
 | Operaciones | Fabric CLI | Subir datos, ejecutar el notebook y comprobar tablas | Definiciones |
@@ -71,6 +71,8 @@ Cada recurso tiene un solo dueño.
 | D-22 | Para la sesión, el servidor simulado se aloja en Azure Container Apps con una copia fija. | No se para solo, como un Codespace, ni tiene que arrancar con la primera pregunta. Se crea para esos días y se borra después. |
 | D-23 | La imagen se publica a mano en GitHub Container Registry y Terraform la referencia por su resumen (`sha256`). | Es gratis para una imagen pública y Azure la descarga sin credenciales. El resumen garantiza que se ejecuta lo que se probó. |
 | D-24 | La infraestructura de Azure va en su propia carpeta, separada de los workspaces. | Alojar la demo simulada no depende de una capacidad de Fabric, y borrarla no toca nada más. |
+| D-25 | La capacidad F2 se crea con Terraform en `infra/fabric-capacity`, con su propio grupo de recursos. | Se borra con `terraform destroy` sin tocar el servidor simulado, y cada uno tiene su propio ciclo de vida. Entre usos se pausa, porque cobra cada hora que está encendida. |
+| D-26 | Las instrucciones del Data Agent, las descripciones de su fuente y las preguntas que se le hacen van en inglés. Los nombres del modelo semántico siguen en español. | Microsoft solo admite el inglés en los Data Agents. Los nombres de tablas, columnas y medidas son identificadores que comparten el contrato, las respuestas preparadas y los tests. |
 
 ### Alternativa si D-03 no resulta fiable
 

@@ -54,13 +54,18 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 - [x] T30 (RNF-10): publicar la imagen a mano → `.github/workflows/image.yml`
 - [x] T31 (RNF-10): crear y borrar el servidor en Azure → `infra/container-app/main.tf`
 
+## Fase 8 · Fabric real
+
+- [x] T32 (RNF-11): crear y borrar la capacidad de Fabric → `infra/fabric-capacity/main.tf`
+- [x] T33 (RF-04): pasar al inglés las instrucciones del Data Agent → `fabric-src/da_ventas.DataAgent/Files/Config/draft/stage_config.json`
+
 ## Verificación contra un tenant real
 
-Solo está hecha V06, y V09 en parte, ambas con datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
+Están hechas V01 a V03 y V06, y V09 en parte. V06 y V09 usan datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
 
-- [ ] V01: `terraform apply` crea los dos workspaces
-- [ ] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino
-- [ ] V03: `publish_agent.py --environment test` publica el agente y el endpoint MCP responde
+- [x] V01: `terraform apply` crea los dos workspaces. Hecho el 18 de diciembre de 2026, sobre la F2 de `infra/fabric-capacity`
+- [x] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino. Hecho el 18 de diciembre de 2026. El smoke test tuvo que buscar el agente con la API, porque `fab` 1.9.0 no admite su ruta
+- [x] V03: `publish_agent.py --environment test` publica el agente y el endpoint MCP responde. Hecho el 18 de diciembre de 2026: la pregunta 1, en inglés, respondió en 20 s con las cifras del CSV, un bloque JSON y un CSV adjunto
 - [ ] V04: registrar qué devuelve el endpoint a las seis preguntas y cuántas veces, de diez intentos por pregunta, cumple `ChartSpec` (P-01, P-02)
 - [ ] V05: con el modelo sobre una conexión de identidad fija (D-11), dos personas con roles distintos hacen la misma pregunta y cada una ve solo su región (P-03)
 - [x] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador. Hecho el 17 de diciembre de 2026 con el adaptador `fixture` y sin autenticación; el detalle está [más abajo](#registro-de-v06)

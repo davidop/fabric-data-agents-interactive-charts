@@ -19,6 +19,8 @@ import time
 from contract import ROOT, load_solution, workspace_name
 
 GUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.IGNORECASE)
+# Tipos que `fab` 1.9.0 no admite como ruta: se buscan con la API de Fabric.
+NOT_IN_FAB_PATHS = {"DataAgent"}
 
 
 def build_steps(solution: dict, environment: str) -> list[tuple[str, list[str]]]:
@@ -27,7 +29,10 @@ def build_steps(solution: dict, environment: str) -> list[tuple[str, list[str]]]
     lakehouse = f"{workspace}/{seed['lakehouse']}.Lakehouse"
     file_name = seed["source"].rsplit("/", 1)[-1]
 
-    steps = [("existe", ["exists", f"{workspace}/{item['name']}.{item['type']}"]) for item in solution["items"]]
+    steps = [
+        ("existe-api" if item["type"] in NOT_IN_FAB_PATHS else "existe", ["exists", f"{workspace}/{item['name']}.{item['type']}"])
+        for item in solution["items"]
+    ]
     steps += [
         ("carpeta", ["mkdir", f"{lakehouse}/{seed['target']}"]),
         ("comando", ["cp", f"./{seed['source']}", f"{lakehouse}/{seed['target']}/{file_name}", "-f"]),
@@ -41,6 +46,9 @@ def build_steps(solution: dict, environment: str) -> list[tuple[str, list[str]]]
 def describe(kind: str, command: list[str]) -> str:
     if kind == "refresco":
         return f"$ fab api -A powerbi -X post groups/<workspace>/datasets/<modelo>/refreshes   # {command[1]}"
+    if kind == "existe-api":
+        item_type = command[1].rsplit(".", 1)[-1]
+        return f"$ fab api workspaces/<workspace>/items?type={item_type}   # {command[1]}"
     return f"$ fab {' '.join(command)}"
 
 
@@ -77,9 +85,24 @@ def refresh_model(model: str, fab, wait, attempts: int) -> bool:
     return False
 
 
+def item_exists_in_api(path: str, fab) -> bool:
+    workspace, item = path.split("/", 1)
+    name, item_type = item.rsplit(".", 1)
+    match = GUID.search(fab(["get", workspace, "-q", "id"])[1])
+    if not match:
+        print(f"No se ha podido leer el ID de {workspace}")
+        return False
+    _, output = fab(["api", f"workspaces/{match.group()}/items?type={item_type}", "-q", "text.value[].displayName"])
+    found = name in output.split()
+    print("true" if found else f"false: {output}")
+    return found
+
+
 def run_step(kind: str, command: list[str], fab=fab, wait=time.sleep, attempts: int = 60) -> bool:
     if kind == "refresco":
         return refresh_model(command[1], fab, wait, attempts)
+    if kind == "existe-api":
+        return item_exists_in_api(command[1], fab)
     # `fab mkdir` falla si la carpeta ya existe, y el smoke test tiene que poder repetirse.
     if kind == "carpeta":
         code, output = fab(["exists", command[1]])

@@ -117,3 +117,24 @@ def test_refresh_waits_for_the_result(post_status, history, expected):
     command = ["refresh", "ws.Workspace/sm_ventas.SemanticModel"]
     fab = fake_refresh(post_status, history)
     assert smoke_test.run_step("refresco", command, fab=fab, wait=lambda _: None, attempts=3) is expected
+
+
+def test_data_agent_is_checked_through_the_api():
+    """`fab` 1.9.0 no admite rutas de Data Agent: `fab exists` devuelve InvalidPath aunque exista."""
+    steps = dict((" ".join(command), kind) for kind, command in smoke_test.build_steps(SOLUTION, "test"))
+    assert steps["exists ws-graficosia-test.Workspace/da_ventas.DataAgent"] == "existe-api"
+    assert steps["exists ws-graficosia-test.Workspace/sm_ventas.SemanticModel"] == "existe"
+
+    calls = []
+
+    def fab(command):
+        calls.append(command)
+        if command[0] == "get":
+            return 0, WORKSPACE_ID
+        return 0, "da_ventas"
+
+    command = ["exists", "ws.Workspace/da_ventas.DataAgent"]
+    assert smoke_test.run_step("existe-api", command, fab=fab)
+    assert calls[0] == ["get", "ws.Workspace", "-q", "id"]
+    assert calls[1][:2] == ["api", f"workspaces/{WORKSPACE_ID}/items?type=DataAgent"]
+    assert not smoke_test.run_step("existe-api", command, fab=lambda c: (0, WORKSPACE_ID if c[0] == "get" else "otro_agente"))

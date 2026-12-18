@@ -146,21 +146,47 @@ Las respuestas están preparadas a partir del CSV: no las ha escrito un Data Age
 ### Despliega la parte de Fabric
 
 <details>
-  <summary>Requisitos y pasos para un tenant real (sin verificar todavía)</summary>
+  <summary>Requisitos y pasos para un tenant real (probado hasta la publicación del agente el 18 de diciembre de 2026)</summary>
 
 **Requisitos**
 
-- Una capacidad de Fabric F2 o superior, activa, y permiso para asignarle workspaces.
+- Una capacidad de Fabric F2 o superior, de pago y activa, y permiso para asignarle workspaces. La de prueba no admite Data Agents. Si no la tienes, el paso 0 la crea.
 - Copilot y Azure OpenAI activados en los ajustes del tenant de Fabric.
 - Azure CLI con la sesión iniciada (`az login`).
 
 La lista completa está en la [matriz de capacidades](docs/CAPABILITIES.md#requisitos-para-probarlo-de-verdad).
 
+**0. Capacidad, si no tienes una**
+
+Cuesta unos 0,35 € por hora mientras está encendida (F2, precio público de Spain Central del 18 de diciembre de 2026, sin IVA). Va en su propio grupo de recursos, para borrarla sin tocar nada más.
+
+```bash
+cd infra/fabric-capacity
+cp terraform.tfvars.example terraform.tfvars   # indica quién la administra
+terraform init
+terraform plan -out capacity.tfplan
+terraform apply capacity.tfplan
+terraform output capacity_name                 # es el capacity_name del paso 1
+cd ../..
+```
+
+Entre usos, páusala desde el portal de Azure o con Azure CLI. Mientras está pausada no cobra el cálculo, pero el agente no responde:
+
+```bash
+az resource invoke-action --action suspend --ids "$(terraform -chdir=infra/fabric-capacity output -raw capacity_id)"
+az resource invoke-action --action resume --ids "$(terraform -chdir=infra/fabric-capacity output -raw capacity_id)"
+```
+
+Al terminar, `terraform destroy` en `infra/fabric-capacity` la borra.
+
 **1. Infraestructura**
+
+El proveedor de Fabric usa tu sesión de Azure CLI si defines `FABRIC_USE_CLI=true`.
 
 ```bash
 cd infra/terraform
 cp terraform.tfvars.example terraform.tfvars   # indica tu capacidad
+export FABRIC_USE_CLI=true
 terraform init
 terraform plan -out demo.tfplan
 terraform apply demo.tfplan
@@ -176,9 +202,11 @@ python scripts/sdd/deploy.py --environment test
 **3. Datos, tablas y modelo**
 
 ```bash
-fab auth login
+fab auth login --azure-cli
 python scripts/sdd/smoke_test.py --environment test
 ```
+
+`--azure-cli` reutiliza la sesión de `az login`. El notebook tarda unos minutos.
 
 **4. Publicación del agente**
 
@@ -186,7 +214,11 @@ python scripts/sdd/smoke_test.py --environment test
 python scripts/sdd/publish_agent.py --environment test
 ```
 
-Sin este último paso, el endpoint MCP del Data Agent no responde.
+Sin este último paso, el endpoint MCP del Data Agent no responde. El script muestra su dirección, que lleva IDs reales: no la subas al repositorio.
+
+El agente solo admite el inglés, así que pregúntale en inglés. Para usarlo en Microsoft 365 Copilot sin el servidor de esta demo, vuelve a publicarlo desde el portal de Fabric marcando **Publish to Agent Store**.
+
+Para borrarlo todo, ejecuta `terraform destroy` en `infra/terraform` y después en `infra/fabric-capacity`.
 
 </details>
 

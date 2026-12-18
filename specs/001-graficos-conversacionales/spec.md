@@ -17,7 +17,7 @@ Una persona pregunta por las ventas en Microsoft 365 Copilot y recibe un gráfic
 | RF-01 | Un conjunto de ventas sintéticas con volumen suficiente para dibujar tendencias. | El CSV cubre los 12 meses de 2025, 4 regiones y 5 productos. Generarlo dos veces con la misma semilla produce el mismo archivo. |
 | RF-02 | El notebook convierte el CSV en un modelo en estrella dentro del Lakehouse. | `fact_ventas` tiene tantas filas como el CSV. `Ingresos = Cantidad × PrecioUnitario`, `Coste = Cantidad × CosteUnitario`, `Margen = Ingresos − Coste`. Un producto sin coste conocido detiene la ejecución. |
 | RF-03 | Un modelo semántico de Power BI define las medidas de negocio. | Existen las medidas Ingresos, Coste, Margen y Margen %. `Margen %` es margen total entre ingresos totales, no una media de porcentajes. Tablas, columnas y medidas tienen descripción. |
-| RF-04 | Un Data Agent responde preguntas de ventas sobre el modelo semántico. | Su única fuente es el modelo semántico y sus instrucciones definen el formato de los datos que acompañan a la respuesta. |
+| RF-04 | Un Data Agent responde preguntas de ventas sobre el modelo semántico. | Su única fuente es el modelo semántico y sus instrucciones definen el formato de los datos que acompañan a la respuesta. Instrucciones, descripciones y preguntas van en inglés, el único idioma que Microsoft admite. |
 | RF-05 | Un servidor MCP propio convierte la pregunta en un gráfico. | Expone una sola herramienta, `ask_sales_chart`, cuyo único argumento es la pregunta. El modelo del host nunca le pasa cifras. |
 | RF-06 | Los datos del gráfico cumplen un contrato versionado, `ChartSpec`. | Las respuestas se validan contra un JSON Schema: tipo de gráfico, título, ejes, series, filas, origen y si los datos están recortados. Admite línea, columnas, columnas apiladas y circular, con 200 filas como máximo. |
 | RF-07 | Si no hay datos válidos, no hay gráfico. | Una respuesta mal formada, vacía o fuera de contrato devuelve el texto del agente y el motivo. Nunca se completan ni se inventan valores. |
@@ -38,6 +38,7 @@ Una persona pregunta por las ventas en Microsoft 365 Copilot y recibe un gráfic
 | RNF-08 | Ningún cambio se integra sin validación. | Cada PR pasa la puerta, los tests de Python y Node, la compilación del widget y los tests de Terraform. |
 | RNF-09 | Las afirmaciones sobre el producto son verificables. | Cada fila de `docs/CAPABILITIES.md` tiene estado, fuente oficial y fecha de consulta. |
 | RNF-10 | El servidor simulado se puede alojar en Azure durante la sesión. | Terraform crea un servidor con dirección https propia, siempre encendido, con una sola copia y sin secretos, y lo borra entero. Solo sirve datos simulados. Se prueba con un proveedor simulado. |
+| RNF-11 | La capacidad de Fabric para la verificación real se puede crear y borrar con Terraform. | Terraform crea una capacidad F2 en su propio grupo de recursos y la borra entera. Se prueba con un proveedor simulado. |
 
 ## Preguntas de la demo
 
@@ -64,5 +65,5 @@ Solo se resuelven con un tenant. Hasta entonces, ni el código ni la charla las 
 ## Supuestos
 
 - Los datos de ventas y los costes por producto son sintéticos. Contoso Retail es ficticia.
-- La capacidad de Fabric ya existe y es F2 o superior, de pago.
+- La capacidad de Fabric es F2 o superior, de pago. La de prueba no admite Data Agents. Puede existir ya o crearse con `infra/fabric-capacity` (D-25).
 - Para la verificación real, Fabric y Microsoft 365 Copilot están en el mismo tenant.

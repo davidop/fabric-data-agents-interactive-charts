@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        folder: [ terraform, container-app ]
+        folder: [ terraform, container-app, fabric-capacity ]
     defaults:
       run:
         working-directory: infra/${{ matrix.folder }}

@@ -4,44 +4,44 @@
   "workspaceId": "00000000-0000-0000-0000-000000000000",
   "displayName": "sm_ventas",
   "type": "semantic_model",
-  "userDescription": "Ventas de Contoso Retail en 2025 por mes, región y producto.",
+  "userDescription": "Contoso Retail sales in 2025 by month, region and product.",
   "elements": [
     {
       "display_name": "Ventas",
       "type": "semantic_model.table",
       "is_selected": true,
-      "description": "Ventas de 2025. Una fila por línea de venta.",
+      "description": "Sales in 2025. One row per sales line.",
       "children": [
         {
           "display_name": "Ingresos",
           "type": "semantic_model.measure",
-          "description": "Ingresos totales en euros."
+          "description": "Total revenue in euros."
         },
         {
           "display_name": "Coste",
           "type": "semantic_model.measure",
-          "description": "Coste total en euros."
+          "description": "Total cost in euros."
         },
         {
           "display_name": "Margen",
           "type": "semantic_model.measure",
-          "description": "Ingresos menos coste, en euros."
+          "description": "Revenue minus cost, in euros."
         },
         {
           "display_name": "Margen %",
           "type": "semantic_model.measure",
-          "description": "Margen total entre ingresos totales, de 0 a 1."
+          "description": "Total margin divided by total revenue, from 0 to 1."
         },
         {
           "display_name": "Cantidad",
           "type": "semantic_model.column",
-          "description": "Unidades vendidas.",
+          "description": "Units sold.",
           "data_type": "int64"
         },
         {
           "display_name": "PrecioUnitario",
           "type": "semantic_model.column",
-          "description": "Precio de venta por unidad en euros.",
+          "description": "Sale price per unit in euros.",
           "data_type": "double"
         }
       ]
@@ -50,30 +50,30 @@
       "display_name": "Fecha",
       "type": "semantic_model.table",
       "is_selected": true,
-      "description": "Calendario diario de 2025.",
+      "description": "Daily calendar for 2025.",
       "children": [
         {
           "display_name": "Fecha",
           "type": "semantic_model.column",
-          "description": "Día del calendario.",
+          "description": "Calendar day.",
           "data_type": "dateTime"
         },
         {
           "display_name": "Año",
           "type": "semantic_model.column",
-          "description": "Año natural.",
+          "description": "Calendar year.",
           "data_type": "int64"
         },
         {
           "display_name": "Trimestre",
           "type": "semantic_model.column",
-          "description": "Trimestre con formato AAAA-Tn.",
+          "description": "Quarter, formatted YYYY-Qn.",
           "data_type": "string"
         },
         {
           "display_name": "Mes",
           "type": "semantic_model.column",
-          "description": "Mes con formato AAAA-MM.",
+          "description": "Month, formatted YYYY-MM.",
           "data_type": "string"
         }
       ]
@@ -82,18 +82,18 @@
       "display_name": "Producto",
       "type": "semantic_model.table",
       "is_selected": true,
-      "description": "Catálogo de productos.",
+      "description": "Product catalogue.",
       "children": [
         {
           "display_name": "Producto",
           "type": "semantic_model.column",
-          "description": "Nombre del producto.",
+          "description": "Product name.",
           "data_type": "string"
         },
         {
           "display_name": "CosteUnitario",
           "type": "semantic_model.column",
-          "description": "Coste por unidad en euros.",
+          "description": "Cost per unit in euros.",
           "data_type": "double"
         }
       ]
@@ -102,12 +102,12 @@
       "display_name": "Región",
       "type": "semantic_model.table",
       "is_selected": true,
-      "description": "Regiones de venta.",
+      "description": "Sales regions.",
       "children": [
         {
           "display_name": "Región",
           "type": "semantic_model.column",
-          "description": "Nombre de la región.",
+          "description": "Region name.",
           "data_type": "string"
         }
       ]

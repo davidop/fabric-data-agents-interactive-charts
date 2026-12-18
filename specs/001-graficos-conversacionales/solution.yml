@@ -58,10 +58,11 @@ verify:
 agent:
   item: da_ventas
   source: sm_ventas
+  # En inglés, como las instrucciones del agente (D-26).
   publish_description: >-
-    Responde preguntas sobre las ventas de Contoso Retail en 2025: ingresos, coste,
-    margen y porcentaje de margen por mes, región y producto. No tiene datos de
-    clientes, empleados, inventario ni previsiones.
+    Answers questions about Contoso Retail sales in 2025: revenue, cost, margin and
+    margin percentage by month, region and product. The data is synthetic. It has no
+    data about customers, employees, inventory or forecasts.
 
 mcp:
   tool: ask_sales_chart
