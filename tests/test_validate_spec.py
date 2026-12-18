@@ -138,3 +138,11 @@ def test_dataset_with_a_missing_region_is_rejected(tmp_path):
     assert validate_spec.check_dataset({"dataset": dataset}, tmp_path) == [
         "sales.csv: los regiones no coinciden con solution.yml: Cataluña"
     ]
+
+
+def test_agent_elements_need_id_and_selection(tmp_path):
+    """Sin `id` ni `is_selected`, la API acepta el agente, pero el portal no ve ninguna tabla marcada."""
+    make_item(tmp_path)
+    table = {"id": "Ventas", "is_selected": True, "display_name": "Ventas", "children": [{"display_name": "Ingresos"}]}
+    make_agent(tmp_path, elements=[table])
+    assert validate_spec.check_agent(SOLUTION, tmp_path) == ["da: Ingresos no tiene id o is_selected"]

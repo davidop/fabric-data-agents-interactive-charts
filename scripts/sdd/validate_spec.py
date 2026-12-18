@@ -113,7 +113,18 @@ def check_agent(solution: dict, item_root: Path = ITEM_ROOT) -> list[str]:
     model = item_root / f"{agent['source']}.SemanticModel"
     if source["type"] != "semantic_model" or source["artifactId"].lower() != logical_id(model):
         return [f"{agent['item']}: su fuente no es {model.name}"]
-    return []
+    # La API acepta elementos sin `id` ni `is_selected`, pero el portal no ve entonces ninguna tabla marcada.
+    return [
+        f"{agent['item']}: {element['display_name']} no tiene id o is_selected"
+        for element in walk_elements(source.get("elements", []))
+        if "id" not in element or "is_selected" not in element
+    ]
+
+
+def walk_elements(elements: list[dict]):
+    for element in elements:
+        yield element
+        yield from walk_elements(element.get("children", []))
 
 
 def check_demo_questions(solution: dict, item_root: Path = ITEM_ROOT) -> list[str]:
