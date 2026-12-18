@@ -5,37 +5,183 @@
 <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-0e5a3e?style=flat-square"/></a>
 <img alt="Terraform 1.8 o posterior" src="https://img.shields.io/badge/Terraform-1.8%2B-844fba?style=flat-square"/>
 <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776ab?style=flat-square"/>
-<img alt="En un tenant real solo se ha probado el gráfico" src="https://img.shields.io/badge/tenant%20real-SOLO%20EL%20GR%C3%81FICO-b7791f?style=flat-square"/>
+<img alt="Datos sintéticos" src="https://img.shields.io/badge/datos-SINT%C3%89TICOS-b7791f?style=flat-square"/>
 </p>
 
-# De los datos a la acción · Gráficos interactivos con Fabric Data Agents y Copilot
+# 🎅🏻 Fabric Christmas Presents
 
-Este es el repositorio de *De los datos a la acción: gráficos interactivos con Microsoft Fabric Data Agents y Copilot*, la sesión de **David Oliva** y **Érika Cepeda** en **Fabric Christmas Presents 2026** (Fabric User Group España).
+## De los datos a la acción · Gráficos interactivos con Fabric Data Agents y Copilot
 
-Un **Fabric Data Agent** responde en lenguaje natural y dibuja gráficos, pero [solo los muestra dentro de Fabric](docs/CAPABILITIES.md). En Microsoft 365 Copilot, la misma pregunta se queda sin ese gráfico. **La sesión explica cómo llevarlo hasta allí, para poder filtrarlo, compararlo y decidir sin cambiar de aplicación.**
+Repositorio de la sesión **Fabric Christmas Presents 2026**, presentada por **David Oliva** y **Érika Cepeda** en Fabric User Group España.
 
-La pieza que lo hace posible es un servidor MCP propio. Recibe la pregunta, consulta el Data Agent, comprueba los datos y entrega a Copilot un gráfico interactivo con **MCP Apps**.
+Un **Fabric Data Agent** responde en lenguaje natural y puede mostrar gráficos dentro de Fabric. El problema que aborda esta sesión es cómo llevar una respuesta comprobable y una experiencia interactiva hasta Microsoft 365 Copilot, cuando el gráfico nativo del agente no llega por sí solo a ese cliente.
 
-<br/>
+La pieza que conecta la solución es un servidor MCP propio. Recibe solo la pregunta, puede consultar el Data Agent con la identidad de quien pregunta y entrega a Copilot un gráfico validado con **MCP Apps**.
+
+David reporta que `da_ventas` ya está creado y publicado. La capacidad de Fabric está temporalmente pausada para evitar consumo, por lo que esta parte no debe darse por disponible en una comprobación local. La maqueta, los fixtures y el recorrido reproducible de este repositorio funcionan sin esa capacidad y deben etiquetarse como datos preparados o sintéticos.
+
+<table>
+<tr>
+<td width="50%" align="center">
+<img src="slides/assets/david-oliva.webp" height="152" alt="Retrato de David Oliva"/><br/>
+<strong>David Oliva</strong><br/>
+Modelo semántico, DAX y recorrido de Fabric a MCP
+</td>
+<td width="50%" align="center">
+<img src="slides/assets/erika-cepeda.webp" height="152" alt="Retrato de Érika Cepeda"/><br/>
+<strong>Érika Cepeda</strong><br/>
+Experiencia en Copilot, exploración y comprobación
+</td>
+</tr>
+</table>
 
 <div align="center">
 
-[**VISIÓN GENERAL**](#visión-general) \| [**INICIO RÁPIDO**](#inicio-rápido) \| [**ESCENARIO**](#escenario-de-la-sesión) \| [**DOCUMENTACIÓN**](#documentación)
+[**VISIÓN GENERAL**](#visión-general) · [**INICIO RÁPIDO**](#pruebalo-sin-fabric) · [**ESCENARIO**](#escenario-de-la-sesión) · [**DOCUMENTACIÓN**](#documentación)
 
-<a href="https://davidop.github.io/fabric-data-agents-interactive-charts/"><strong>▶ ABRIR PRESENTACIÓN INTERACTIVA</strong></a>
-
-<a href="assets/presentation/De_los_datos_a_la_accion_Fabric_Christmas_Presents_2026.pptx">Descargar en PowerPoint</a>
+<a href="https://davidop.github.io/fabric-data-agents-interactive-charts/"><strong>▶ ABRIR PRESENTACIÓN INTERACTIVA</strong></a> ·
+<a href="assets/presentation/De_los_datos_a_la_accion_Fabric_Christmas_Presents_2026.pptx">PowerPoint con notas</a>
 
 </div>
-<br/>
 
 > [!IMPORTANT]
-> **El gráfico ya se ha visto dentro de Microsoft 365 Copilot, pero con datos simulados.** El despliegue en Fabric, el Data Agent y la autenticación con Entra todavía no se han probado en un tenant real: consulta [qué está comprobado](#qué-está-comprobado).
+> **Simulado no significa real.** El gráfico ha podido verse en Microsoft 365 Copilot con datos preparados, pero eso no demuestra por sí solo una integración completa con Fabric ni la identidad de cada persona. Consulta [qué está comprobado](#qué-está-comprobado).
 
 > [!NOTE]
-> **Ejemplo de la comunidad, no un repositorio oficial de Microsoft.** Todos los datos de ventas son **sintéticos**.
+> **Ejemplo de la comunidad, no un repositorio oficial de Microsoft.** Los datos de ventas de Contoso Retail son **sintéticos**.
+
+## 🎁 La historia detrás de los datos
+
+Como metáfora navideña de la charla, Papá Noel necesita transformar datos de ventas en decisiones: si solo dispone de una llamada antes de Navidad, necesita distinguir dónde mirar primero y qué pregunta hizo cambiar los resultados.
+
+Ese reto se aterriza en **Contoso Retail**, una empresa ficticia con datos sintéticos de 2025. La pregunta que guía el caso es: **«¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?»**.
+
+La sesión usa noviembre para distinguir:
+
+- el nivel más bajo del margen;
+- la región que más margen ha perdido desde octubre;
+- y qué comprobaciones hacen falta antes de convertir una cifra de un gráfico en una decisión.
+
+No se presentan las cifras preparadas ni los resultados de ensayo como respuestas reales de `da_ventas`.
 
 <br/>
+
+## Elige tu recorrido
+
+<table>
+<tr>
+<td width="25%" align="center">
+<a href="https://davidop.github.io/fabric-data-agents-interactive-charts/"><strong>🎁 Explora la demo</strong></a><br/>
+Presentación publicada y recorrido de la sesión
+</td>
+<td width="25%" align="center">
+<a href="https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta"><strong>📊 Visualizaciones interactivas</strong></a><br/>
+Gráficos y tablas con datos sintéticos
+</td>
+<td width="25%" align="center">
+<a href="docs/architecture/ARCHITECTURE.md"><strong>🧠 Entiende la solución</strong></a><br/>
+Arquitectura, piezas y contratos
+</td>
+<td width="25%" align="center">
+<a href="#pruebalo-sin-fabric"><strong>💻 Developer Zone</strong></a><br/>
+Prueba local, requisitos y comandos
+</td>
+</tr>
+<tr>
+<td width="25%" align="center">
+<a href="docs/CAPABILITIES.md"><strong>☁️ Integración con Fabric</strong></a><br/>
+Capacidades, límites y validaciones
+</td>
+<td width="25%" align="center">
+<a href="#despliega-la-parte-de-fabric"><strong>💰 Control de costes</strong></a><br/>
+Requisitos cloud, pausa y limpieza
+</td>
+<td width="25%" align="center">
+<a href="docs/demo/GRABACION.md"><strong>🎤 Materiales de la sesión</strong></a><br/>
+Guion, grabación y plan alternativo
+</td>
+<td width="25%" align="center">
+<a href="#guía-de-documentos"><strong>📚 Documentación técnica</strong></a><br/>
+Especificación, seguridad y decisiones
+</td>
+</tr>
+</table>
+
+<a id="pruebalo-sin-fabric"></a>
+## 🚀 Pruébalo sin Fabric
+
+Estas experiencias no necesitan una capacidad de Fabric activa. Las respuestas preparadas están construidas a partir de datos sintéticos y deben identificarse como tales.
+
+| Experiencia | Qué puedes hacer | Requisitos |
+|---|---|---|
+| [Presentación HTML publicada](https://davidop.github.io/fabric-data-agents-interactive-charts/) | Recorrer la sesión sin instalar nada | Navegador |
+| [Gráfico interactivo](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta) | Elegir preguntas, cambiar visualización, ocultar series y ver la tabla | Navegador; datos sintéticos |
+| [Host local del widget](src/widget/test/host.ts) | Ejecutar el widget con el servidor MCP en el equipo | Node.js 24 o posterior |
+| [Adaptador fixture](src/mcp-server/src/adapters/fixture.ts) | Reproducir respuestas preparadas sin llamar a Fabric | Node.js 24 o posterior |
+
+### Presentación HTML
+
+No requiere compilación ni conexión a Fabric:
+
+```bash
+python -m http.server 8000 --directory slides
+```
+
+Abre `http://localhost:8000`. Los datos y fixtures son sintéticos.
+
+### Widget y servidor MCP con respuestas preparadas
+
+```bash
+npm ci --prefix src/mcp-server
+npm ci --prefix src/widget
+
+npm run host --prefix src/widget
+```
+
+El host local abre el widget de pruebas en el puerto 3001. También puedes iniciar el servidor MCP independiente:
+
+```bash
+npm start --prefix src/mcp-server
+```
+
+Por defecto usa el adaptador fixture y escucha en `http://127.0.0.1:3000/mcp`; no consulta Fabric ni reproduce respuestas obtenidas de un agente real.
+
+### Validaciones locales
+
+Con los requisitos de Python 3.12 y las dependencias declaradas:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/sdd/validate_spec.py
+python -m pytest
+
+python scripts/sdd/deploy.py --environment test --dry-run
+python scripts/sdd/smoke_test.py --environment test --dry-run
+python scripts/sdd/publish_agent.py --environment test --dry-run
+
+terraform -chdir=infra/terraform init -backend=false
+terraform -chdir=infra/terraform test
+terraform -chdir=infra/container-app init -backend=false
+terraform -chdir=infra/container-app test
+```
+
+Los comandos de Terraform anteriores ejecutan comprobaciones locales con proveedores simulados; no sustituyen un despliegue real.
+
+<br/>
+
+## Estado de capacidades
+
+Esta tabla resume el alcance del repositorio; [docs/CAPABILITIES.md](docs/CAPABILITIES.md) mantiene el detalle técnico y sus fuentes.
+
+| Tipo | Alcance |
+|---|---|
+| **Verificado localmente** | Validación SDD, pruebas del repositorio, pruebas del servidor MCP/widget y dry-runs declarados |
+| **Experiencia con datos sintéticos** | Presentación HTML, gráficos, host local y widget de ensayo |
+| **Respuesta reproducida mediante fixtures** | Archivos `src/mcp-server/fixtures/Q*.md`; el adaptador fixture lee respuestas preparadas, no respuestas reales |
+| **Cloud comunicado como disponible** | El proyecto documenta publicación y/o uso de componentes cloud según la evidencia aportada por los mantenedores |
+| **Integración pendiente de validación completa** | Identidad de cada persona, recorrido extremo a extremo y comportamiento de componentes que aún no tengan evidencia verificable |
+
+Una capacidad de Fabric activa no es necesaria para las experiencias offline anteriores.
 
 ## Visión general
 
@@ -82,66 +228,9 @@ Es el resumen de la [matriz de capacidades](docs/CAPABILITIES.md), que incluye l
 
 <br/>
 
-## Inicio rápido
+## Reproducción y despliegue
 
-### Prueba el gráfico, sin instalar nada
-
-<a href="https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta"><img src="assets/presentation/grafico-interactivo.png" alt="Diapositiva con seis preguntas y un gráfico de líneas del porcentaje de margen por mes y región. En noviembre baja en las cuatro regiones. Lleva la etiqueta Datos simulados" width="100%"/></a>
-
-[Abre la diapositiva](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta), elige una pregunta, oculta series, cambia de gráfico o mira la tabla. Es una maqueta con los datos del repositorio: no llama a Copilot ni a Fabric.
-
-### Pruébalo en local, sin tenant
-
-**Requisitos:** Git, Python 3.12 y Terraform 1.8 o posterior.
-
-```bash
-git clone https://github.com/davidop/fabric-data-agents-interactive-charts.git
-cd fabric-data-agents-interactive-charts
-python -m pip install -r requirements.txt
-
-# ¿El repositorio cumple la especificación?
-python scripts/sdd/validate_spec.py
-python -m pytest
-
-# Qué se publicaría y cómo se comprobaría
-python scripts/sdd/deploy.py --environment test --dry-run
-python scripts/sdd/smoke_test.py --environment test --dry-run
-python scripts/sdd/publish_agent.py --environment test --dry-run
-
-# Un workspace por entorno, con un proveedor simulado
-terraform -chdir=infra/terraform init -backend=false
-terraform -chdir=infra/terraform test
-
-# El servidor para la sesión, también con un proveedor simulado
-terraform -chdir=infra/container-app init -backend=false
-terraform -chdir=infra/container-app test
-```
-
-### Prueba el widget y el servidor MCP
-
-**Requisitos:** Node.js 24 o posterior. Las pruebas del widget usan además el navegador instalado: Edge en Windows, Chrome en el resto.
-
-```bash
-npm ci --prefix src/mcp-server
-npm ci --prefix src/widget
-
-# Un chat de pruebas con el widget real: http://127.0.0.1:3001
-npm run host --prefix src/widget
-```
-
-La página hace de Copilot: pregunta al servidor MCP y dibuja el widget que este le entrega. Es solo un host de pruebas.
-
-Para ejecutar los tests o usar el servidor con tu propio cliente MCP:
-
-```bash
-npm test --prefix src/mcp-server
-npm test --prefix src/widget       # también empaqueta el widget
-npm start --prefix src/mcp-server  # http://127.0.0.1:3000/mcp
-```
-
-Así arrancado, el servidor no pide autenticación y solo escucha en tu equipo. Conecta tu cliente por HTTP y llama a `ask_sales_chart` con una de las [preguntas de la demo](#escenario-de-la-sesión). Devuelve el texto, los datos del gráfico, marcados como simulados, y la interfaz para dibujarlos. No llama a Fabric.
-
-Las respuestas están preparadas a partir del CSV: no las ha escrito un Data Agent. Para usar otro puerto, define la variable `PORT`. Con `HOST` y `PUBLIC_URL` se abre a una dirección pública; sin ellas, solo acepta direcciones locales.
+Los procedimientos siguientes requieren los servicios indicados y no deben ejecutarse en esta auditoría. Para las rutas locales, consulta [Pruébalo sin Fabric](#pruebalo-sin-fabric).
 
 ### Despliega la parte de Fabric
 
@@ -516,13 +605,12 @@ assets/                                Presentación en PowerPoint, banner y log
 
 Última comprobación: 17 de diciembre de 2026.
 
-| Modo | Qué se ejecuta | Estado | Qué demuestra |
-|---|---|---|---|
-| **ENSAYO** | La validación, los tests de Python y `--dry-run`, en tu equipo y en cada cambio | ✅ Hecho | El repositorio cumple la especificación y se sabe qué se publicaría. El paquete del agente declarativo cumple los esquemas de Microsoft |
-| **SIMULADO** | Terraform con un proveedor simulado, la imagen del servidor en Docker, el notebook en Spark 3.5 local, el servidor MCP y el widget en un navegador, con respuestas preparadas, y la conexión con Fabric contra un Entra y un Data Agent simulados | ✅ Hecho | La lógica funciona y cada pregunta llega con la identidad de su autor; **no** es evidencia de un despliegue |
-| **REAL, solo el gráfico** | El agente declarativo y el widget en Microsoft 365 Copilot, en el navegador, con datos simulados y sin autenticación | ✅ Hecho (V06) | Copilot llama al servidor y muestra el gráfico interactivo; **no** demuestra nada sobre Fabric ni sobre la identidad |
-| **REAL, completo** | Despliegue, respuestas del Data Agent e identidad de cada persona, en un tenant | ⏳ Pendiente | [Tareas V01 a V05 y V07](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
-| **REAL, alojamiento** | El servidor simulado en Azure Container Apps, con las seis preguntas hechas desde Copilot | ✅ Hecho, salvo el borrado ([V09](specs/001-graficos-conversacionales/tasks.md#registro-de-v09)) | Copilot llega al servidor y las cifras de su texto coinciden con los datos |
+- ✅ **Ensayo y simulación locales:** validación, tests, dry-runs y proveedores simulados.
+- ✅ **Experiencia real solo de presentación:** el agente declarativo y el widget se han probado en Microsoft 365 Copilot con datos simulados; no demuestra Fabric ni identidad.
+- ✅ **Alojamiento simulado:** el servidor preparado se ha probado en Azure Container Apps; no representa respuestas de Fabric.
+- ⏳ **Integración real completa:** despliegue, respuestas del Data Agent e identidad de cada persona siguen pendientes de evidencia verificable; consulta [tareas V01 a V05 y V07](specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real).
+
+El registro detallado por modo y la matriz de capacidades están en [docs/CAPABILITIES.md](docs/CAPABILITIES.md).
 
 <br/>
 
