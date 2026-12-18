@@ -58,6 +58,7 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 - [x] T32 (RNF-11): crear y borrar la capacidad de Fabric → `infra/fabric-capacity/main.tf`
 - [x] T33 (RF-04): pasar al inglés las instrucciones del Data Agent → `fabric-src/da_ventas.DataAgent/Files/Config/draft/stage_config.json`
+- [x] T34 (RNF-01): dar rol de colaborador a personas concretas en un entorno → `infra/terraform/main.tf`
 
 ## Verificación contra un tenant real
 

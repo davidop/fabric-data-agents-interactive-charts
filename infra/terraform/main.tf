@@ -44,3 +44,16 @@ resource "fabric_workspace_role_assignment" "deployer" {
     type = "ServicePrincipal"
   }
 }
+
+resource "fabric_workspace_role_assignment" "contributors" {
+  for_each = merge([
+    for env, ids in var.contributors : { for id in ids : "${env}/${id}" => { env = env, id = id } }
+  ]...)
+
+  workspace_id = fabric_workspace.env[each.value.env].id
+  role         = "Contributor"
+  principal = {
+    id   = each.value.id
+    type = "User"
+  }
+}

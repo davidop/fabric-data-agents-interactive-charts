@@ -14,3 +14,17 @@ variable "deployer_object_id" {
   type        = string
   default     = null
 }
+
+variable "contributors" {
+  description = "Object ID de las personas con rol Contributor, por entorno. Ven todos los datos: los roles por región no se aplican a quien puede editar (D-11)."
+  type        = map(set(string))
+  default     = {}
+
+  validation {
+    condition = alltrue([
+      for env in keys(var.contributors) :
+      contains(keys(yamldecode(file("${path.module}/../../specs/001-graficos-conversacionales/solution.yml")).environments), env)
+    ])
+    error_message = "Cada clave debe ser un entorno de solution.yml."
+  }
+}
