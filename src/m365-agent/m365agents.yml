@@ -11,7 +11,7 @@ provision:
     writeToEnvironmentFile:
       teamsAppId: TEAMS_APP_ID
   # Configuración OAuth de Copilot para el servidor con datos reales (T37). No tiene proveedor de Terraform:
-  # se borra en el portal para desarrolladores de Teams. Con datos simulados, quita este paso.
+  # se borra en el portal para desarrolladores de Teams.
   - uses: oauth/register
     with:
       name: graficos-ventas-fabric

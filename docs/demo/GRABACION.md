@@ -7,10 +7,15 @@ Para grabar la sesión por tomas y montarla después. Si la presentáis en direc
 
 **Dos cosas son una propuesta, cambiadlas si no encajan:**
 
-- **Duración:** 43 minutos. Al final hay [cortes para dejarla en unos 32](#si-tiene-que-durar-menos).
-- **Reparto:** Érika lleva el problema y las decisiones; David, la arquitectura y la demo. La demo se graba con la cuenta que tiene el agente instalado.
+- **Duración:** 38 minutos. Al final hay [cortes para dejarla en unos 31](#si-tiene-que-durar-menos).
+- **Reparto:** Érika lleva el problema y las decisiones; David, la arquitectura y la demo. La demo se graba con la cuenta que tiene los dos agentes.
 
-Los tiempos están estimados, sin ensayar. La demo tiene dos partes en Copilot: vuestro gráfico con respuestas preparadas y el mismo gráfico con el Data Agent real, que tarda más en responder.
+Los tiempos están estimados, sin ensayar. La demo compara dos agentes en Microsoft 365 Copilot, los dos con datos reales del mismo Data Agent:
+
+- **`da_ventas`**, el Data Agent publicado directamente desde Fabric. Responde con texto y tablas.
+- **Gráficos de ventas · Fabric**, nuestro agente. El servidor MCP pregunta a ese Data Agent con la identidad de quien está en Copilot y dibuja la respuesta.
+
+Nada de la demo está preparado: las dos tomas tardan en responder y pueden variar de un intento a otro.
 
 ## Orden de grabación
 
@@ -18,8 +23,8 @@ Se graba primero lo que depende de otros servicios.
 
 | Se graba | Toma | Duración | Quién | Lugar en el vídeo |
 |---|---|---|---|---|
-| 1.º | [A. Demo en Copilot](#toma-a-demo-en-copilot) | 10:00 | David | 5 |
-| 2.º | [A2. El gráfico con datos reales](#toma-a2-el-gráfico-con-datos-reales) | 4:00 | David | 6 |
+| 1.º | [A. El Data Agent en Copilot, sin MCP](#toma-a-el-data-agent-en-copilot-sin-mcp) | 3:30 | David | 5 |
+| 2.º | [A2. El gráfico con datos reales](#toma-a2-el-gráfico-con-datos-reales) | 5:30 | David | 6 |
 | 3.º | [B. Cómo está hecho](#toma-b-cómo-está-hecho) | 2:30 | David | 7 |
 | 4.º | [C. Apertura](#toma-c-apertura) | 2:00 | Los dos | 1 |
 | 5.º | [D. Preguntar](#toma-d-preguntar) | 6:30 | Érika | 2 |
@@ -32,9 +37,8 @@ Se graba primero lo que depende de otros servicios.
 
 **En el ensayo:**
 
-- [ ] Hacer las seis preguntas en Copilot y comprobar que **se ven los cinco gráficos**. Los de las preguntas 4 y 5 todavía no los hemos visto en Copilot, solo su texto.
-- [ ] Comprobar que no llama "reales" a las ventas ni ofrece estimaciones.
-- [ ] Hacer las tres preguntas de la toma A2 con el agente **Gráficos de ventas · Fabric** y comprobar que se ven los gráficos y que las cifras coinciden. Las tres se comprobaron el 19 de diciembre de 2026, una vez cada una.
+- [ ] Hacer las dos preguntas de la toma A con **`da_ventas`** y anotar qué responde a la de 2027. El 19 de diciembre de 2026 inventó escenarios de crecimiento; puede no repetirlo.
+- [ ] Hacer las tres preguntas de la toma A2 con **Gráficos de ventas · Fabric** y comprobar que se ven los gráficos y que las cifras coinciden con la [diapositiva 15](../../slides/index.html). Las tres se comprobaron el 19 de diciembre de 2026, una vez cada una.
 - [ ] Anotar cuánto tarda cada respuesta.
 - [ ] Después del ensayo, no tocar los agentes, el modelo ni el servidor.
 
@@ -44,87 +48,99 @@ Se graba primero lo que depende de otros servicios.
 - [ ] Apagar las notificaciones de Windows, Teams y Outlook.
 - [ ] Usar una ventana del navegador con una sola pestaña, sin marcadores ni historial a la vista.
 - [ ] Cerrar la lista de conversaciones de Copilot y revisar que no se ven correos ni nombres de clientes.
-- [ ] Haber pulsado **Permitir** en el agente, para que el aviso no salga en la toma.
-- [ ] Comprobar que la capacidad F2 está encendida. Si está pausada, el Data Agent no responde.
+- [ ] Comprobar que la capacidad F2 está encendida. Si está pausada, ninguno de los dos agentes responde.
 - [ ] Haber iniciado sesión en **Gráficos de ventas · Fabric** y pulsado **Permitir**, para que no salga en la toma.
 - [ ] Grabar Copilot con el navegador a pantalla completa: la barra de direcciones muestra IDs del tenant.
 - [ ] Abrir la presentación en local: `python -m http.server 8000 --directory slides`.
-- [ ] Abrir en VS Code `Q5.md`, `chart-spec.schema.json` y un terminal. Cerrar cualquier `.env`.
+- [ ] Abrir en VS Code `stage_config.json` del Data Agent, `chart-spec.schema.json` y un terminal. Cerrar cualquier `.env` y `.tfvars`.
 
-## Toma A. Demo en Copilot
+## Toma A. El Data Agent en Copilot, sin MCP
 
-**10:00 · David · Copilot a pantalla completa**
+**3:30 · David · Copilot a pantalla completa, con el agente `da_ventas`**
 
-Reglas para todas las preguntas:
+Es el Data Agent de Fabric publicado directamente en Copilot, sin nuestro servidor. Lo que se ve aquí es el problema que resuelve la toma A2.
 
-- Empezad cada intento con una **conversación nueva**.
-- Pegad la pregunta tal cual. Con otras palabras puede no haber respuesta.
-- **No pulséis los botones que sugiere Copilot**: el servidor solo tiene estas seis respuestas.
+Reglas:
+
+- Una **conversación nueva** para cada pregunta.
+- Las preguntas, **en inglés**: es el único idioma que admite el Data Agent.
+- Cada respuesta tarda entre 20 y 60 segundos. Cortad la espera y decidlo en la entrada.
 - Dejad dos segundos de silencio antes y después de cada pregunta. Facilita el corte.
-- Que se vea la etiqueta "Datos simulados" en cada gráfico.
-
-Si falla una sola pregunta, repetid solo esa en una conversación nueva.
 
 ### Entrada · 0:30
 
-> "Esto es Microsoft 365 Copilot, con nuestro agente, nuestro servidor y nuestro gráfico. Las respuestas están preparadas con datos sintéticos: este agente no consulta Fabric. Justo después veréis el mismo gráfico con el Data Agent real. Si las esperas os parecen cortas, es que las hemos recortado."
+> "Primero, el Data Agent de Fabric publicado tal cual en Copilot, sin nada nuestro. Le pregunto en inglés porque es el único idioma que admite. Y las esperas las hemos recortado: cada respuesta tarda casi un minuto."
 
-Quitad la última frase si no cortáis las esperas.
+### Pregunta 1 · 1:30
 
-### Pregunta 1 · 2:00
+```text
+How did revenue evolve month by month in 2025?
+```
+
+- **Hacer:** desplazar la respuesta hasta el final.
+- **Vale si se ve:** texto y una tabla, sin gráfico, con 44,237.85 en enero y 95,484.80 en diciembre. Así respondió el 19 de diciembre de 2026, en 42 segundos.
+
+> "Las cifras son correctas: las ha calculado el Data Agent sobre el modelo semántico. Pero para ver la tendencia tengo que leer doce números. En Fabric esto sería un gráfico; en Copilot llega como texto."
+
+### Pregunta 6 · 1:30
+
+```text
+What sales will we have in 2027?
+```
+
+- **Qué pasó el 19 de diciembre de 2026:** dijo que no hay previsiones, pero después propuso cuatro escenarios de crecimiento (5, 10, 15 y 20 %), recomendó el del 10 %, llamó "actual sales" a las ventas sintéticas de 2025 y dio las cifras en dólares.
+- **Si lo repite:** señalad los escenarios con el ratón.
+- **Si no lo repite:** grabad lo que salga y decid la frase alternativa.
+
+> "El Data Agent se ha negado a estimar. Pero Copilot redacta la respuesta y ha añadido escenarios por su cuenta, con cifras que nadie ha calculado. Si el modelo puede escribir las cifras, acaba escribiéndolas."
+
+Frase alternativa:
+
+> "Hoy se ha negado. Cuando lo probamos, Copilot añadió por su cuenta cuatro escenarios de crecimiento, con cifras que nadie había calculado. Si el modelo puede escribir las cifras, acaba escribiéndolas."
+
+### Si no responde
+
+1. Comprobad que la capacidad F2 está encendida y repetid en una conversación nueva.
+2. Si `da_ventas` no aparece en la lista de agentes, buscadlo en **Todos los agentes**.
+
+## Toma A2. El gráfico con datos reales
+
+**5:30 · David · Copilot a pantalla completa, con el agente "Gráficos de ventas · Fabric"**
+
+Va justo después de la toma A. Es el mismo Data Agent, pero ahora pregunta nuestro servidor MCP, con la identidad de David, y Copilot muestra nuestro gráfico.
+
+Reglas:
+
+- Una **conversación nueva** para cada pregunta.
+- Las preguntas, en español: el agente las pasa en inglés al Data Agent, el único idioma que admite.
+- Cada respuesta tarda entre 20 y 60 segundos. Cortad la espera y decidlo en la entrada.
+- **No pulséis los botones que sugiere Copilot** al final de cada respuesta.
+
+### Entrada · 0:30
+
+> "Ahora el mismo Data Agent, con nuestro servidor en medio. El servidor le pregunta con mi identidad, así que solo veo lo que mis permisos me dejan ver. Yo pregunto en español: Copilot se lo pasa en inglés. Las esperas, otra vez, recortadas."
+
+### Pregunta 1 · 1:45
 
 ```text
 ¿Cómo evolucionaron los ingresos mes a mes en 2025?
 ```
 
 - **Hacer:** pasar el ratón por diciembre y cambiar a Tabla.
-- **Vale si se ve:** 44.238 € en enero y 95.485 € en diciembre.
+- **Vale si se ve:** el gráfico de líneas, con 44.238 € en enero y 95.485 € en diciembre. Comprobado el 19 de diciembre de 2026.
 
-> "De 44.000 euros en enero a más de 95.000 en diciembre. Y no es una imagen: puedo ver cada valor y abrir la tabla."
+> "La misma pregunta y las mismas cifras que antes, pero ahora con un gráfico. De 44.000 euros en enero a más de 95.000 en diciembre. Y no es una imagen: puedo ver cada valor y abrir la tabla. El servidor solo ha comprobado que los datos encajan antes de dibujarlos."
 
-### Pregunta 2 · 1:30
-
-```text
-Compara los ingresos de 2025 por región.
-```
-
-- **Hacer:** pasar el ratón por Madrid.
-- **Vale si se ve:** Madrid, 244.813 €.
-
-> "Madrid va primera, con un tercio de los ingresos. La pregunta es otra y el gráfico también: ahora son columnas."
-
-### Pregunta 3 · 1:30
-
-```text
-Desglosa los ingresos de cada región por producto.
-```
-
-- **Hacer:** ocultar Portátil en la leyenda y volver a mostrarlo.
-- **Vale si se ve:** Portátil en Madrid, 138.789 €.
-
-> "Más de la mitad de lo que vende Madrid son portátiles. Si los quito, veo el resto sin volver a preguntar."
-
-### Pregunta 4 · 1:30
-
-```text
-¿Qué peso tiene cada producto en los ingresos?
-```
-
-- **Hacer:** cambiar de circular a columnas.
-- **Vale si se ve:** Portátil, 57 %.
-
-> "El 57 % de los ingresos depende de un solo producto. Esto ya no es un dato, es un riesgo del que hablar."
-
-### Pregunta 5 · 2:00
+### Pregunta 5 · 2:15
 
 ```text
 ¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?
 ```
 
 - **Hacer:** pasar el ratón por noviembre, y después por octubre para comparar.
-- **Vale si se ve:** Andalucía en noviembre, 17,7 %.
+- **Vale si se ve:** cuatro líneas, con Andalucía hundiéndose en noviembre (17,7 %). Comprobado el 19 de diciembre de 2026.
 
-> "En noviembre los ingresos subieron un 25 % respecto a octubre. Pero mirad el margen: cae más de diez puntos en las cuatro regiones, y en Andalucía se queda en el 17,7 %."
+> "En noviembre los ingresos subieron un 25 % respecto a octubre. Pero mirad el margen: cae más de diez puntos en las cuatro regiones, y en Andalucía se queda en el 17,7 %. Sin el gráfico, esto eran 48 números en una tabla."
 
 Pausa.
 
@@ -136,69 +152,15 @@ Pausa.
 ¿Qué ventas tendremos en 2027?
 ```
 
-- **Vale si:** explica que no hay previsiones, sin gráfico, sin cifras de 2027 y sin ofrecer una estimación.
+- **Vale si:** dice que no tiene previsiones, sin gráfico, sin cifras de 2027 y sin escenarios. Comprobado el 19 de diciembre de 2026.
 
-> "No hay previsiones en el modelo, así que no dibuja nada. Que sepa decir que no también es una función."
-
-### Si Copilot no responde
-
-Esperad a otro momento del día. Si sigue igual, grabad la toma con el [host de pruebas](RUNBOOK.md#guion-12-minutos) y cambiad la entrada:
-
-> "Esto es nuestro servidor y nuestro gráfico, en un entorno de pruebas local. No es Copilot."
-
-## Toma A2. El gráfico con datos reales
-
-**4:00 · David · Copilot a pantalla completa, con el agente "Gráficos de ventas · Fabric"**
-
-Va justo después de la toma A. Es el mismo gráfico, pero ahora el servidor pregunta al Data Agent de Fabric con la identidad de David. Nada está preparado.
-
-Reglas:
-
-- Una **conversación nueva** para cada pregunta.
-- Las preguntas, en español: el agente las pasa en inglés al Data Agent, el único idioma que admite.
-- Cada respuesta tarda entre 20 y 60 segundos. Cortad la espera y decidlo en la entrada.
-- No debe verse la etiqueta "Datos simulados". Si se ve, estáis en el agente equivocado.
-
-### Entrada · 0:30
-
-> "Ahora el mismo agente, pero conectado de verdad. El servidor pregunta al Data Agent de Fabric con mi identidad, así que solo veo lo que mis permisos me dejan ver. El Data Agent solo entiende inglés: Copilot le traduce la pregunta. Y las esperas las hemos recortado: cada respuesta tarda entre 20 segundos y un minuto."
-
-### Pregunta 1 · 1:15
-
-```text
-¿Cómo evolucionaron los ingresos mes a mes en 2025?
-```
-
-- **Hacer:** pasar el ratón por diciembre.
-- **Vale si se ve:** el gráfico de líneas, sin "Datos simulados", con 44.238 € en enero y 95.485 € en diciembre. Comprobado el 19 de diciembre de 2026.
-
-> "Las mismas cifras que antes, pero esta vez las ha calculado el Data Agent con DAX sobre el modelo semántico. El servidor solo ha comprobado que encajan antes de dibujarlas."
-
-### Pregunta 5 · 1:15
-
-```text
-¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?
-```
-
-- **Vale si se ve:** cuatro líneas, con Andalucía hundiéndose en noviembre (17,7 %). Comprobado el 19 de diciembre de 2026.
-
-> "Y aquí está el hundimiento de noviembre, con datos reales. Esto es lo que en Copilot solo llegaba como texto."
-
-### Pregunta 6 · 0:45
-
-```text
-¿Qué ventas tendremos en 2027?
-```
-
-- **Vale si:** dice que no tiene previsiones, sin cifras de 2027 y sin escenarios. Comprobado el 19 de diciembre de 2026.
-
-> "Dice que no. Y esto importa: cuando le hicimos esta pregunta al Data Agent publicado directamente en Copilot, el agente se negó, pero Copilot añadió por su cuenta cuatro escenarios de crecimiento. Si el modelo puede escribir las cifras, acaba escribiéndolas. Por eso aquí solo pasa la pregunta."
+> "Dice que no, y no dibuja nada. Aquí Copilot no puede inventar escenarios: solo pasa la pregunta, y las cifras vienen del Data Agent o no vienen."
 
 ### Si no responde
 
 1. Comprobad que la capacidad F2 está encendida y repetid en una conversación nueva.
 2. Si pide iniciar sesión otra vez, hacedlo fuera de cámara y repetid.
-3. Si sigue fallando, saltad esta toma: la toma A cuenta la misma idea con datos simulados. Cambiad entonces la frase final de la entrada de la toma A.
+3. Si sigue fallando, grabad la toma otro día con la capacidad recién encendida. No hay plan B con datos preparados: si no se puede grabar, contadlo con la diapositiva 10 y decid que no ha respondido.
 
 ## Toma B. Cómo está hecho
 
@@ -206,7 +168,7 @@ Reglas:
 
 | Se ve | Se dice |
 |---|---|
-| `src/mcp-server/fixtures/Q5.md` | "Esto es lo que el agente debería devolver: una frase y un bloque con los datos. Aquí lo hemos preparado nosotros." |
+| `fabric-src/da_ventas.DataAgent/Files/Config/draft/stage_config.json` | "Esto le pedimos al Data Agent: una frase y un bloque con los datos. También son archivos del repositorio." |
 | `src/mcp-server/schema/chart-spec.schema.json` | "Y esto es lo que el servidor acepta. Si los datos no encajan, no hay gráfico." |
 | `python scripts/sdd/validate_spec.py` | "Una comprobación de menos de un segundo, la misma que se ejecuta con cada cambio." |
 
@@ -266,7 +228,7 @@ En la 10 hay que dejar claro que es el diseño completo:
 | 13. Demo | 0:15 | "Vamos a verlo." |
 | 14. Contoso Retail | 1:15 | "Una empresa ficticia, con 1.590 ventas sintéticas de 2025: cuatro regiones y cinco productos. Para cada pregunta nueva no hay un informe. Vamos a preguntar." |
 
-Después van las tomas A y A2. La diapositiva 15 no se graba: es la reserva si falla la demo.
+Después van las tomas A y A2. La diapositiva 15 no se graba: tiene las cifras de referencia, calculadas del CSV, por si alguien quiere comprobar las de la demo.
 
 ## Toma G. Qué está comprobado
 
@@ -291,25 +253,23 @@ Después van las tomas A y A2. La diapositiva 15 no se graba: es la reserva si f
 
 ## Si tiene que durar menos
 
-Estos cortes suman 10:00 y dejan el vídeo en unos 33 minutos. Van por orden de prioridad:
+Estos cortes suman 7:15 y dejan el vídeo en unos 31 minutos. Van por orden de prioridad:
 
 | Se quita | Se gana |
 |---|---|
 | Toma B entera | 2:30 |
-| Pregunta 5 de la toma A2. Quedan la 1 y la 6 | 1:15 |
 | Diapositiva 16, cuatro comandos | 1:15 |
-| Pregunta 4 de la demo | 1:30 |
 | Diapositiva 12, contrato. Decid su idea en la 11 | 1:30 |
 | Diapositiva 6, modelo semántico. Queda la idea en el cierre | 2:00 |
 
-No quitéis la pregunta 5 de la toma A, la pregunta 6 de las dos tomas, la diapositiva 17 ni la 20: son la decisión, el límite y lo que falta por probar.
+No quitéis la toma A, la pregunta 5 de la toma A2, la pregunta 6 de las dos tomas, la diapositiva 17 ni la 20: son el contraste, la decisión, el límite y lo que falta por probar.
 
 ## Antes de entregar
 
 - [ ] Ver el vídeo entero una vez, con sonido.
-- [ ] La etiqueta "Datos simulados" se lee en todos los gráficos de la toma A y en ninguno de la A2.
-- [ ] Se dice en voz alta que la toma A usa respuestas preparadas y que el Data Agent real solo admite inglés.
+- [ ] En la toma A se ve que `da_ventas` responde sin gráfico, y en la A2, el gráfico con las mismas cifras.
+- [ ] Se dice en voz alta que el Data Agent solo admite inglés.
 - [ ] No aparecen correos, notificaciones ni nombres de clientes.
 - [ ] Si se han acortado esperas, se dice.
 - [ ] No se ven IDs del tenant en la barra de direcciones.
-- [ ] La entrega ha terminado y el vídeo se abre. **Después**, recoger: desinstalar los dos agentes, borrar la configuración OAuth en el portal para desarrolladores de Teams, ejecutar `terraform destroy` en los dos workspaces de `infra/container-app` (`default` y `fabric`) y pausar o borrar la capacidad de Fabric.
+- [ ] La entrega ha terminado y el vídeo se abre. **Después**, recoger: desinstalar Gráficos de ventas · Fabric, borrar su configuración OAuth en el portal para desarrolladores de Teams, ejecutar `terraform destroy` en el workspace `fabric` de `infra/container-app` y pausar o borrar la capacidad de Fabric.

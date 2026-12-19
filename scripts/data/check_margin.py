@@ -1,13 +1,16 @@
-"""Contrasta Q5 con los importes de la presentación. Solo lee archivos locales."""
+"""Contrasta el margen de Q5, calculado desde el CSV, con los importes de la presentación. Solo lee archivos locales."""
 
 from __future__ import annotations
 
+import csv
 import json
-import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sdd"))
+
+from contract import ROOT, load_solution  # noqa: E402
 
 
 def compare(data: dict, rows: list[dict]) -> dict[tuple[str, str], float]:
@@ -37,14 +40,23 @@ def compare(data: dict, rows: list[dict]) -> dict[tuple[str, str], float]:
     return expected
 
 
+def margins_from_csv(dataset: dict) -> list[dict]:
+    """Una fila por mes y región, con el margen total entre los ingresos totales, como la medida Margen %."""
+    totals: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0.0, 0.0])
+    with (ROOT / dataset["path"]).open(encoding="utf-8", newline="") as file:
+        for sale in csv.DictReader(file):
+            quantity = int(sale["Cantidad"])
+            cell = totals[sale["Fecha"][:7], sale["Region"]]
+            cell[0] += quantity * float(sale["PrecioUnitario"])
+            cell[1] += quantity * dataset["unit_costs"][sale["Producto"]]
+    return [{"Mes": month, "Región": region, "Margen %": (income - cost) / income}
+            for (month, region), (income, cost) in sorted(totals.items())]
+
+
 def main() -> int:
     source = (ROOT / "slides/data.js").read_text(encoding="utf-8").strip()
     data = json.loads(source.removeprefix("window.VENTAS = ").removesuffix(";"))
-    answer = (ROOT / "src/mcp-server/fixtures/Q5.md").read_text(encoding="utf-8")
-    blocks = re.findall(r"```json\n(.*?)\n```", answer, re.DOTALL)
-    if len(blocks) != 1:
-        raise ValueError("Q5 debe contener un único bloque JSON")
-    margins = compare(data, json.loads(blocks[0])["rows"])
+    margins = compare(data, margins_from_csv(load_solution()["dataset"]))
     regions = data["regiones"]
     if len(margins) != 48 or len(regions) != 4:
         raise ValueError("El caso de Contoso requiere 12 meses y 4 regiones")

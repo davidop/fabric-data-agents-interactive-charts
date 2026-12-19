@@ -26,7 +26,7 @@ sequenceDiagram
     end
 ```
 
-En el ensayo local, un host de pruebas ocupa el lugar de Copilot y el adaptador `fixture` el del Data Agent. El resto del recorrido es el mismo código.
+En los tests, un Entra y un Data Agent en memoria ocupan el lugar de los reales, y un host de pruebas el de Copilot para el widget. No hay modo simulado (D-28).
 
 ## Reparto de responsabilidades
 
@@ -36,7 +36,7 @@ Cada recurso tiene un solo dueño.
 |---|---|---|---|
 | Intención | `specs/` | Requisitos, decisiones y contrato | Artefactos desplegables |
 | Infraestructura | Terraform (`microsoft/fabric`) | Workspaces, capacidad asignada y permisos | Ítems de Fabric |
-| Alojamiento | Terraform (`hashicorp/azurerm`) | El servidor simulado en Azure, durante la sesión, y la capacidad de Fabric | La imagen, el agente y los workspaces |
+| Alojamiento | Terraform (`hashicorp/azurerm`, `hashicorp/azuread`) | El servidor MCP en Azure, su aplicación de Entra y la capacidad de Fabric | La imagen, el agente y los workspaces |
 | Artefactos | `fabric-cicd` | Lakehouse, notebook, modelo semántico y borrador del Data Agent | Workspaces |
 | Publicación del agente | Script propio (`publish_agent.py`) | Pasar el borrador a publicado | Contenido del agente |
 | Operaciones | Fabric CLI | Subir datos, ejecutar el notebook y comprobar tablas | Definiciones |
@@ -55,25 +55,26 @@ Cada recurso tiene un solo dueño.
 | D-06 | El Data Agent apunta al modelo semántico por `logicalId` y al workspace con el GUID de ceros. | `fabric-cicd` 1.6.0 sustituye ambos al publicar y despliega el agente después del modelo. Comprobado leyendo su código, no contra un tenant. |
 | D-07 | La URL de OneLake del modelo se resuelve con una regla en `parameter.yml`. | El workspace es un parámetro M llamado `WorkspaceId`, y la sustitución automática de `fabric-cicd` no reconoce esa clave. |
 | D-08 | Identidad de la persona de extremo a extremo (*on-behalf-of*). | Con una identidad compartida, todo el mundo vería los datos de esa identidad y la seguridad por filas no serviría. |
-| D-09 | Adaptador `fixture` por defecto. | La charla no depende de la red ni de un tenant, y nadie llama a Fabric sin querer. |
+| D-09 | Adaptador `fixture` por defecto. Sustituida por D-28. | La charla no depende de la red ni de un tenant, y nadie llama a Fabric sin querer. |
 | D-10 | Dibujar con `@microsoft/fabric-visuals`. | Es la misma base visual que usa Fabric y cabe en un solo HTML sin red ni `eval`. La prueba y la alternativa están en el [ADR 0001](../../docs/adr/0001-libreria-de-graficos.md). |
 | D-11 | Para que los roles por región se apliquen, el modelo debe leer OneLake con una conexión de identidad fija y quien pregunta debe tener solo lectura. | Con inicio de sesión único, cada persona necesita acceso directo a los datos y podría saltarse el modelo. Los roles tampoco se aplican a quien puede editarlo. La conexión se configura en el tenant y está pendiente (V05). |
-| D-12 | Las respuestas del adaptador `fixture` se preparan desde el CSV con `scripts/data/generate_fixtures.py`. | Las cifras cuadran con los datos, pero no demuestran cómo responde el agente. Cuando se complete V04 se podrán sustituir por respuestas reales. |
+| D-12 | Sustituida por D-28. Las respuestas del adaptador `fixture` se preparan desde el CSV con `scripts/data/generate_fixtures.py`. | Las cifras cuadran con los datos, pero no demuestran cómo responde el agente. Cuando se complete V04 se podrán sustituir por respuestas reales. |
 | D-13 | TypeScript con el SDK de MCP v2, ejecutado directamente por Node 24. | No hay paso de compilación, y el mismo endpoint atiende a clientes con el protocolo nuevo y con el anterior. |
 | D-14 | El servidor entrega el widget ya empaquetado y no arranca si falta. | Así la herramienta nunca declara una interfaz que no existe. El archivo no se guarda en Git: se genera con `npm run build`. |
-| D-15 | Por defecto, el servidor solo escucha en `127.0.0.1` y solo acepta direcciones locales. `HOST` cambia dónde escucha y `PUBLIC_URL` añade una única dirección pública. Sin autenticación solo sirve datos simulados. | En local nadie más llega a él. Abrirlo exige dos pasos explícitos, y una dirección que no se haya declarado se rechaza. Un adaptador con datos reales y sin control de acceso impide el arranque. |
+| D-15 | Por defecto, el servidor solo escucha en `127.0.0.1` y solo acepta direcciones locales. `HOST` cambia dónde escucha y `PUBLIC_URL` añade una única dirección pública. Sin autenticación no arranca (D-28). | En local nadie más llega a él. Abrirlo exige dos pasos explícitos, y una dirección que no se haya declarado se rechaza. Un adaptador con datos reales y sin control de acceso impide el arranque. |
 | D-16 | Validar los tokens de Entra con `jose` y canjearlos con una petición HTTP, sin MSAL. | Validar firmas a mano es un riesgo y `jose` ya venía con el SDK de MCP. El canje es una sola petición documentada. |
 | D-17 | El canje se hace al comprobar el acceso, antes de atender la petición MCP, y no se guarda ningún token. | Si falta el consentimiento, la respuesta es un 401 y el cliente puede pedírselo a la persona. A cambio hay una llamada a Entra por petición, asumible en una demo. |
 | D-18 | El token de Fabric solo se envía a direcciones https de `fabric.microsoft.com`. | Un error en la configuración no debe entregar la identidad de una persona a otro servidor. |
 | D-19 | El agente declarativo descubre la herramienta al ejecutarse, en vez de llevar una copia. | Es el comportamiento por defecto que documenta Microsoft y evita que la copia se quede vieja. |
 | D-20 | El registro de autenticación de Copilot se crea a mano y el paquete solo guarda su marcador. | Se hace una vez por tenant, y así el repositorio no lleva ningún dato del entorno. |
-| D-21 | Un devcontainer permite ejecutar el servidor simulado en GitHub Codespaces. | Copilot llega a él sin abrir un túnel desde el equipo, que algunas empresas bloquean. Incluye SSH para manejarlo con la CLI de GitHub. No es para la sesión: se para solo si no se usa. |
-| D-22 | Para la sesión, el servidor simulado se aloja en Azure Container Apps con una copia fija. | No se para solo, como un Codespace, ni tiene que arrancar con la primera pregunta. Se crea para esos días y se borra después. |
+| D-21 | Sustituida por D-28. Un devcontainer permite ejecutar el servidor simulado en GitHub Codespaces. | Copilot llega a él sin abrir un túnel desde el equipo, que algunas empresas bloquean. Incluye SSH para manejarlo con la CLI de GitHub. No es para la sesión: se para solo si no se usa. |
+| D-22 | El servidor de la sesión, simulado hasta D-28 y real desde entonces, se aloja en Azure Container Apps con una copia fija. | No se para solo, como un Codespace, ni tiene que arrancar con la primera pregunta. Se crea para esos días y se borra después. |
 | D-23 | La imagen se publica a mano en GitHub Container Registry y Terraform la referencia por su resumen (`sha256`). | Es gratis para una imagen pública y Azure la descarga sin credenciales. El resumen garantiza que se ejecuta lo que se probó. |
-| D-24 | La infraestructura de Azure va en su propia carpeta, separada de los workspaces. | Alojar la demo simulada no depende de una capacidad de Fabric, y borrarla no toca nada más. |
-| D-25 | La capacidad F2 se crea con Terraform en `infra/fabric-capacity`, con su propio grupo de recursos. | Se borra con `terraform destroy` sin tocar el servidor simulado, y cada uno tiene su propio ciclo de vida. Entre usos se pausa, porque cobra cada hora que está encendida. |
+| D-24 | La infraestructura de Azure va en su propia carpeta, separada de los workspaces. | Alojar el servidor no depende de una capacidad de Fabric, y borrarla no toca nada más. |
+| D-25 | La capacidad F2 se crea con Terraform en `infra/fabric-capacity`, con su propio grupo de recursos. | Se borra con `terraform destroy` sin tocar el servidor, y cada uno tiene su propio ciclo de vida. Entre usos se pausa, porque cobra cada hora que está encendida. |
 | D-26 | Las instrucciones del Data Agent, las descripciones de su fuente y las preguntas que se le hacen van en inglés. Los nombres del modelo semántico siguen en español. | Microsoft solo admite el inglés en los Data Agents. Los nombres de tablas, columnas y medidas son identificadores que comparten el contrato, las respuestas preparadas y los tests. |
-| D-27 | El servidor real reutiliza `infra/container-app` en otro workspace de Terraform, con su propia aplicación de Entra. El servidor simulado no cambia. | El agente simulado sigue siendo el plan B de la sesión. La aplicación, su secreto y el consentimiento se crean y se borran con el servidor, en un solo `terraform destroy`. La configuración OAuth de Copilot no tiene proveedor de Terraform: la crea Agents Toolkit y se borra en el portal para desarrolladores de Teams. |
+| D-27 | El servidor real reutiliza `infra/container-app` en otro workspace de Terraform, con su propia aplicación de Entra. El servidor simulado no cambia. Superada por D-28: ya no hay servidor simulado. |
+| D-28 | El 19 de diciembre de 2026 se retira el modo simulado: el adaptador `fixture`, sus respuestas preparadas, la etiqueta "Datos simulados", el devcontainer y el servidor simulado de Azure. El servidor solo arranca con el Data Agent real y su autenticación. | La demo compara el mismo Data Agent en Copilot sin el servidor MCP, con solo texto, y con él, con el gráfico. Las respuestas preparadas ya no aportan nada a esa comparación y podían confundirse con las reales. | El agente simulado sigue siendo el plan B de la sesión. La aplicación, su secreto y el consentimiento se crean y se borran con el servidor, en un solo `terraform destroy`. La configuración OAuth de Copilot no tiene proveedor de Terraform: la crea Agents Toolkit y se borra en el portal para desarrolladores de Teams. |
 
 ### Alternativa si D-03 no resulta fiable
 
@@ -103,4 +104,4 @@ Si V04 demuestra que el agente no mantiene el formato, hay dos salidas, en este 
 | El esquema del Data Agent o del modelo no coincide con el de un ítem exportado | El despliegue real falla | Marcar `REQUIERE EXPORTACIÓN REAL` y cubrirlo con una tarea V. No inventar el esquema. |
 | El abstract promete gráficos "desde Microsoft Teams" | Expectativa que la demo no cumple | Explicar en la charla las vías que existen hoy, según la [matriz](../../docs/CAPABILITIES.md). |
 | La documentación cambia antes de la sesión | Afirmaciones caducadas | Repasar la matriz el día antes de grabar o presentar (V08). |
-| El widget muestra datos simulados y alguien los toma por reales | Pérdida de credibilidad | Etiqueta visible en el propio gráfico (RNF-04). |
+| El Data Agent real tarda o no cumple el contrato durante la grabación | La demo se queda sin gráfico | Ensayar antes las preguntas, recortar las esperas y decirlo. Sin gráfico, el servidor muestra el texto del agente y el motivo (RF-07). |

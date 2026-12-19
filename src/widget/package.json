@@ -6,8 +6,6 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node build.ts",
-    "prehost": "npm run build",
-    "host": "node test/host.ts",
     "pretest": "npm run build",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc"

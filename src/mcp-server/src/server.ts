@@ -12,7 +12,7 @@ Pasa la pregunta con las palabras de la persona. No incluyas cifras que no haya 
 const WIDGET_URI = "ui://ventas/grafico.html";
 
 /** `widget` es el HTML que el host dibuja junto a cada respuesta de la herramienta (MCP Apps). */
-export function createServer(agent: DataAgent, widget: string): McpServer {
+export function createServer(agent: Pick<DataAgent, "ask">, widget: string): McpServer {
   const server = new McpServer({ name: "graficos-conversacionales", version: "0.1.0" });
 
   server.registerTool(
@@ -34,8 +34,8 @@ export function createServer(agent: DataAgent, widget: string): McpServer {
         console.error("El Data Agent no ha respondido:", error);
         return { isError: true, content: [{ type: "text", text: "No se ha podido consultar el Data Agent. Inténtalo de nuevo más tarde." }] };
       }
-      const answer = readAnswer(reply, agent);
-      const parts = [answer.text, agent.simulated && "Datos simulados.", answer.reason && `Sin gráfico: ${answer.reason}`];
+      const answer = readAnswer(reply);
+      const parts = [answer.text, answer.reason && `Sin gráfico: ${answer.reason}`];
       return {
         content: [{ type: "text", text: parts.filter(Boolean).join("\n\n") }],
         structuredContent: { ...answer },

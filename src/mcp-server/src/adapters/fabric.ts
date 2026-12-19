@@ -18,7 +18,6 @@ export function fabric(env: NodeJS.ProcessEnv, fetch: typeof globalThis.fetch): 
 
   const app = { tenantId: env.ENTRA_TENANT_ID!, clientId: env.ENTRA_CLIENT_ID!, clientSecret: env.ENTRA_CLIENT_SECRET! };
   return {
-    simulated: false,
     access: entraAccess(app, new URL("/mcp", httpsUrl(env, "PUBLIC_URL")), fetch),
     async ask(question, agentToken) {
       if (!agentToken) throw new Error("Falta la identidad de la persona que pregunta.");

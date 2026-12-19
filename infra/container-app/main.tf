@@ -1,20 +1,19 @@
 # El servidor MCP para que Copilot llegue a él durante la sesión. Bórralo con `terraform destroy` al terminar.
-# Sin `var.fabric` sirve datos simulados y no tiene autenticación: quien conozca la dirección puede usarlo.
-# Con `var.fabric` pregunta al Data Agent con la identidad de cada persona (fabric.tf).
+# Pregunta al Data Agent de `var.fabric` con la identidad de cada persona (fabric.tf). Sin ella no se despliega.
 locals {
   port = 3000
 
-  settings = merge({
-    DATA_AGENT_ADAPTER = var.fabric == null ? "fixture" : "fabric"
+  settings = {
+    # Las imágenes anteriores al 19 de diciembre de 2026 lo necesitan para no responder con datos simulados.
+    DATA_AGENT_ADAPTER = "fabric"
     HOST               = "0.0.0.0"
     PORT               = tostring(local.port)
     # El servidor rechaza cualquier otra dirección. Azure la forma con el nombre y el dominio del entorno.
-    PUBLIC_URL = "https://${var.name}.${azurerm_container_app_environment.mcp.default_domain}"
-    }, var.fabric == null ? {} : {
+    PUBLIC_URL         = "https://${var.name}.${azurerm_container_app_environment.mcp.default_domain}"
     ENTRA_TENANT_ID    = data.azuread_client_config.current["this"].tenant_id
     ENTRA_CLIENT_ID    = azuread_application.mcp["this"].client_id
     DATA_AGENT_MCP_URL = var.fabric.data_agent_mcp_url
-  })
+  }
 }
 
 resource "azurerm_resource_group" "mcp" {

@@ -6,13 +6,14 @@ import { after, beforeEach, test } from "node:test";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { OAuthError } from "@modelcontextprotocol/server";
 
-import { adapterFor } from "../src/adapters/index.ts";
+import { fabric } from "../src/adapters/fabric.ts";
+import type { DataAgent } from "../src/adapters/index.ts";
 import { listen } from "../src/http.ts";
 import { cloud, env, userToken } from "./cloud.ts";
 import { solution } from "./contract.ts";
 
 const fake = cloud();
-const agent = adapterFor("fabric", env, fake.fetch);
+const agent = fabric(env, fake.fetch);
 const server = await listen(agent, { port: 0, widget: "<!doctype html>" });
 const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 const METADATA = "https://graficos.example.com/.well-known/oauth-protected-resource/mcp";
@@ -40,22 +41,22 @@ const rowsOf = (result: { structuredContent?: unknown }) => (result.structuredCo
 
 test("no arranca si falta configuración, y dice cuál", () => {
   for (const name of Object.keys(env)) {
-    assert.throws(() => adapterFor("fabric", { ...env, [name]: "" }, fake.fetch), new RegExp(name));
+    assert.throws(() => fabric({ ...env, [name]: "" }, fake.fetch), new RegExp(name));
   }
-  assert.throws(() => adapterFor("fabric", {}, fake.fetch), new RegExp(Object.keys(env).join(".*")));
+  assert.throws(() => fabric({}, fake.fetch), new RegExp(Object.keys(env).join(".*")));
 });
 
 test("no arranca si la dirección del Data Agent no es de Fabric o la pública no es https", () => {
   for (const url of ["http://api.fabric.microsoft.com/x", "https://ejemplo.com/x", "https://fabric.microsoft.com.ejemplo.com/x", "https://malfabric.microsoft.com/x", "x"]) {
-    assert.throws(() => adapterFor("fabric", { ...env, DATA_AGENT_MCP_URL: url }, fake.fetch), /DATA_AGENT_MCP_URL/);
+    assert.throws(() => fabric({ ...env, DATA_AGENT_MCP_URL: url }, fake.fetch), /DATA_AGENT_MCP_URL/);
   }
   for (const url of ["http://graficos.example.com", "x"]) {
-    assert.throws(() => adapterFor("fabric", { ...env, PUBLIC_URL: url }, fake.fetch), /PUBLIC_URL/);
+    assert.throws(() => fabric({ ...env, PUBLIC_URL: url }, fake.fetch), /PUBLIC_URL/);
   }
 });
 
-test("el servidor no sirve datos reales sin control de acceso", async () => {
-  const started = listen({ simulated: false, ask: async () => "" }, { port: 0, widget: "" });
+test("el servidor no arranca sin control de acceso", async () => {
+  const started = listen({ ask: async () => "" } as unknown as DataAgent, { port: 0, widget: "" });
   await assert.rejects(started.then((open) => open.close()), /acceso/);
 });
 
@@ -109,9 +110,9 @@ test("a Fabric llega el token canjeado, nunca el que recibe el servidor", async 
   assert.ok(!fake.state.agentTokens.some((header) => header!.includes(token)));
 });
 
-test("una respuesta de Fabric no se presenta como simulada", async () => {
+test("una respuesta de Fabric lleva el agente como origen y no se presenta como simulada", async () => {
   const { result } = await askAs("ana");
-  assert.equal((result.structuredContent as any).chart.source.simulated, false);
+  assert.deepEqual((result.structuredContent as any).chart.source, { agent: "da_ventas" });
   assert.doesNotMatch(JSON.stringify(result.content), /simulado/i);
 });
 
@@ -146,7 +147,7 @@ test("un fallo de Entra o de la configuración es un error del servidor, sin det
 });
 
 test("si Entra no entrega sus claves, no culpa al token", async () => {
-  const down = adapterFor("fabric", env, async () => new Response(null, { status: 503 }));
+  const down = fabric(env, async () => new Response(null, { status: 503 }));
   await assert.rejects(down.access!.verifier.verifyAccessToken(await userToken("ana")), (error) => !(error instanceof OAuthError));
 });
 

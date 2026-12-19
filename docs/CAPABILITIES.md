@@ -1,6 +1,6 @@
 # Qué se puede hacer hoy y qué falta por validar
 
-**Fecha de consulta de todas las fuentes:** 17 de diciembre de 2026, salvo las filas de idioma y capacidad de prueba, del 18. Todo sale de documentación oficial. En un tenant se ha probado el widget en Microsoft 365 Copilot, con datos simulados ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06) y [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09)), y el despliegue del Data Agent hasta su endpoint MCP (V01 a V03).
+**Fecha de consulta de todas las fuentes:** 17 de diciembre de 2026, salvo las filas de idioma y capacidad de prueba, del 18. Todo sale de documentación oficial. En un tenant se ha probado el despliegue del Data Agent hasta su endpoint MCP (V01 a V03) y, el 19 de diciembre, el widget en Microsoft 365 Copilot con los datos que responde ese Data Agent, con una persona y un intento por pregunta (V04, en parte). Las pruebas anteriores del widget en Copilot ([V06](../specs/001-graficos-conversacionales/tasks.md#registro-de-v06) y [V09](../specs/001-graficos-conversacionales/tasks.md#registro-de-v09)) usaron un servidor con respuestas preparadas, retirado ese mismo día.
 
 | Estado | Qué significa aquí |
 |---|---|

@@ -35,7 +35,6 @@ function Chart({ chart, theme }: { chart: ChartSpec; theme: Theme }) {
     <>
       <header>
         <h1>{chart.title}</h1>
-        {chart.source.simulated && <span className="simulated">Datos simulados</span>}
         <div className="views" role="group" aria-label="Ver como">
           {[...types, "table" as const].map((option) => (
             <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)}>

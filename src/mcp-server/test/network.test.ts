@@ -4,20 +4,24 @@ import { request } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, test } from "node:test";
 
-import { fixture } from "../src/adapters/fixture.ts";
+import { fabric } from "../src/adapters/fabric.ts";
 import { listen } from "../src/http.ts";
 import { network } from "../src/network.ts";
+import { cloud, env } from "./cloud.ts";
+
+// La dirección de la autenticación es otra, para ver solo el efecto de HOST y PUBLIC_URL.
+const agent = fabric({ ...env, PUBLIC_URL: "https://interno.example.net" }, cloud().fetch);
 
 const servers: Awaited<ReturnType<typeof listen>>[] = [];
 after(() => servers.forEach((server) => { server.closeAllConnections(); server.close(); }));
 
 async function start(env: NodeJS.ProcessEnv) {
-  const server = await listen(fixture, { ...network({ PORT: "0", ...env }), widget: "<!doctype html>" });
+  const server = await listen(agent, { ...network({ PORT: "0", ...env }), widget: "<!doctype html>" });
   servers.push(server);
   return server.address() as AddressInfo;
 }
 
-/** El código de respuesta a un cliente que llega con esas cabeceras. Un 400 ya ha pasado los controles. */
+/** El código de respuesta a un cliente que llega con esas cabeceras. Un 401 ya ha pasado los controles de dirección. */
 const status = (port: number, headers: Record<string, string>) => new Promise<number | undefined>((resolve, reject) => {
   request({ host: "127.0.0.1", port, path: "/mcp", method: "POST", headers }, (response) => { response.resume(); resolve(response.statusCode); })
     .on("error", reject)

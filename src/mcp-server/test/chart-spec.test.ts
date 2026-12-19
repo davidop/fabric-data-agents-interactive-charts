@@ -16,7 +16,7 @@ const VALID = {
   truncated: false,
 };
 const answer = (block: unknown) => `Madrid va primera.\n\n\`\`\`json\n${JSON.stringify(block)}\n\`\`\``;
-const read = (block: object) => readAnswer(answer({ ...VALID, ...block }), { simulated: true });
+const read = (block: object) => readAnswer(answer({ ...VALID, ...block }));
 
 function rejected(result: ReturnType<typeof readAnswer>, reason: RegExp) {
   assert.equal(result.chart, null);
@@ -34,12 +34,12 @@ test("una respuesta válida da texto y gráfico, sin cambiar las cifras", () => 
   const result = read({});
   assert.equal(result.text, "Madrid va primera.");
   assert.equal(result.reason, null);
-  assert.deepEqual(result.chart, { ...VALID, source: { agent: "da_ventas", simulated: true } });
+  assert.deepEqual(result.chart, { ...VALID, source: { agent: "da_ventas" } });
 });
 
 test("el origen lo pone el servidor, aunque el agente diga otra cosa", () => {
-  const result = read({ source: { agent: "otro", simulated: false } });
-  assert.deepEqual(result.chart?.source, { agent: "da_ventas", simulated: true });
+  const result = read({ source: { agent: "otro" } });
+  assert.deepEqual(result.chart?.source, { agent: "da_ventas" });
 });
 
 test("las líneas salen ordenadas por fecha", () => {
@@ -48,15 +48,15 @@ test("las líneas salen ordenadas por fecha", () => {
 });
 
 test("sin bloque de datos no hay gráfico", () => {
-  const result = readAnswer("No tengo previsiones.", { simulated: true });
+  const result = readAnswer("No tengo previsiones.");
   assert.deepEqual(result, { text: "No tengo previsiones.", chart: null, reason: "La respuesta no incluye datos para dibujar." });
 });
 
 test("un bloque mal formado no da gráfico", () => {
-  rejected(readAnswer("Madrid va primera.\n```json\n{\"version\": \n```", { simulated: true }), /no es un JSON válido/);
-  rejected(readAnswer("Madrid va primera.\n```json\n{\"version\":", { simulated: true }), /incompleto/);
-  rejected(readAnswer(`${answer(VALID)}\n${answer(VALID).split("\n\n")[1]}`, { simulated: true }), /más de un bloque/);
-  rejected(readAnswer("Madrid va primera.\n```json\n[]\n```", { simulated: true }), /contrato/);
+  rejected(readAnswer("Madrid va primera.\n```json\n{\"version\": \n```"), /no es un JSON válido/);
+  rejected(readAnswer("Madrid va primera.\n```json\n{\"version\":"), /incompleto/);
+  rejected(readAnswer(`${answer(VALID)}\n${answer(VALID).split("\n\n")[1]}`), /más de un bloque/);
+  rejected(readAnswer("Madrid va primera.\n```json\n[]\n```"), /contrato/);
 });
 
 const OUT_OF_CONTRACT: Record<string, [object, RegExp]> = {
@@ -85,7 +85,7 @@ for (const [name, [block, reason]] of Object.entries(OUT_OF_CONTRACT)) {
 }
 
 test("un número que no cabe no se convierte en infinito", () => {
-  rejected(readAnswer(answer(VALID).replace("10.5", "1e999"), { simulated: true }), /contrato|número/);
+  rejected(readAnswer(answer(VALID).replace("10.5", "1e999")), /contrato|número/);
 });
 
 // Respuesta real del Data Agent (18 de diciembre de 2026): nombra cada columna con su tabla delante, como en DAX.
@@ -110,7 +110,7 @@ const REAL = `Madrid generated the highest 2025 revenue.
 File(s) revenue_region_product_2025.csv were generated as a result of the query.`;
 
 test("una columna con el nombre de su tabla delante cuenta como la columna, sin tocar las cifras", () => {
-  const result = readAnswer(REAL, { simulated: false });
+  const result = readAnswer(REAL);
   assert.equal(result.reason, null);
   assert.equal(result.chart?.x, "Región");
   assert.equal(result.chart?.series, "Producto");

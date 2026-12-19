@@ -9,14 +9,12 @@ variable "image" {
 }
 
 variable "fabric" {
-  description = "Para el servidor con datos reales: el endpoint MCP del Data Agent publicado. Sin esto, solo sirve datos simulados. No lo subas al repositorio: lleva IDs del entorno."
+  description = "El endpoint MCP del Data Agent publicado. Es obligatorio: no hay servidor simulado. No lo subas al repositorio: lleva IDs del entorno."
   type = object({
     data_agent_mcp_url = string
   })
-  default = null
-
   validation {
-    condition     = var.fabric == null ? true : can(regex("^https://api\\.fabric\\.microsoft\\.com/v1/mcp/workspaces/[0-9a-f-]{36}/dataagents/[0-9a-f-]{36}/agent$", var.fabric.data_agent_mcp_url))
+    condition     = var.fabric != null && can(regex("^https://api\\.fabric\\.microsoft\\.com/v1/mcp/workspaces/[0-9a-f-]{36}/dataagents/[0-9a-f-]{36}/agent$", var.fabric.data_agent_mcp_url))
     error_message = "data_agent_mcp_url debe ser el endpoint MCP de un Data Agent: https://api.fabric.microsoft.com/v1/mcp/workspaces/<id>/dataagents/<id>/agent."
   }
 }

@@ -16,7 +16,7 @@ export interface DemoQuestion {
 /** La especificación que leen las máquinas. */
 export const solution = parse(read("specs/001-graficos-conversacionales/solution.yml")) as {
   dataset: { path: string; unit_costs: Record<string, number> };
-  mcp: { tool: string; default_adapter: string };
+  mcp: { tool: string };
   chart_spec: { version: string; types: string[]; max_rows: number };
   demo_questions: DemoQuestion[];
 };

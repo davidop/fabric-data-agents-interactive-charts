@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width">
 <title>Gráfico de ventas</title>
 <style>
-:root { color-scheme: light; --bg: #fff; --text: #242424; --soft: #616161; --line: #d1d1d1; --on: #e8f3ee; --accent: #0e5a3e; --sand: #fdf3d8; --sand-text: #6b4a00 }
-:root[data-theme="dark"] { color-scheme: dark; --bg: #292929; --text: #fff; --soft: #c4c4c4; --line: #666; --on: #1e4435; --accent: #8fdcb9; --sand: #4a3a12; --sand-text: #ffe2a0 }
+:root { color-scheme: light; --bg: #fff; --text: #242424; --soft: #616161; --line: #d1d1d1; --on: #e8f3ee; --accent: #0e5a3e }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #292929; --text: #fff; --soft: #c4c4c4; --line: #666; --on: #1e4435; --accent: #8fdcb9 }
 * { box-sizing: border-box }
 /* El host ya tiene su propio desplazamiento: el widget crece, no se desplaza. */
 html { overflow: hidden }
@@ -15,7 +15,6 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 14px/20px "Se
 h1 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600 }
 p { margin: 4px 0 0; color: var(--soft) }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px }
-.simulated { padding: 2px 10px; border-radius: 10px; background: var(--sand); color: var(--sand-text); font-size: 12px; font-weight: 600 }
 .views { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto }
 button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--text); font: inherit; cursor: pointer }
 button:hover { border-color: var(--accent) }

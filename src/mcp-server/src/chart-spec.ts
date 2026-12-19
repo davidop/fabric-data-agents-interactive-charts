@@ -15,7 +15,7 @@ const matchesSchema = new Ajv().compile<ChartSpec>(schema);
 const TABLE_PREFIX = /^(?:Fecha|Producto|Región|Ventas) (?=\S)/;
 
 /** Separa el texto del agente de su bloque de datos y valida los datos. Nunca los corrige ni los completa. */
-export function readAnswer(answer: string, { simulated }: { simulated: boolean }): Answer {
+export function readAnswer(answer: string): Answer {
   const [prose = "", ...blocks] = answer.split("```json");
   const text = prose.trim();
   const reject = (reason: string): Answer => ({ text, chart: null, reason });
@@ -32,7 +32,7 @@ export function readAnswer(answer: string, { simulated }: { simulated: boolean }
     return reject("El bloque de datos no es un JSON válido.");
   }
 
-  const chart = { ...withModelNames(data), source: { agent: AGENT, simulated } };
+  const chart = { ...withModelNames(data), source: { agent: AGENT } };
   if (!matchesSchema(chart)) {
     const where = matchesSchema.errors?.[0]?.instancePath || "faltan o sobran campos";
     return reject(`Los datos no cumplen el contrato del gráfico (${where}).`);

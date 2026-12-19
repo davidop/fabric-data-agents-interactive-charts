@@ -7,7 +7,7 @@ import { compatibleTypes, seriesOf, toTable, toVisual } from "../src/chart.ts";
 const chart = (changes: Partial<ChartSpec>): ChartSpec => ({
   version: "1.0", type: "column", title: "Prueba", x: "Región", y: "Ingresos", series: null,
   rows: [{ Región: "Madrid", Ingresos: 1200.4 }, { Región: "Cataluña", Ingresos: 800 }],
-  truncated: false, source: { agent: "da_ventas", simulated: true }, ...changes,
+  truncated: false, source: { agent: "da_ventas" }, ...changes,
 });
 const monthly = chart({
   type: "line", x: "Mes", y: "Margen %", series: "Región",

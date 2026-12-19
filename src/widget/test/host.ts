@@ -1,32 +1,35 @@
-/** Host de pruebas: arranca el servidor MCP, le habla como cliente y sirve la página. No usa Copilot ni Fabric. */
+/**
+ * Host de pruebas del widget: sirve la página, le habla al servidor MCP como cliente y responde con datos de prueba
+ * calculados a partir del CSV (`answers/`). No usa Copilot ni Fabric y no se usa en la demo.
+ */
 import { once } from "node:events";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { build } from "esbuild";
 
-import { adapterFor } from "../../mcp-server/src/adapters/index.ts";
-import { listen } from "../../mcp-server/src/http.ts";
+import { connectInMemory } from "../../mcp-server/test/memory.ts";
 
 // Más estricta que la de Copilot: ni red ni eval.
 const WIDGET_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:";
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
-const address = (server: { address(): unknown }) => `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+
+/** Cada archivo lleva la pregunta en la primera línea y, debajo, la respuesta que daría el Data Agent. */
+const ANSWERS = readdirSync(new URL("answers/", import.meta.url)).filter((name) => name.endsWith(".md")).sort().map((name) => {
+  const [heading = "", ...rest] = read(`answers/${name}`).split(/\r?\n/);
+  return { id: name.replace(".md", ""), question: heading.replace(/^# /, ""), answer: rest.join("\n").trim() };
+});
 
 export async function startHost({ port }: { port: number }) {
-  const mcp = await listen(adapterFor(), { port: 0, widget: read("../dist/widget.html") });
-  const client = new Client({ name: "host-de-pruebas", version: "1.0.0" });
-  await client.connect(new StreamableHTTPClientTransport(new URL(`${address(mcp)}/mcp`)));
-
+  const client = await connectInMemory(
+    async (question) => ANSWERS.find((item) => item.question === question)?.answer ?? "No hay datos de prueba para esa pregunta.",
+    read("../dist/widget.html"),
+  );
   const { tools: [tool] } = await client.listTools();
   const { resourceUri } = tool!._meta!.ui as { resourceUri: string };
   const { contents: [resource] } = await client.readResource({ uri: resourceUri });
-  const questions = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"].map((id) => ({
-    id,
-    question: read(`../../mcp-server/fixtures/${id}.md`).split(/\r?\n/)[0]!.replace("# ", ""),
-  }));
+  const questions = ANSWERS.map(({ id, question }) => ({ id, question }));
   const { outputFiles: [script] } = await build({
     entryPoints: ["test/host-page.ts"], absWorkingDir: `${import.meta.dirname}/..`,
     bundle: true, write: false, format: "esm",
@@ -49,15 +52,11 @@ export async function startHost({ port }: { port: number }) {
   await once(server, "listening");
 
   return {
-    url: address(server),
+    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
     async close() {
       await client.close();
-      for (const item of [server, mcp]) { item.closeAllConnections(); item.close(); }
+      server.closeAllConnections();
+      server.close();
     },
   };
-}
-
-if (import.meta.main) {
-  const { url } = await startHost({ port: Number(process.env.PORT ?? 3001) });
-  console.log(`Host de pruebas en ${url} · datos simulados`);
 }

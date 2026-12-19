@@ -1,4 +1,4 @@
-# Comprueba RNF-10 sin suscripción ni credenciales: el proveedor es simulado.
+# Comprueba RNF-12 sin suscripción ni credenciales: los proveedores son simulados.
 mock_provider "azurerm" {
   mock_resource "azurerm_resource_group" {
     defaults = {
@@ -14,12 +14,58 @@ mock_provider "azurerm" {
   }
 }
 
-# Sin la variable `fabric`, la aplicación de Entra no se crea; su proveedor no se llega a usar.
-mock_provider "azuread" {}
-mock_provider "random" {}
+mock_provider "azuread" {
+  mock_data "azuread_client_config" {
+    defaults = {
+      tenant_id = "33333333-3333-3333-3333-333333333333"
+      object_id = "44444444-4444-4444-4444-444444444444"
+    }
+  }
+
+  mock_data "azuread_service_principal" {
+    defaults = {
+      object_id = "55555555-5555-5555-5555-555555555555"
+      oauth2_permission_scope_ids = {
+        "DataAgent.Execute.All" = "66666666-6666-6666-6666-666666666666"
+        openid                  = "77777777-7777-7777-7777-777777777777"
+        offline_access          = "88888888-8888-8888-8888-888888888888"
+      }
+    }
+  }
+
+  mock_resource "azuread_application" {
+    defaults = {
+      id        = "/applications/99999999-9999-9999-9999-999999999999"
+      client_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+    }
+  }
+
+  mock_resource "azuread_service_principal" {
+    defaults = {
+      object_id = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+    }
+  }
+
+  mock_resource "azuread_application_password" {
+    defaults = {
+      value = "secreto-simulado"
+    }
+  }
+}
+
+mock_provider "random" {
+  mock_resource "random_uuid" {
+    defaults = {
+      result = "cccccccc-cccc-cccc-cccc-cccccccccccc"
+    }
+  }
+}
 
 variables {
   image = "ghcr.io/ejemplo/servidor@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  fabric = {
+    data_agent_mcp_url = "https://api.fabric.microsoft.com/v1/mcp/workspaces/11111111-1111-1111-1111-111111111111/dataagents/22222222-2222-2222-2222-222222222222/agent"
+  }
 }
 
 run "una_copia_siempre_encendida_y_ninguna_mas" {
@@ -29,19 +75,9 @@ run "una_copia_siempre_encendida_y_ninguna_mas" {
   }
 }
 
-run "solo_datos_simulados_y_sin_secretos" {
+run "el_contenedor_recibe_la_configuracion" {
   assert {
-    condition     = local.settings.DATA_AGENT_ADAPTER == "fixture"
-    error_message = "Este despliegue no tiene autenticación: solo puede servir datos simulados."
-  }
-
-  assert {
-    condition     = length(azurerm_container_app.mcp.secret) == 0
-    error_message = "El servidor simulado no necesita ningún secreto."
-  }
-
-  assert {
-    condition     = { for setting in azurerm_container_app.mcp.template[0].container[0].env : setting.name => setting.value } == local.settings
+    condition     = { for setting in azurerm_container_app.mcp.template[0].container[0].env : setting.name => setting.value if setting.name != "ENTRA_CLIENT_SECRET" } == local.settings
     error_message = "El contenedor no recibe la configuración esperada."
   }
 }
@@ -87,9 +123,13 @@ run "la_imagen_va_fijada_por_su_resumen" {
   expect_failures = [var.image]
 }
 
-run "sin_fabric_no_hay_aplicacion_de_entra" {
-  assert {
-    condition     = length(azuread_application.mcp) == 0 && length(azuread_application_password.mcp) == 0
-    error_message = "El servidor simulado no necesita aplicación de Entra ni secreto."
+# Ya no hay servidor simulado: sin el Data Agent, no se despliega nada.
+run "sin_fabric_no_se_despliega" {
+  command = plan
+
+  variables {
+    fabric = null
   }
+
+  expect_failures = [var.fabric]
 }

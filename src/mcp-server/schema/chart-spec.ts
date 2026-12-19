@@ -8,7 +8,7 @@ export interface ChartSpec {
   series: string | null;
   rows: Record<string, string | number>[];
   truncated: boolean;
-  source: { agent: string; simulated: boolean };
+  source: { agent: string };
 }
 
 /** Siempre hay texto. Si no hay gráfico, hay un motivo (RF-07). */

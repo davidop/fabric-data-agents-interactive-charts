@@ -1,5 +1,5 @@
-/* Gráfico interactivo de la diapositiva "pregunta". Dibuja en SVG con las ventas sintéticas de data.js.
-   Es una maqueta de la experiencia: no llama a ningún agente. */
+/* Gráfico interactivo de la diapositiva "pregunta". Dibuja en SVG las cifras de referencia de data.js,
+   calculadas a partir de sales.csv. No llama a ningún agente: sirve para comprobar lo que responde el real. */
 (() => {
   const root = document.getElementById("chart");
   const { meses, regiones, productos, ingresos, coste } = window.VENTAS;
@@ -138,7 +138,7 @@
     }
     const button = (name, value, text, pressed, extra = "") => `<button type="button" data-${name}="${value}" aria-pressed="${pressed}">${extra}${text}</button>`;
     root.innerHTML = `<p class="answer">${q.answer}</p>
-      <div class="bar-top"><h3>${q.title}</h3><span class="sim">Datos simulados</span>
+      <div class="bar-top"><h3>${q.title}</h3><span class="ref">Referencia · sales.csv</span>
         <span class="tools">${q.types.map(type => button("type", type, NAMES[type], !state.table && state.type === type)).join("")}${button("table", "1", "Tabla", state.table)}</span></div>
       <div class="plot">${state.table ? table(q) : `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${q.title}">${plot(q)}</svg>`}<div class="tip" hidden></div></div>
       <div class="legend">${q.series && !state.table ? q.series.map(name => button("series", name, name, !state.hidden.has(name), `<i style="background:${COLOR[name]}"></i>`)).join("") + "<small>Pulsa una serie para ocultarla</small>" : ""}</div>`;

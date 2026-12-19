@@ -22,10 +22,9 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["agent", "simulated"],
+      "required": ["agent"],
       "properties": {
-        "agent": { "type": "string" },
-        "simulated": { "type": "boolean", "description": "true si los datos no vienen de un Data Agent real" }
+        "agent": { "type": "string", "description": "El Data Agent que ha respondido" }
       }
     }
   },

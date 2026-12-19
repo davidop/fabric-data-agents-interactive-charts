@@ -16,33 +16,31 @@ const METADATA_PATH = "/.well-known/oauth-protected-resource";
 
 /**
  * Sirve el MCP en http://<host>:<port>/mcp. Solo acepta direcciones locales y la pública que se haya declarado; el
- * https lo pone quien esté delante. Con datos reales, cada petición debe traer el token de una persona.
+ * https lo pone quien esté delante. Cada petición debe traer el token de una persona.
  */
 export async function listen(agent: DataAgent, { port, host = "127.0.0.1", publicUrl, widget }: Partial<Network> & { widget: string }): Promise<Server> {
   const { access } = agent;
-  if (!agent.simulated && !access) throw new Error("No se pueden servir datos reales sin control de acceso.");
+  if (!access) throw new Error("El servidor no arranca sin control de acceso.");
 
   const handle = toNodeHandler(createMcpHandler(() => createServer(agent, widget)));
-  const hostnames = [...localhostAllowedHostnames(), ...[access?.resource, publicUrl].flatMap((url) => url?.hostname ?? [])];
+  const hostnames = [...localhostAllowedHostnames(), ...[access.resource, publicUrl].flatMap((url) => url?.hostname ?? [])];
   const validHost = hostHeaderValidation(hostnames);
   const validOrigin = originValidation(hostnames);
 
   const server = createHttpServer(async (request: IncomingMessage & { auth?: AuthInfo }, response) => {
     if (!validHost(request, response) || !validOrigin(request, response)) return;
     const path = request.url?.split("?")[0];
-    if (access && (path === METADATA_PATH || path === `${METADATA_PATH}/mcp`)) return send(response, metadata(access));
+    if (path === METADATA_PATH || path === `${METADATA_PATH}/mcp`) return send(response, metadata(access));
     if (path !== "/mcp") {
       response.writeHead(404).end();
       return;
     }
-    if (access) {
-      try {
-        request.auth = await verifyBearerToken(request.headers.authorization, access);
-      } catch (error) {
-        if (!(error instanceof OAuthError)) console.error("No se ha podido comprobar el acceso:", error);
-        const resourceMetadataUrl = getOAuthProtectedResourceMetadataUrl(access.resource);
-        return send(response, bearerAuthChallengeResponse(error, { requiredScopes: [access.scope], resourceMetadataUrl }));
-      }
+    try {
+      request.auth = await verifyBearerToken(request.headers.authorization, access);
+    } catch (error) {
+      if (!(error instanceof OAuthError)) console.error("No se ha podido comprobar el acceso:", error);
+      const resourceMetadataUrl = getOAuthProtectedResourceMetadataUrl(access.resource);
+      return send(response, bearerAuthChallengeResponse(error, { requiredScopes: [access.scope], resourceMetadataUrl }));
     }
     await handle(request, response);
   });

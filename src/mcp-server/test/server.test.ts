@@ -2,28 +2,32 @@ import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 
-import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import type { Client } from "@modelcontextprotocol/client";
 
-import { adapterFor, type DataAgent } from "../src/adapters/index.ts";
-import { fixture } from "../src/adapters/fixture.ts";
+import { fabric } from "../src/adapters/fabric.ts";
+import type { DataAgent } from "../src/adapters/index.ts";
 import { listen } from "../src/http.ts";
+import { cloud, env, userToken } from "./cloud.ts";
 import { solution } from "./contract.ts";
+import { connectInMemory } from "./memory.ts";
 
-const servers: Awaited<ReturnType<typeof listen>>[] = [];
+const WIDGET = "<!doctype html><title>Widget</title>";
+const DATA = {
+  version: "1.0", type: "column", title: "Ingresos por región", x: "Región", y: "Ingresos", series: null,
+  rows: [{ Región: "Madrid", Ingresos: 244813.2 }, { Región: "Cataluña", Ingresos: 189743.1 }], truncated: false,
+};
 
-async function connect(agent: DataAgent) {
-  const server = await listen(agent, { port: 0, widget: "<!doctype html><title>Widget</title>" });
-  servers.push(server);
-  const url = new URL(`http://127.0.0.1:${(server.address() as AddressInfo).port}/mcp`);
-  const client = new Client({ name: "pruebas", version: "1.0.0" });
-  await client.connect(new StreamableHTTPClientTransport(url));
-  return { client, url };
-}
+/** Responde como el Data Agent real: una frase y, si hay datos, un bloque JSON. Anota con qué identidad le preguntan. */
+const tokens: (string | undefined)[] = [];
+const agent: DataAgent["ask"] = async (question, agentToken) => {
+  tokens.push(agentToken);
+  if (/2027/.test(question)) return "I can't answer that: the model has no forecasts.";
+  return `Madrid leads.\n\n\`\`\`json\n${JSON.stringify(DATA)}\n\`\`\``;
+};
 
 let client: Client;
-let url: URL;
-before(async () => ({ client, url } = await connect(fixture)));
-after(() => servers.forEach((server) => { server.closeAllConnections(); server.close(); }));
+before(async () => { client = await connectInMemory(agent, WIDGET); });
+after(() => client.close());
 
 const ask = (question: string, from = client) => from.callTool({ name: solution.mcp.tool, arguments: { question } });
 
@@ -44,17 +48,19 @@ test("la herramienta declara su interfaz y el servidor la entrega", async () => 
   const { contents } = await client.readResource({ uri: resourceUri });
   assert.equal(contents.length, 1);
   assert.equal(contents[0]!.mimeType, "text/html;profile=mcp-app");
-  assert.equal((contents[0] as { text: string }).text, "<!doctype html><title>Widget</title>");
+  assert.equal((contents[0] as { text: string }).text, WIDGET);
 });
 
-test("una pregunta con datos devuelve el gráfico, etiquetado como simulado", async () => {
-  const result = await ask("¿Cómo evolucionaron los ingresos mes a mes en 2025?");
+test("una pregunta con datos devuelve el gráfico, preguntando con la identidad de la persona", async () => {
+  tokens.length = 0;
+  const result = await ask("Compara los ingresos de 2025 por región.");
   assert.ok(!result.isError);
   const { chart, reason } = result.structuredContent as { chart: any; reason: string | null };
-  assert.equal(chart.rows.length, 12);
-  assert.equal(chart.source.simulated, true);
+  assert.deepEqual(chart.rows, DATA.rows);
+  assert.deepEqual(chart.source, { agent: "da_ventas" });
   assert.equal(reason, null);
-  assert.match(JSON.stringify(result.content), /Datos simulados/);
+  assert.deepEqual(tokens, ["token-de-fabric"]);
+  assert.doesNotMatch(JSON.stringify(result.content), /simulad/i);
 });
 
 test("una pregunta sin respuesta devuelve el texto y el motivo", async () => {
@@ -67,8 +73,9 @@ test("una pregunta sin respuesta devuelve el texto y el motivo", async () => {
 
 test("si el agente falla, no se filtra el detalle", async (t) => {
   const log = t.mock.method(console, "error", () => {});
-  const broken: DataAgent = { simulated: true, ask: async () => { throw new Error("token secreto"); } };
-  const result = await ask("¿Ventas?", (await connect(broken)).client);
+  const broken = await connectInMemory(async () => { throw new Error("token secreto"); });
+  const result = await ask("¿Ventas?", broken);
+  await broken.close();
   assert.equal(result.isError, true);
   assert.doesNotMatch(JSON.stringify(result), /secreto/);
   assert.equal(log.mock.callCount(), 1);
@@ -78,29 +85,28 @@ test("rechaza preguntas vacías o enormes", async () => {
   for (const question of ["   ", "a".repeat(1001)]) assert.equal((await ask(question)).isError, true);
 });
 
-test("atiende también a clientes con el protocolo anterior", async () => {
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "x", version: "1" } } }),
-  });
-  assert.equal(response.status, 200);
-  assert.match(await response.text(), /"protocolVersion":"2025-06-18"/);
-});
+test("por HTTP, atiende también a clientes con el protocolo anterior y solo acepta peticiones locales a /mcp", async () => {
+  const fake = cloud();
+  const server = await listen(fabric(env, fake.fetch), { port: 0, widget: WIDGET });
+  try {
+    const url = new URL(`http://127.0.0.1:${(server.address() as AddressInfo).port}/mcp`);
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream", authorization: `Bearer ${await userToken("ana")}` },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "x", version: "1" } } }),
+    });
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /"protocolVersion":"2025-06-18"/);
 
-test("solo acepta peticiones locales a /mcp", async () => {
-  const { request } = await import("node:http");
-  const status = (path: string, headers: Record<string, string>) => new Promise<number | undefined>((resolve, reject) => {
-    request({ host: url.hostname, port: url.port, path, method: "POST", headers }, (response) => { response.resume(); resolve(response.statusCode); }).on("error", reject).end("{}");
-  });
-  assert.equal(await status("/otra", {}), 404);
-  assert.equal(await status("/mcp", { host: "ejemplo.com" }), 403);
-  assert.equal(await status("/mcp", { origin: "https://ejemplo.com" }), 403);
-});
-
-test("por defecto usa las respuestas preparadas", () => {
-  assert.equal(solution.mcp.default_adapter, "fixture");
-  assert.equal(adapterFor(undefined), fixture);
-  assert.equal(adapterFor("fixture"), fixture);
-  assert.throws(() => adapterFor("otro"), /no existe/);
+    const { request } = await import("node:http");
+    const status = (path: string, headers: Record<string, string>) => new Promise<number | undefined>((resolve, reject) => {
+      request({ host: url.hostname, port: url.port, path, method: "POST", headers }, (reply) => { reply.resume(); resolve(reply.statusCode); }).on("error", reject).end("{}");
+    });
+    assert.equal(await status("/otra", {}), 404);
+    assert.equal(await status("/mcp", { host: "ejemplo.com" }), 403);
+    assert.equal(await status("/mcp", { origin: "https://ejemplo.com" }), 403);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
 });

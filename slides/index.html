@@ -213,7 +213,7 @@
 <h2>Demo</h2>
 <p>Ventas de Contoso Retail: pregunta, gráfico y decisión.</p>
 <aside class="notes">
-<p>Paso a la demo. La siguiente diapositiva explica el caso y la otra es interactiva: sirve de plan B si algo falla.</p>
+<p>Paso a la demo. La siguiente diapositiva explica el caso y la otra muestra las cifras de referencia, calculadas a partir del CSV.</p>
 </aside>
 </section>
 
@@ -241,12 +241,12 @@
 
 <!-- 15 -->
 <section id="pregunta" class="liveslide">
-<h2>Pregunta, filtra y compara</h2>
+<h2>Las cifras de referencia: lo que debe dibujar el gráfico</h2>
 <div class="live"><div class="asks"><button type="button" data-q="Q1" aria-pressed="false">¿Cómo evolucionaron los ingresos mes a mes en 2025?</button><button type="button" data-q="Q2" aria-pressed="false">Compara los ingresos de 2025 por región.</button><button type="button" data-q="Q3" aria-pressed="false">Desglosa los ingresos de cada región por producto.</button><button type="button" data-q="Q4" aria-pressed="false">¿Qué peso tiene cada producto en los ingresos?</button><button type="button" data-q="Q5" aria-pressed="false">¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</button><button type="button" data-q="Q6" aria-pressed="false">¿Qué ventas tendremos en 2027?</button></div>
 <div id="chart" aria-live="polite"></div></div>
 <aside class="notes">
 <p>Esta diapositiva funciona: pulsad una pregunta, pasad el ratón por el gráfico, ocultad series, cambiad de tipo y abrid la tabla.</p>
-<p>Es una maqueta con los datos sintéticos del repositorio. No llama a Copilot ni a Fabric, y por eso lleva la etiqueta Datos simulados.</p>
+<p>No es la respuesta de ningún agente: son las cifras calculadas a partir de sales.csv, con las que comprobamos lo que responde el Data Agent real. Por eso lleva la etiqueta Referencia.</p>
 <p>Recorrido recomendado: la primera, la del margen por región (¿qué pasó en noviembre?) y la última, que no tiene respuesta y no dibuja nada.</p>
 <p>La pregunta para el público: en noviembre subieron los ingresos y bajó el porcentaje de margen. ¿Repetiríais la campaña?</p>
 </aside>
@@ -273,13 +273,13 @@
 <h2>Qué está comprobado y qué falta</h2>
 <div class="method three">
 <div class="dim" data-at="0" style="--c:#2f9d70"><h3>Ensayo</h3><code>Hecho</code><p class="soft">Validación, tests y despliegue en modo de ensayo, en local</p></div>
-<div class="dim" data-at="1" style="--c:#f4c430"><h3>Simulado</h3><code>Hecho</code><p class="soft">Terraform, notebook, servidor MCP, widget y conexión con Fabric, contra servicios simulados</p></div>
-<div class="dim" data-at="2" style="--c:#d91c24"><h3>Real</h3><code style="color:#b3141b">En parte</code><p class="soft">El gráfico ya dibuja en Copilot lo que responde el Data Agent real. Falta probarlo con varias personas y roles</p></div>
+<div class="dim" data-at="1" style="--c:#f4c430"><h3>Real</h3><code>Hecho</code><p class="soft">Data Agent publicado sobre una F2 y el gráfico en Copilot con sus respuestas, con una persona</p></div>
+<div class="dim" data-at="2" style="--c:#d91c24"><h3>Falta</h3><code style="color:#b3141b">Pendiente</code><p class="soft">Varias personas con roles distintos y diez intentos por pregunta</p></div>
 </div>
-<p class="rules in" data-at="3"><b>Lo simulado lleva etiqueta.</b> Con datos reales, seis preguntas y un solo intento por pregunta.</p>
+<p class="rules in" data-at="3"><b>Comprobado con datos reales:</b> una persona, seis preguntas y un intento por pregunta.</p>
 <aside class="notes">
 <p>Actualizad esta diapositiva antes de la sesión: refleja el estado a 19 de diciembre de 2026.</p>
-<p>Hechas: V06, el gráfico en Microsoft 365 Copilot con respuestas preparadas y sin autenticación, y V01 a V03, el Data Agent real desplegado y publicado sobre una F2 creada con Terraform. Responde en inglés y da las mismas cifras que el CSV.</p>
+<p>Hechas: V01 a V03, el Data Agent real desplegado y publicado sobre una F2 creada con Terraform. Responde en inglés y da las mismas cifras que el CSV. V06 se hizo antes con un servidor de respuestas preparadas, retirado el 19 de diciembre: la demo ya no usa nada simulado.</p>
 <p>Desde el 19 de diciembre, además, el servidor pregunta al Data Agent con la identidad de quien está en Copilot y el gráfico dibuja esas respuestas. Las seis preguntas se comportaron como se esperaba, pero con un solo intento cada una y una sola persona.</p>
 <p>Pendientes V05 y V07, y V04 en parte, en specs/001-graficos-conversacionales/tasks.md. Falta sobre todo comprobar que dos personas con roles distintos ven solo su región, y medir cuántas veces de diez cumple el contrato cada pregunta.</p>
 </aside>

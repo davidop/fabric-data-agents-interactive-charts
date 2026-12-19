@@ -39,11 +39,11 @@ async function open(query: string) {
 }
 
 for (const [id, title] of [["Q1", "Ingresos por mes"], ["Q2", "Ingresos por región"], ["Q3", "Ingresos por región y producto"], ["Q4", "Ingresos por producto"], ["Q5", "Margen % por mes y región"]]) {
-  test(`${id} dibuja el gráfico con la etiqueta de datos simulados`, async () => {
+  test(`${id} dibuja el gráfico, sin ninguna etiqueta de datos simulados`, async () => {
     const widget = await open(`q=${id}`);
     await widget.getByRole("heading", { name: title, exact: true }).waitFor();
-    await widget.getByText("Datos simulados", { exact: true }).waitFor();
     await widget.locator(".chart svg path").first().waitFor();
+    assert.equal(await widget.getByText(/simulad/i).count(), 0);
   });
 }
 

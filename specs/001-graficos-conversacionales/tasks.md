@@ -1,6 +1,6 @@
 # Tareas · Spec 001
 
-Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La puerta de validación comprueba ambas cosas en las tareas hechas.
+Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La puerta de validación comprueba ambas cosas en las tareas hechas. Las tachadas se retiraron con el modo simulado el 19 de diciembre de 2026 (D-28) y la puerta no las cuenta.
 
 ## Fase 1 · Especificación
 
@@ -25,14 +25,14 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 - [x] T13 (RF-06): definir el contrato del gráfico → `src/mcp-server/schema/chart-spec.schema.json`
 - [x] T14 (RF-05): exponer `ask_sales_chart` → `src/mcp-server/src/server.ts`
 - [x] T15 (RF-07): validar la respuesta y degradar a texto → `src/mcp-server/src/chart-spec.ts`
-- [x] T16 (RNF-03, RNF-04): responder con datos preparados y etiquetados → `src/mcp-server/src/adapters/fixture.ts`
-- [x] T17 (RNF-06): comparar los totales de cada pregunta con el CSV → `src/mcp-server/test/totals.test.ts`
+- ~~T16: responder con datos preparados y etiquetados → `src/mcp-server/src/adapters/fixture.ts`~~
+- ~~T17: comparar los totales de cada respuesta preparada con el CSV → `src/mcp-server/test/totals.test.ts`~~
 
 ## Fase 4 · Widget
 
 - [x] T18 (RF-08, RNF-07): dibujar el gráfico interactivo → `src/widget/src/main.tsx`
 - [x] T19 (RNF-07): registrar la librería de gráficos elegida → `docs/adr/0001-libreria-de-graficos.md`
-- [x] T20 (RF-08, RNF-04): probar las preguntas en un host local → `src/widget/test/host.html`
+- [x] T20 (RF-08, RNF-07): probar el widget en un navegador con un host de pruebas → `src/widget/test/host.html`
 
 ## Fase 5 · Conexión con Fabric
 
@@ -43,16 +43,16 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 - [x] T22 (RF-09): definir el agente declarativo → `src/m365-agent/appPackage/declarativeAgent.json`
 - [x] T23 (RNF-05): documentar identidad, permisos y riesgos → `docs/SECURITY.md`
 - [x] T24 (RNF-04): escribir el guion de la demo y el plan B → `docs/demo/RUNBOOK.md`
-- [x] T25 (RNF-04): separar ENSAYO, SIMULADO y REAL → `README.md`
+- [x] T25 (RNF-04): separar lo probado en local de lo comprobado contra Fabric y Copilot → `README.md`
 - [x] T26 (RNF-08): validar cada PR → `.github/workflows/validate.yml`
-- [x] T27 (RF-09): abrir la demo en GitHub Codespaces → `.devcontainer/devcontainer.json`
+- ~~T27: abrir la demo simulada en GitHub Codespaces → `.devcontainer/devcontainer.json`~~
 
 ## Fase 7 · Alojamiento para la sesión
 
-- [x] T28 (RNF-10): aceptar una dirección pública declarada → `src/mcp-server/src/http.ts`
-- [x] T29 (RNF-10): empaquetar el servidor y el widget en una imagen → `Dockerfile`
-- [x] T30 (RNF-10): publicar la imagen a mano → `.github/workflows/image.yml`
-- [x] T31 (RNF-10): crear y borrar el servidor en Azure → `infra/container-app/main.tf`
+- [x] T28 (RNF-12): aceptar una dirección pública declarada → `src/mcp-server/src/http.ts`
+- [x] T29 (RNF-12): empaquetar el servidor y el widget en una imagen → `Dockerfile`
+- [x] T30 (RNF-12): publicar la imagen a mano → `.github/workflows/image.yml`
+- [x] T31 (RNF-12): crear y borrar el servidor en Azure → `infra/container-app/main.tf`
 
 ## Fase 8 · Fabric real
 
@@ -66,9 +66,14 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 - [x] T36 (RNF-12): crear y borrar con Terraform la aplicación de Entra y el servidor en modo `fabric` → `infra/container-app/main.tf`
 - [x] T37 (RNF-05): registrar en Copilot la configuración OAuth del agente → `src/m365-agent/m365agents.yml`
 
+## Fase 10 · Solo la demo real
+
+- [x] T38 (RNF-03): retirar el modo simulado: el servidor solo responde con el Data Agent real y sus tests usan Entra y Fabric en memoria → `src/mcp-server/test/cloud.ts`
+- [x] T39 (RNF-06): comprobar que las cifras de la presentación salen del CSV → `tests/test_slides.py`
+
 ## Verificación contra un tenant real
 
-Están hechas V01 a V03 y V06, y V04 y V09 en parte. V06 y V09 usan datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
+Están hechas V01 a V03 y V06, y V04 y V09 en parte. V06 y V09 se hicieron con el servidor simulado, retirado el 19 de diciembre de 2026: se conservan como registro. Hasta que se haga el resto, la charla lo presenta como pendiente.
 
 - [x] V01: `terraform apply` crea los dos workspaces. Hecho el 18 de diciembre de 2026, sobre la F2 de `infra/fabric-capacity`
 - [x] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino. Hecho el 18 de diciembre de 2026. El smoke test tuvo que buscar el agente con la API, porque `fab` 1.9.0 no admite su ruta
@@ -78,7 +83,7 @@ Están hechas V01 a V03 y V06, y V04 y V09 en parte. V06 y V09 usan datos simula
 - [x] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador. Hecho el 17 de diciembre de 2026 con el adaptador `fixture` y sin autenticación; el detalle está [más abajo](#registro-de-v06)
 - [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)
 - [x] V08: repasar las fuentes de `docs/CAPABILITIES.md` antes de la sesión. Hecho el 17 de diciembre de 2026, antes de grabar: ningún estado ha cambiado y se añade Fabric IQ, que faltaba
-- [ ] V09: `terraform apply` en `infra/container-app` crea el servidor, las seis preguntas responden desde Copilot y `terraform destroy` lo borra todo. Hecho el 17 de diciembre de 2026, salvo el borrado; el detalle está [más abajo](#registro-de-v09)
+- [ ] V09: `terraform apply` en `infra/container-app` crea el servidor, las seis preguntas responden desde Copilot y `terraform destroy` lo borra todo. Con el servidor simulado se hizo todo: creado el 17 de diciembre de 2026 y borrado con `terraform destroy` el 19. Falta repetirlo con el servidor real; el detalle está [más abajo](#registro-de-v09)
 
 ### Registro de V06
 
@@ -109,6 +114,6 @@ Están hechas V01 a V03 y V06, y V04 y V09 en parte. V06 y V09 usan datos simula
 | Gráficos en Copilot | Captura del de la pregunta 1. De los demás solo se guardó el texto |
 | Pregunta 6 en Copilot | Dice que no hay previsiones y no da ninguna cifra, pero **se ofrece a hacer una estimación**, algo que no debía hacer |
 | Pregunta 6, tras añadir una regla a sus instrucciones | Ya no ofrece la estimación y, si se le pide, se niega sin dar cifras. Pero llama "ventas reales" a las de 2025, que son sintéticas. Se añadió otra regla; falta repetir la prueba |
-| `terraform destroy` | Pendiente |
+| `terraform destroy` | Hecho el 19 de diciembre de 2026, al retirar el modo simulado |
 
 **Qué no demuestra:** nada sobre Fabric, el Data Agent ni la identidad de la persona. Tampoco se anotó cuánto tarda cada respuesta.

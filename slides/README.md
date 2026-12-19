@@ -19,7 +19,7 @@ Las bombillas de la guirnalda también llevan a cada diapositiva. Para guardar u
 
 ## El gráfico interactivo
 
-La diapositiva [`#/pregunta`](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta) responde a las seis preguntas de la demo. Es una maqueta: usa las ventas sintéticas, no llama a ningún agente y lleva la etiqueta "Datos simulados". Sirve también de plan B si la demo falla.
+La diapositiva [`#/pregunta`](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta) muestra las cifras de referencia de las seis preguntas de la demo, calculadas a partir de las ventas sintéticas. No llama a ningún agente: lleva la etiqueta "Referencia" y sirve para comprobar que lo que dibuja el Data Agent real coincide con el CSV.
 
 Sus datos salen de `data/raw/sales.csv`. Si regeneras el CSV, actualízalos:
 

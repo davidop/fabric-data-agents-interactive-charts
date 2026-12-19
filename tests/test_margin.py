@@ -36,3 +36,16 @@ class MarginTest(unittest.TestCase):
         self.data["ingresos"][0][1] = [0]
         with self.assertRaisesRegex(ValueError, "ingresos nulos"):
             compare(self.data, self.rows)
+
+
+class CsvMarginTest(unittest.TestCase):
+    def test_margins_come_from_the_csv(self):
+        """Sin respuestas preparadas: el margen de cada mes y región se calcula del CSV."""
+        from check_margin import margins_from_csv
+        from contract import load_solution
+
+        rows = margins_from_csv(load_solution()["dataset"])
+        self.assertEqual(len(rows), 48)
+        november = {row["Región"]: row["Margen %"] for row in rows if row["Mes"] == "2025-11"}
+        self.assertEqual(min(november, key=november.get), "Andalucía")
+        self.assertAlmostEqual(november["Andalucía"], 0.177, places=3)

@@ -1,6 +1,6 @@
 # Seguridad: identidad, permisos y riesgos
 
-Qué hace este repositorio para que cada persona vea solo sus datos, y qué queda por comprobar. Las protecciones del código tienen pruebas contra servicios simulados. **Nada de esto se ha verificado en un tenant real:** esa comprobación es la tarea [V05](../specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real).
+Qué hace este repositorio para que cada persona vea solo sus datos, y qué queda por comprobar. Las protecciones del código tienen pruebas automáticas, con Entra y el Data Agent sustituidos en memoria. El 19 de diciembre de 2026 se comprobó en un tenant real con una sola persona: el servidor consulta el Data Agent con su identidad. **Falta comprobarlo con varias personas y roles:** es la tarea [V05](../specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real).
 
 ## La identidad, de extremo a extremo
 
@@ -63,12 +63,10 @@ Una pregunta, o un texto guardado en los datos, puede intentar cambiar el compor
 
 ## La dirección pública
 
-Copilot necesita una dirección https pública. Por defecto, el servidor solo escucha en el equipo donde se ejecuta, así que la demo usa un túnel, el puerto público de un Codespace o un [servidor temporal en Azure](../infra/container-app/main.tf). **Mientras está abierto, cualquiera que conozca la dirección puede llegar al servidor.**
+Copilot necesita una dirección https pública. Por defecto, el servidor solo escucha en el equipo donde se ejecuta, así que la demo lo aloja en un [servidor temporal en Azure](../infra/container-app/main.tf). **Mientras está abierto, cualquiera que conozca la dirección puede llegar al servidor**, pero no pasa de la autenticación.
 
-- Con `DATA_AGENT_ADAPTER=fabric`, toda petición necesita un token válido.
-- Con `fixture` no se pide autenticación. Es aceptable solo porque los datos son sintéticos.
-- Un túnel publica lo que haya en el puerto, sea o no este servidor. Compruébalo antes de abrirlo.
-- Si tu empresa bloquea los túneles en sus equipos, no busques otra forma de abrirlos: pide permiso o usa un servidor que no esté en el equipo.
+- Toda petición necesita un token válido de Microsoft Entra. Sin la configuración de Entra y del Data Agent, el servidor no arranca.
+- Si usas un túnel para probarlo desde tu equipo, recuerda que publica lo que haya en el puerto, sea o no este servidor. Si tu empresa bloquea los túneles, no busques otra forma de abrirlos: pide permiso o usa un servidor que no esté en el equipo.
 - El servidor rechaza las peticiones dirigidas a cualquier dirección que no sea local o la de `PUBLIC_URL`.
 - En Azure hay una sola copia, así que el gasto de cómputo está acotado. El tráfico no lo está: una alerta de presupuesto avisa, pero no lo corta.
 - Ciérralo al terminar. En Azure, con `terraform destroy`.

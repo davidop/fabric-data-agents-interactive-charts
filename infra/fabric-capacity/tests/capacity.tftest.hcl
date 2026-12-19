@@ -21,7 +21,7 @@ run "f2_de_pago_por_defecto" {
 run "grupo_de_recursos_propio" {
   assert {
     condition     = azurerm_fabric_capacity.this.resource_group_name == azurerm_resource_group.fabric.name && azurerm_resource_group.fabric.name != "rg-graficos-ventas"
-    error_message = "La capacidad va en su propio grupo, para borrarla sin tocar el servidor simulado (D-25)."
+    error_message = "La capacidad va en su propio grupo, para borrarla sin tocar el servidor (D-25)."
   }
 }
 

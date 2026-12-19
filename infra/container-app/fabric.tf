@@ -1,11 +1,12 @@
-# Solo con `var.fabric`: la aplicación de Entra con la que el servidor pregunta al Data Agent en nombre de cada
+# La aplicación de Entra con la que el servidor pregunta al Data Agent en nombre de cada
 # persona (RNF-05, RNF-12). Copilot inicia sesión con ella y pide `mcp.access`; el servidor canjea ese token por uno
 # de Fabric. La configuración OAuth de Copilot la crea Agents Toolkit (src/m365-agent/m365agents.yml).
 locals {
-  fabric = var.fabric == null ? {} : { this = var.fabric }
+  # Un mapa de un elemento, para conservar las direcciones de los recursos ya creados.
+  fabric = { this = var.fabric }
 
   # Aplicaciones de Microsoft: Microsoft Graph y Power BI Service, que es la API de Fabric.
-  microsoft_apis = var.fabric == null ? {} : {
+  microsoft_apis = {
     graph   = "00000003-0000-0000-c000-000000000000"
     powerbi = "00000009-0000-0000-c000-000000000000"
   }
@@ -99,7 +100,7 @@ resource "azuread_application_password" "mcp" {
 
 # Consentimiento de administrador para todo el tenant: así nadie ve una petición de permisos al iniciar sesión.
 resource "azuread_service_principal_delegated_permission_grant" "apis" {
-  for_each = var.fabric == null ? {} : {
+  for_each = {
     self    = { resource = azuread_service_principal.mcp["this"].object_id, scopes = ["mcp.access"] }
     powerbi = { resource = data.azuread_service_principal.api["powerbi"].object_id, scopes = ["DataAgent.Execute.All"] }
     graph   = { resource = data.azuread_service_principal.api["graph"].object_id, scopes = ["openid", "offline_access"] }

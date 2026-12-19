@@ -8,14 +8,12 @@ flowchart LR
     C -->|pregunta| S[Servidor MCP<br/>ask_sales_chart]
     S -->|texto + ChartSpec + widget| C
     S -->|pregunta, en nombre de la persona| D[Data Agent<br/>da_ventas]
-    S -.->|en local| X[(Respuestas<br/>preparadas)]
     subgraph Fabric
         D -->|DAX| M[Modelo semántico<br/>sm_ventas]
         M --> L[(Lakehouse<br/>lh_ventas)]
         N[Notebook] --> L
     end
     CSV[(sales.csv)] --> N
-    CSV -.-> X
 ```
 
 ## Contratos entre piezas
@@ -28,16 +26,16 @@ flowchart LR
 | Servidor → widget | `ChartSpec`, versión 1.0 | [`chart-spec.schema.json`](../../src/mcp-server/schema/chart-spec.schema.json) | No ocurre: el servidor ya lo ha validado |
 | Especificación → despliegue | Entornos, ítems y preguntas | [`solution.yml`](../../specs/001-graficos-conversacionales/solution.yml) | La puerta falla |
 
-## Qué cambia entre el ensayo y la realidad
+## Qué cambia entre las pruebas y la realidad
 
-| Pieza | En local | En un tenant |
+| Pieza | En las pruebas automáticas | En un tenant |
 |---|---|---|
-| Chat | [Host de pruebas](../../src/widget/test/host.ts) | Microsoft 365 Copilot con el [agente declarativo](../../src/m365-agent/) |
-| Respuestas | Adaptador `fixture` | Adaptador `fabric` |
-| Autenticación | Ninguna, con datos sintéticos | Microsoft Entra, obligatoria |
+| Chat | Cliente MCP en memoria y [host de pruebas](../../src/widget/test/host.ts) | Microsoft 365 Copilot con el [agente declarativo](../../src/m365-agent/) |
+| Data Agent | Respuestas de ejemplo, en memoria | `da_ventas`, en Fabric |
+| Autenticación | Entra sustituido en memoria | Microsoft Entra, obligatoria |
 | Servidor MCP, contrato y widget | Los mismos | Los mismos |
 
-Por defecto, el servidor solo escucha en el equipo donde se ejecuta. Para que Copilot llegue hasta él hace falta un túnel, un Codespace con el puerto público o alojarlo en [Azure Container Apps](../../infra/container-app/main.tf). Con un Codespace y con Azure se ha probado también la combinación intermedia: Copilot con el adaptador `fixture` y sin autenticación.
+El servidor solo arranca con la configuración de Entra y del Data Agent. Para que Copilot llegue hasta él se aloja en [Azure Container Apps](../../infra/container-app/main.tf), creado y borrado con Terraform.
 
 ## Más detalle
 
