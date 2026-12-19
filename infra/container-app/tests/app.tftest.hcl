@@ -14,6 +14,10 @@ mock_provider "azurerm" {
   }
 }
 
+# Sin la variable `fabric`, la aplicación de Entra no se crea; su proveedor no se llega a usar.
+mock_provider "azuread" {}
+mock_provider "random" {}
+
 variables {
   image = "ghcr.io/ejemplo/servidor@sha256:0000000000000000000000000000000000000000000000000000000000000000"
 }
@@ -81,4 +85,11 @@ run "la_imagen_va_fijada_por_su_resumen" {
   }
 
   expect_failures = [var.image]
+}
+
+run "sin_fabric_no_hay_aplicacion_de_entra" {
+  assert {
+    condition     = length(azuread_application.mcp) == 0 && length(azuread_application_password.mcp) == 0
+    error_message = "El servidor simulado no necesita aplicación de Entra ni secreto."
+  }
 }

@@ -6,6 +6,14 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 5.16"
     }
+    azuread = {
+      source  = "hashicorp/azuread"
+      version = "~> 3.4"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.7"
+    }
   }
 }
 
@@ -14,3 +22,6 @@ provider "azurerm" {
   features {}
   resource_providers_to_register = ["Microsoft.App"]
 }
+
+# El tenant es el de la sesión de Azure CLI.
+provider "azuread" {}

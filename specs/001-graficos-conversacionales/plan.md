@@ -73,6 +73,7 @@ Cada recurso tiene un solo dueño.
 | D-24 | La infraestructura de Azure va en su propia carpeta, separada de los workspaces. | Alojar la demo simulada no depende de una capacidad de Fabric, y borrarla no toca nada más. |
 | D-25 | La capacidad F2 se crea con Terraform en `infra/fabric-capacity`, con su propio grupo de recursos. | Se borra con `terraform destroy` sin tocar el servidor simulado, y cada uno tiene su propio ciclo de vida. Entre usos se pausa, porque cobra cada hora que está encendida. |
 | D-26 | Las instrucciones del Data Agent, las descripciones de su fuente y las preguntas que se le hacen van en inglés. Los nombres del modelo semántico siguen en español. | Microsoft solo admite el inglés en los Data Agents. Los nombres de tablas, columnas y medidas son identificadores que comparten el contrato, las respuestas preparadas y los tests. |
+| D-27 | El servidor real reutiliza `infra/container-app` en otro workspace de Terraform, con su propia aplicación de Entra. El servidor simulado no cambia. | El agente simulado sigue siendo el plan B de la sesión. La aplicación, su secreto y el consentimiento se crean y se borran con el servidor, en un solo `terraform destroy`. La configuración OAuth de Copilot no tiene proveedor de Terraform: la crea Agents Toolkit y se borra en el portal para desarrolladores de Teams. |
 
 ### Alternativa si D-03 no resulta fiable
 
@@ -92,6 +93,8 @@ Si V04 demuestra que el agente no mantiene el formato, hay dos salidas, en este 
 | 5 | Adaptador `fabric` | Tests contra un servidor MCP simulado |
 | 6 | Agente declarativo, documentación y CI | Puerta completa en GitHub Actions |
 | 7 | Servidor simulado en Azure para la sesión | Tests del servidor, contenedor en local y `terraform test` |
+| 8 | Fabric real: capacidad, despliegue y agente publicado | V01 a V03 |
+| 9 | Gráfico con datos reales en Copilot | Tests del servidor, `terraform test` y V04 |
 
 ## Riesgos
 

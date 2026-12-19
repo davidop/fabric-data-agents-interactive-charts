@@ -11,6 +11,8 @@ const DATE_FORMATS: Record<string, [RegExp, string]> = {
   Fecha: [/^\d{4}-\d{2}-\d{2}$/, "AAAA-MM-DD"],
 };
 const matchesSchema = new Ajv().compile<ChartSpec>(schema);
+/** El Data Agent nombra cada columna como en DAX, con su tabla delante: `Región Región`, `Fecha Mes`. */
+const TABLE_PREFIX = /^(?:Fecha|Producto|Región|Ventas) (?=\S)/;
 
 /** Separa el texto del agente de su bloque de datos y valida los datos. Nunca los corrige ni los completa. */
 export function readAnswer(answer: string, { simulated }: { simulated: boolean }): Answer {
@@ -30,7 +32,7 @@ export function readAnswer(answer: string, { simulated }: { simulated: boolean }
     return reject("El bloque de datos no es un JSON válido.");
   }
 
-  const chart = { ...(data as object), source: { agent: AGENT, simulated } };
+  const chart = { ...withModelNames(data), source: { agent: AGENT, simulated } };
   if (!matchesSchema(chart)) {
     const where = matchesSchema.errors?.[0]?.instancePath || "faltan o sobran campos";
     return reject(`Los datos no cumplen el contrato del gráfico (${where}).`);
@@ -41,6 +43,21 @@ export function readAnswer(answer: string, { simulated }: { simulated: boolean }
   // Los formatos de fecha del modelo se ordenan igual como texto que como fecha.
   if (chart.type === "line") chart.rows.sort((a, b) => (a[chart.x]! < b[chart.x]! ? -1 : a[chart.x]! > b[chart.x]! ? 1 : 0));
   return { text: text || chart.title, chart, reason: null };
+}
+
+/** Quita el nombre de la tabla de las columnas. Solo cambia nombres: las cifras y las filas quedan igual. */
+function withModelNames(data: unknown): object {
+  if (typeof data !== "object" || data === null) return {};
+  const block = data as Record<string, unknown>;
+  const columns = [block.x, block.series].filter((name): name is string => typeof name === "string" && TABLE_PREFIX.test(name));
+  if (columns.length === 0) return block;
+  const rename = (name: string) => (columns.includes(name) ? name.replace(TABLE_PREFIX, "") : name);
+  const rows = Array.isArray(block.rows)
+    ? block.rows.map((row) => (typeof row === "object" && row !== null
+      ? Object.fromEntries(Object.entries(row).map(([name, value]) => [rename(name), value]))
+      : row))
+    : block.rows;
+  return { ...block, x: rename(String(block.x)), series: typeof block.series === "string" ? rename(block.series) : block.series, rows };
 }
 
 /** Lo que un JSON Schema no puede comprobar: que columnas, filas y tipo de gráfico encajen entre sí. */

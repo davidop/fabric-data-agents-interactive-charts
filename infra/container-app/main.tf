@@ -1,15 +1,20 @@
-# El servidor MCP con datos simulados, para que Copilot llegue a él durante la sesión.
-# No tiene autenticación: quien conozca la dirección puede usarlo. Bórralo con `terraform destroy` al terminar.
+# El servidor MCP para que Copilot llegue a él durante la sesión. Bórralo con `terraform destroy` al terminar.
+# Sin `var.fabric` sirve datos simulados y no tiene autenticación: quien conozca la dirección puede usarlo.
+# Con `var.fabric` pregunta al Data Agent con la identidad de cada persona (fabric.tf).
 locals {
   port = 3000
 
-  settings = {
-    DATA_AGENT_ADAPTER = "fixture"
+  settings = merge({
+    DATA_AGENT_ADAPTER = var.fabric == null ? "fixture" : "fabric"
     HOST               = "0.0.0.0"
     PORT               = tostring(local.port)
     # El servidor rechaza cualquier otra dirección. Azure la forma con el nombre y el dominio del entorno.
     PUBLIC_URL = "https://${var.name}.${azurerm_container_app_environment.mcp.default_domain}"
-  }
+    }, var.fabric == null ? {} : {
+    ENTRA_TENANT_ID    = data.azuread_client_config.current["this"].tenant_id
+    ENTRA_CLIENT_ID    = azuread_application.mcp["this"].client_id
+    DATA_AGENT_MCP_URL = var.fabric.data_agent_mcp_url
+  })
 }
 
 resource "azurerm_resource_group" "mcp" {
@@ -48,6 +53,15 @@ resource "azurerm_container_app" "mcp" {
     }
   }
 
+  # El secreto de la aplicación de Entra, solo con datos reales. Nunca va como variable en claro.
+  dynamic "secret" {
+    for_each = azuread_application_password.mcp
+    content {
+      name  = "entra-client-secret"
+      value = secret.value.value
+    }
+  }
+
   template {
     min_replicas = 1
     max_replicas = 1
@@ -63,6 +77,14 @@ resource "azurerm_container_app" "mcp" {
         content {
           name  = env.key
           value = env.value
+        }
+      }
+
+      dynamic "env" {
+        for_each = azuread_application_password.mcp
+        content {
+          name        = "ENTRA_CLIENT_SECRET"
+          secret_name = "entra-client-secret"
         }
       }
 

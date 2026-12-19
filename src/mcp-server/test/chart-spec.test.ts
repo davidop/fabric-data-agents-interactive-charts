@@ -87,3 +87,40 @@ for (const [name, [block, reason]] of Object.entries(OUT_OF_CONTRACT)) {
 test("un número que no cabe no se convierte en infinito", () => {
   rejected(readAnswer(answer(VALID).replace("10.5", "1e999"), { simulated: true }), /contrato|número/);
 });
+
+// Respuesta real del Data Agent (18 de diciembre de 2026): nombra cada columna con su tabla delante, como en DAX.
+const REAL = `Madrid generated the highest 2025 revenue.
+
+\`\`\`json
+{
+  "version": "1.0",
+  "type": "stackedColumn",
+  "title": "Revenue by region and product",
+  "x": "Región Región",
+  "y": "Ingresos",
+  "series": "Producto Producto",
+  "rows": [
+    {"Región Región": "Andalucía", "Producto Producto": "Portátil", "Ingresos": 79487.73999999995},
+    {"Región Región": "Madrid", "Producto Producto": "Portátil", "Ingresos": 138788.80999999997}
+  ],
+  "truncated": false
+}
+\`\`\`
+
+File(s) revenue_region_product_2025.csv were generated as a result of the query.`;
+
+test("una columna con el nombre de su tabla delante cuenta como la columna, sin tocar las cifras", () => {
+  const result = readAnswer(REAL, { simulated: false });
+  assert.equal(result.reason, null);
+  assert.equal(result.chart?.x, "Región");
+  assert.equal(result.chart?.series, "Producto");
+  assert.deepEqual(result.chart?.rows, [
+    { Región: "Andalucía", Producto: "Portátil", Ingresos: 79487.73999999995 },
+    { Región: "Madrid", Producto: "Portátil", Ingresos: 138788.80999999997 },
+  ]);
+});
+
+test("solo se quita el nombre de una tabla del modelo", () => {
+  rejected(read({ x: "Zona Región", rows: [{ "Zona Región": "Madrid", Ingresos: 20 }] }), /contrato/);
+  rejected(read({ x: "Región", rows: [{ "Región Región": "Madrid", Ingresos: 20 }] }), /columnas/);
+});

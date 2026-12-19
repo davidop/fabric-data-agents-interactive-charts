@@ -60,6 +60,12 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 - [x] T33 (RF-04): pasar al inglés las instrucciones del Data Agent → `fabric-src/da_ventas.DataAgent/Files/Config/draft/stage_config.json`
 - [x] T34 (RNF-01): dar rol de colaborador a personas concretas en un entorno → `infra/terraform/main.tf`
 
+## Fase 9 · Gráfico con datos reales
+
+- [x] T35 (RF-06): aceptar columnas con el nombre de su tabla delante, como las devuelve el agente real → `src/mcp-server/src/chart-spec.ts`
+- [x] T36 (RNF-12): crear y borrar con Terraform la aplicación de Entra y el servidor en modo `fabric` → `infra/container-app/main.tf`
+- [ ] T37 (RNF-05): registrar en Copilot la configuración OAuth del agente → `src/m365-agent/m365agents.yml`
+
 ## Verificación contra un tenant real
 
 Están hechas V01 a V03 y V06, y V09 en parte. V06 y V09 usan datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
