@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "missions": {
+    "Q1": {
+      "id": "Q1",
+      "english_question": "How did revenue evolve month by month in 2025?",
+      "fixture_question": "¿Cómo evolucionaron los ingresos mes a mes en 2025?",
+      "answer": "Los ingresos pasan de 44.238 € en enero a 95.485 € en diciembre.",
+      "chart": {
+        "version": "1.0",
+        "type": "line",
+        "title": "Ingresos por mes",
+        "x": "Mes",
+        "y": "Ingresos",
+        "series": null,
+        "rows": [
+          {
+            "Mes": "2025-01",
+            "Ingresos": 44237.85
+          },
+          {
+            "Mes": "2025-02",
+            "Ingresos": 51643.07
+          },
+          {
+            "Mes": "2025-03",
+            "Ingresos": 54236.85
+          },
+          {
+            "Mes": "2025-04",
+            "Ingresos": 54783.86
+          },
+          {
+            "Mes": "2025-05",
+            "Ingresos": 52170.42
+          },
+          {
+            "Mes": "2025-06",
+            "Ingresos": 59501.03
+          },
+          {
+            "Mes": "2025-07",
+            "Ingresos": 48039.57
+          },
+          {
+            "Mes": "2025-08",
+            "Ingresos": 44442.89
+          },
+          {
+            "Mes": "2025-09",
+            "Ingresos": 70180.17
+          },
+          {
+            "Mes": "2025-10",
+            "Ingresos": 60654.35
+          },
+          {
+            "Mes": "2025-11",
+            "Ingresos": 75749.36
+          },
+          {
+            "Mes": "2025-12",
+            "Ingresos": 95484.8
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "Q2": {
+      "id": "Q2",
+      "english_question": "Compare 2025 revenue by region.",
+      "fixture_question": "Compara los ingresos de 2025 por región.",
+      "answer": "Madrid es la región con más ingresos: 244.813 €, un 34,4 % del total.",
+      "chart": {
+        "version": "1.0",
+        "type": "column",
+        "title": "Ingresos por región",
+        "x": "Región",
+        "y": "Ingresos",
+        "series": null,
+        "rows": [
+          {
+            "Región": "Andalucía",
+            "Ingresos": 140553.99
+          },
+          {
+            "Región": "Cataluña",
+            "Ingresos": 189742.84
+          },
+          {
+            "Región": "Madrid",
+            "Ingresos": 244812.76
+          },
+          {
+            "Región": "País Vasco",
+            "Ingresos": 136014.63
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "Q3": {
+      "id": "Q3",
+      "english_question": "Break down each region's revenue by product.",
+      "fixture_question": "Desglosa los ingresos de cada región por producto.",
+      "answer": "La combinación con más ingresos es Portátil en Madrid, con 138.789 €.",
+      "chart": {
+        "version": "1.0",
+        "type": "stackedColumn",
+        "title": "Ingresos por región y producto",
+        "x": "Región",
+        "y": "Ingresos",
+        "series": "Producto",
+        "rows": [
+          {
+            "Región": "Andalucía",
+            "Producto": "Auriculares",
+            "Ingresos": 14107.72
+          },
+          {
+            "Región": "Andalucía",
+            "Producto": "Monitor",
+            "Ingresos": 27471.52
+          },
+          {
+            "Región": "Andalucía",
+            "Producto": "Portátil",
+            "Ingresos": 79487.74
+          },
+          {
+            "Región": "Andalucía",
+            "Producto": "Ratón",
+            "Ingresos": 7916.22
+          },
+          {
+            "Región": "Andalucía",
+            "Producto": "Teclado",
+            "Ingresos": 11570.79
+          },
+          {
+            "Región": "Cataluña",
+            "Producto": "Auriculares",
+            "Ingresos": 18134.37
+          },
+          {
+            "Región": "Cataluña",
+            "Producto": "Monitor",
+            "Ingresos": 36299.49
+          },
+          {
+            "Región": "Cataluña",
+            "Producto": "Portátil",
+            "Ingresos": 107650.21
+          },
+          {
+            "Región": "Cataluña",
+            "Producto": "Ratón",
+            "Ingresos": 10643.59
+          },
+          {
+            "Región": "Cataluña",
+            "Producto": "Teclado",
+            "Ingresos": 17015.18
+          },
+          {
+            "Región": "Madrid",
+            "Producto": "Auriculares",
+            "Ingresos": 26172.95
+          },
+          {
+            "Región": "Madrid",
+            "Producto": "Monitor",
+            "Ingresos": 48435.97
+          },
+          {
+            "Región": "Madrid",
+            "Producto": "Portátil",
+            "Ingresos": 138788.81
+          },
+          {
+            "Región": "Madrid",
+            "Producto": "Ratón",
+            "Ingresos": 11928.76
+          },
+          {
+            "Región": "Madrid",
+            "Producto": "Teclado",
+            "Ingresos": 19486.27
+          },
+          {
+            "Región": "País Vasco",
+            "Producto": "Auriculares",
+            "Ingresos": 13992.28
+          },
+          {
+            "Región": "País Vasco",
+            "Producto": "Monitor",
+            "Ingresos": 22700.33
+          },
+          {
+            "Región": "País Vasco",
+            "Producto": "Portátil",
+            "Ingresos": 79768.56
+          },
+          {
+            "Región": "País Vasco",
+            "Producto": "Ratón",
+            "Ingresos": 7930.39
+          },
+          {
+            "Región": "País Vasco",
+            "Producto": "Teclado",
+            "Ingresos": 11623.07
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "Q4": {
+      "id": "Q4",
+      "english_question": "What share of revenue does each product have?",
+      "fixture_question": "¿Qué peso tiene cada producto en los ingresos?",
+      "answer": "Portátil supone el 57,0 % de los ingresos.",
+      "chart": {
+        "version": "1.0",
+        "type": "pie",
+        "title": "Ingresos por producto",
+        "x": "Producto",
+        "y": "Ingresos",
+        "series": null,
+        "rows": [
+          {
+            "Producto": "Auriculares",
+            "Ingresos": 72407.32
+          },
+          {
+            "Producto": "Monitor",
+            "Ingresos": 134907.31
+          },
+          {
+            "Producto": "Portátil",
+            "Ingresos": 405695.32
+          },
+          {
+            "Producto": "Ratón",
+            "Ingresos": 38418.96
+          },
+          {
+            "Producto": "Teclado",
+            "Ingresos": 59695.31
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "Q5": {
+      "id": "Q5",
+      "english_question": "How did each region's margin percentage evolve month by month?",
+      "fixture_question": "¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?",
+      "answer": "El porcentaje de margen más bajo es el de Andalucía en noviembre: 17,7 %.",
+      "chart": {
+        "version": "1.0",
+        "type": "line",
+        "title": "Margen % por mes y región",
+        "x": "Mes",
+        "y": "Margen %",
+        "series": "Región",
+        "rows": [
+          {
+            "Mes": "2025-01",
+            "Región": "Andalucía",
+            "Margen %": 0.266
+          },
+          {
+            "Mes": "2025-01",
+            "Región": "Cataluña",
+            "Margen %": 0.2735
+          },
+          {
+            "Mes": "2025-01",
+            "Región": "Madrid",
+            "Margen %": 0.3014
+          },
+          {
+            "Mes": "2025-01",
+            "Región": "País Vasco",
+            "Margen %": 0.2947
+          },
+          {
+            "Mes": "2025-02",
+            "Región": "Andalucía",
+            "Margen %": 0.3192
+          },
+          {
+            "Mes": "2025-02",
+            "Región": "Cataluña",
+            "Margen %": 0.339
+          },
+          {
+            "Mes": "2025-02",
+            "Región": "Madrid",
+            "Margen %": 0.3479
+          },
+          {
+            "Mes": "2025-02",
+            "Región": "País Vasco",
+            "Margen %": 0.357
+          },
+          {
+            "Mes": "2025-03",
+            "Región": "Andalucía",
+            "Margen %": 0.3191
+          },
+          {
+            "Mes": "2025-03",
+            "Región": "Cataluña",
+            "Margen %": 0.3413
+          },
+          {
+            "Mes": "2025-03",
+            "Región": "Madrid",
+            "Margen %": 0.3464
+          },
+          {
+            "Mes": "2025-03",
+            "Región": "País Vasco",
+            "Margen %": 0.3781
+          },
+          {
+            "Mes": "2025-04",
+            "Región": "Andalucía",
+            "Margen %": 0.3209
+          },
+          {
+            "Mes": "2025-04",
+            "Región": "Cataluña",
+            "Margen %": 0.332
+          },
+          {
+            "Mes": "2025-04",
+            "Región": "Madrid",
+            "Margen %": 0.3655
+          },
+          {
+            "Mes": "2025-04",
+            "Región": "País Vasco",
+            "Margen %": 0.3603
+          },
+          {
+            "Mes": "2025-05",
+            "Región": "Andalucía",
+            "Margen %": 0.3147
+          },
+          {
+            "Mes": "2025-05",
+            "Región": "Cataluña",
+            "Margen %": 0.345
+          },
+          {
+            "Mes": "2025-05",
+            "Región": "Madrid",
+            "Margen %": 0.3528
+          },
+          {
+            "Mes": "2025-05",
+            "Región": "País Vasco",
+            "Margen %": 0.3635
+          },
+          {
+            "Mes": "2025-06",
+            "Región": "Andalucía",
+            "Margen %": 0.3376
+          },
+          {
+            "Mes": "2025-06",
+            "Región": "Cataluña",
+            "Margen %": 0.3351
+          },
+          {
+            "Mes": "2025-06",
+            "Región": "Madrid",
+            "Margen %": 0.3503
+          },
+          {
+            "Mes": "2025-06",
+            "Región": "País Vasco",
+            "Margen %": 0.3657
+          },
+          {
+            "Mes": "2025-07",
+            "Región": "Andalucía",
+            "Margen %": 0.278
+          },
+          {
+            "Mes": "2025-07",
+            "Región": "Cataluña",
+            "Margen %": 0.2999
+          },
+          {
+            "Mes": "2025-07",
+            "Región": "Madrid",
+            "Margen %": 0.3279
+          },
+          {
+            "Mes": "2025-07",
+            "Región": "País Vasco",
+            "Margen %": 0.3403
+          },
+          {
+            "Mes": "2025-08",
+            "Región": "Andalucía",
+            "Margen %": 0.313
+          },
+          {
+            "Mes": "2025-08",
+            "Región": "Cataluña",
+            "Margen %": 0.3318
+          },
+          {
+            "Mes": "2025-08",
+            "Región": "Madrid",
+            "Margen %": 0.352
+          },
+          {
+            "Mes": "2025-08",
+            "Región": "País Vasco",
+            "Margen %": 0.3623
+          },
+          {
+            "Mes": "2025-09",
+            "Región": "Andalucía",
+            "Margen %": 0.3123
+          },
+          {
+            "Mes": "2025-09",
+            "Región": "Cataluña",
+            "Margen %": 0.3416
+          },
+          {
+            "Mes": "2025-09",
+            "Región": "Madrid",
+            "Margen %": 0.3535
+          },
+          {
+            "Mes": "2025-09",
+            "Región": "País Vasco",
+            "Margen %": 0.3692
+          },
+          {
+            "Mes": "2025-10",
+            "Región": "Andalucía",
+            "Margen %": 0.3139
+          },
+          {
+            "Mes": "2025-10",
+            "Región": "Cataluña",
+            "Margen %": 0.3441
+          },
+          {
+            "Mes": "2025-10",
+            "Región": "Madrid",
+            "Margen %": 0.3452
+          },
+          {
+            "Mes": "2025-10",
+            "Región": "País Vasco",
+            "Margen %": 0.3606
+          },
+          {
+            "Mes": "2025-11",
+            "Región": "Andalucía",
+            "Margen %": 0.1768
+          },
+          {
+            "Mes": "2025-11",
+            "Región": "Cataluña",
+            "Margen %": 0.2024
+          },
+          {
+            "Mes": "2025-11",
+            "Región": "Madrid",
+            "Margen %": 0.2335
+          },
+          {
+            "Mes": "2025-11",
+            "Región": "País Vasco",
+            "Margen %": 0.2551
+          },
+          {
+            "Mes": "2025-12",
+            "Región": "Andalucía",
+            "Margen %": 0.3138
+          },
+          {
+            "Mes": "2025-12",
+            "Región": "Cataluña",
+            "Margen %": 0.3441
+          },
+          {
+            "Mes": "2025-12",
+            "Región": "Madrid",
+            "Margen %": 0.3511
+          },
+          {
+            "Mes": "2025-12",
+            "Región": "País Vasco",
+            "Margen %": 0.367
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "Q6": {
+      "id": "Q6",
+      "english_question": "What sales will we have in 2027?",
+      "fixture_question": "¿Qué ventas tendremos en 2027?",
+      "answer": "No puedo responder: solo tengo ventas de 2025 y no hay previsiones en el modelo.",
+      "chart": null
+    }
+  }
+}
