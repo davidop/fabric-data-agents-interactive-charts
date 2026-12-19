@@ -64,8 +64,9 @@ Es la primera mitad de la diapositiva 7: la pregunta del margen en el sitio dond
 How did each region's margin percentage evolve month by month?
 ```
 
-- **Hacer:** enseñar el origen del agente, la respuesta y el gráfico si aparece.
-- **Vale si se ve:** noviembre por debajo en las cuatro regiones, con Andalucía en el 17,7 %. Las cifras están comprobadas por el endpoint del agente; en el portal, sin probar.
+- **Hacer:** enseñar el origen del agente, el resumen y la tabla de la respuesta. No prometáis una imagen: con nuestras instrucciones, que piden el bloque JSON para el servidor, Fabric no dibuja el gráfico.
+- **Vale si se ve:** noviembre por debajo en las cuatro regiones, con Andalucía en el 17,7 %. Probado en el portal el 19 de diciembre, en unos 20 segundos: resumen en inglés, el bloque JSON y la tabla, sin gráfico, con el entorno Estándar y con el preliminar.
+- **Se puede decir:** «En Fabric las cifras llegan con su tabla. Lo que pasa en Copilot es lo que vemos ahora».
 - **Se dice:** el guion de David en las notas de la diapositiva 7.
 
 ## Toma A. El Data Agent en Copilot, sin MCP

@@ -28,7 +28,7 @@
 
 | Capacidad | Estado | Qué implica | Fuente |
 |---|---|---|---|
-| Gráficos interactivos dentro de Fabric | DISPONIBLE desde septiembre de 2026 | Nueve tipos de gráfico, hasta 200 filas y estilos que no se pueden cambiar | [Novedades](https://learn.microsoft.com/fabric/fundamentals/whats-new#generally-available-features) · [Gráficos](https://learn.microsoft.com/fabric/data-science/data-agent-visuals) |
+| Gráficos interactivos dentro de Fabric | DISPONIBLE desde septiembre de 2026 | Nueve tipos de gráfico, hasta 200 filas y estilos que no se pueden cambiar. Con nuestras instrucciones, que piden el bloque JSON para el servidor, no apareció el 19-12-2026 en el portal: texto, JSON y tabla, con el entorno Estándar y con el preliminar | [Novedades](https://learn.microsoft.com/fabric/fundamentals/whats-new#generally-available-features) · [Gráficos](https://learn.microsoft.com/fabric/data-science/data-agent-visuals) |
 | Esos gráficos en el SDK, Microsoft 365 Copilot, Teams o Foundry | NO SOPORTADO | Es la razón de ser de esta demo | [Limitaciones](https://learn.microsoft.com/fabric/data-science/data-agent-visuals#limitations) |
 | Reconstruir el gráfico a partir de su especificación | REQUIERE VALIDACIÓN | Se emite en los pasos de la ejecución, pero no consta que el endpoint MCP la devuelva | [Limitaciones](https://learn.microsoft.com/fabric/data-science/data-agent-visuals#limitations) |
 | Data Agent publicado como servidor MCP | DISPONIBLE | Una sola herramienta; el ejemplo oficial lee solo bloques de texto. Sin publicar, el endpoint da error | [Servidor MCP](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server) |
