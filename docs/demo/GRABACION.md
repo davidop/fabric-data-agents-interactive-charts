@@ -58,7 +58,7 @@ Se graba primero lo que depende de otros servicios.
 
 **3:30 · David · Copilot a pantalla completa, con el agente `da_ventas`**
 
-Es el Data Agent de Fabric publicado directamente en Copilot, sin nuestro servidor. Lo que se ve aquí es el problema que resuelve la toma A2.
+Es el Data Agent de Fabric publicado directamente en Copilot, sin nuestro servidor. A veces Copilot dibuja su propio gráfico y a veces no: grabad lo que salga. Lo que se ve aquí es el problema que resuelve la toma A2.
 
 Reglas:
 
@@ -78,9 +78,15 @@ How did revenue evolve month by month in 2025?
 ```
 
 - **Hacer:** desplazar la respuesta hasta el final.
-- **Vale si se ve:** texto y una tabla, sin gráfico, con 44,237.85 en enero y 95,484.80 en diciembre. Así respondió el 19 de diciembre de 2026, en 42 segundos.
+- **Vale si se ve:** 44,238 en enero y 95,485 en diciembre. El 19 de diciembre de 2026, por la mañana, llegaron texto y una tabla, en 42 segundos. Por la tarde, la misma pregunta trajo además un gráfico de barras sin ejes, en 47 segundos.
 
-> "Las cifras son correctas: las ha calculado el Data Agent sobre el modelo semántico. Pero para ver la tendencia tengo que leer doce números. En Fabric esto sería un gráfico; en Copilot llega como texto."
+Si sale el gráfico, pasad el ratón por diciembre y decid:
+
+> "Las cifras las ha calculado el Data Agent. Pero este gráfico no es suyo: lo ha improvisado Copilot a partir del texto, sin ejes, y no siempre sale. Las cifras que dibuja las ha escrito el modelo, y nadie las comprueba."
+
+Si solo llega texto:
+
+> "Las cifras son correctas: las ha calculado el Data Agent sobre el modelo semántico. Pero para ver la tendencia tengo que leer doce números. En Fabric esto sería un gráfico; aquí, a veces Copilot improvisa uno y a veces no."
 
 ### Pregunta 6 · 1:30
 
@@ -191,7 +197,7 @@ Pausa.
 | Diapositiva | Tiempo | Se dice |
 |---|---|---|
 | 4. Preguntar | 0:15 | "El Data Agent ya sabe dibujar. El problema es dónde." |
-| 5. Dos respuestas | 1:45 | "En Fabric la misma pregunta trae un gráfico. En Copilot, solo el texto. Es una recreación, no una captura, pero la limitación está en la documentación de Microsoft." |
+| 5. Dos respuestas | 1:45 | "En Fabric la misma pregunta trae el gráfico del agente. En Copilot, el gráfico del agente no llega: como mucho, Copilot improvisa uno con cifras que escribe el modelo. Es una recreación, no una captura, pero la limitación está en la documentación de Microsoft." |
 | 6. Modelo semántico | 2:00 | "Los dos porcentajes salen de las mismas ventas. Los dos parecen razonables y solo uno es correcto. Un gráfico bonito con el número equivocado convence igual. Por eso se empieza por el modelo." |
 | 7. Matriz | 2:30 | "Esta es la diapositiva para parar el vídeo." Explicad las filas una a una y terminad con Fabric IQ. |
 
