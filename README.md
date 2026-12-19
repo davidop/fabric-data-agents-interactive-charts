@@ -105,6 +105,15 @@ Guion, grabación y plan alternativo
 Especificación, seguridad y decisiones
 </td>
 </tr>
+<tr>
+<td colspan="4" align="center">
+<strong>🎅🏻 Santa's Data Lab</strong><br/>
+Conviértete en el analista de datos de Papá Noel y explora seis misiones empresariales mediante visualizaciones interactivas, datos sintéticos y respuestas preparadas, sin necesidad de activar Fabric.<br/>
+<a href="slides/santas-data-lab.html">Código fuente de la experiencia</a> ·
+<a href="docs/review/erika-session-materials/">Materiales de revisión de la sesión</a><br/>
+<small>La experiencia está pendiente de integración y despliegue en GitHub Pages; no se presenta aquí como publicada. Ejecución local: <code>python3 -m http.server 8000 --directory slides</code> y abre <code>http://127.0.0.1:8000/santas-data-lab.html</code>. No consulta un agente real.</small>
+</td>
+</tr>
 </table>
 
 <a id="pruebalo-sin-fabric"></a>

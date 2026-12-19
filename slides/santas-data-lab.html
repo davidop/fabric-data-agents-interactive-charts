@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Santa's Data Lab, una experiencia educativa con datos sintéticos y respuestas preparadas.">
+  <title>Santa's Data Lab | Fabric Christmas Presents 2026</title>
+  <link rel="stylesheet" href="santas-data-lab.css">
+</head>
+<body>
+  <div class="mode-banner" role="status">
+    <strong>Modo demostración local</strong>
+    <span>Datos sintéticos · Respuestas preparadas · Sin conexión a Fabric</span>
+  </div>
+
+  <header class="welcome">
+    <div class="welcome-copy">
+      <p class="eyebrow">Fabric Christmas Presents 2026 · Laboratorio educativo</p>
+      <h1>Santa's Data Lab</h1>
+      <p class="subtitle">Conviértete en el analista de datos de Papá Noel.</p>
+      <div class="welcome-layout">
+        <article class="santa-message">
+          <span class="santa-stamp" aria-hidden="true">🎅🏻</span>
+          <p><strong>¡Ho, ho, ho! Necesito tu ayuda.</strong> Tengo todos los datos de ventas de 2025, pero convertirlos en buenas decisiones es otra historia. Érika y David te acompañarán en seis misiones para descubrir qué esconden los datos y cómo la inteligencia artificial puede ayudarte a interpretarlos.</p>
+        </article>
+        <div class="guides" aria-label="Guías de la experiencia">
+          <figure>
+            <img src="assets/erika-cepeda.webp" alt="Retrato de Érika Cepeda">
+            <figcaption><strong>Érika Cepeda</strong><span>Retos empresariales e interpretación</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/david-oliva.webp" alt="Retrato de David Oliva">
+            <figcaption><strong>David Oliva</strong><span>Datos, componentes y arquitectura</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="progress" aria-label="Progreso de misiones">
+        <span id="progress-text">0 de 6 misiones exploradas</span>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav id="mission-list" class="mission-list" aria-label="Misiones"></nav>
+    <section id="mission-detail" class="mission-detail" aria-live="polite"></section>
+  </main>
+
+  <noscript>Santa's Data Lab necesita JavaScript para mostrar las misiones y gráficos.</noscript>
+  <script src="data.js"></script>
+  <script src="santas-data-lab.js"></script>
+</body>
+</html>
