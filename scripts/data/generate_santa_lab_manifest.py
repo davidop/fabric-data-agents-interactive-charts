@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURES = ROOT / "src" / "mcp-server" / "fixtures"
+FIXTURES = ROOT / "src" / "widget" / "test" / "answers"
 OUTPUT = ROOT / "slides" / "santas-data-lab.json"
 
 ENGLISH_QUESTIONS = {

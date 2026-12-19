@@ -188,7 +188,7 @@
         <p>Los datos de <code>slides/data.js</code> son sintéticos y se usan para apoyar las visualizaciones; las respuestas de texto proceden del manifiesto derivado de fixtures.</p>
         <h3>En una implementación conectada a Fabric</h3>
         <p>El recorrido previsto lleva la pregunta a través del servidor MCP, el adaptador de Fabric y el Data Agent hasta el modelo semántico, y devuelve datos y ChartSpec para validar y presentar. Esta página no ejecuta ese recorrido ni acredita una integración verificada por sí sola.</p>
-        <p>Referencias: <code>src/mcp-server/src/adapters/fixture.ts</code>, <code>src/mcp-server/schema/chart-spec.schema.json</code> y <code>fabric-src/</code>.</p>
+        <p>Referencias: <code>src/widget/test/answers/</code>, <code>src/mcp-server/schema/chart-spec.schema.json</code> y <code>fabric-src/</code>.</p>
       </div></details>
       <nav class="mission-nav" aria-label="Navegación entre misiones">
         <button type="button" class="nav-button" data-nav="previous" ${index===0?"disabled":""}>Anterior</button>
