@@ -18,7 +18,7 @@ Un **Fabric Data Agent** responde en lenguaje natural y puede mostrar gráficos 
 
 La pieza que conecta la solución es un servidor MCP propio. Recibe solo la pregunta, puede consultar el Data Agent con la identidad de quien pregunta y entrega a Copilot un gráfico validado con **MCP Apps**.
 
-La demo enseña el mismo Data Agent, `da_ventas`, dos veces en Microsoft 365 Copilot: publicado directamente, responde solo con texto y tablas; a través del servidor MCP, con el gráfico interactivo. Las dos vías usan el agente real sobre una capacidad F2, que se pausa entre usos: con ella pausada, ninguna responde.
+La demo enseña el mismo Data Agent, `da_ventas`, dos veces en Microsoft 365 Copilot: publicado directamente, responde con texto y tablas, y a veces Copilot improvisa un gráfico con cifras que escribe el modelo; a través del servidor MCP, con el gráfico interactivo y los datos comprobados. Las dos vías usan el agente real sobre una capacidad F2, que se pausa entre usos: con ella pausada, ninguna responde.
 
 <table>
 <tr>
@@ -388,7 +388,7 @@ Abre [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat), elige **Gráfic
 
 Cada respuesta tarda entre 20 y 60 segundos.
 
-Para comparar, publica también `da_ventas` en la Agent Store desde el portal de Fabric (**Publish to Agent Store**) y hazle la misma pregunta: responde solo con texto y tablas.
+Para comparar, publica también `da_ventas` en la Agent Store desde el portal de Fabric (**Publish to Agent Store**) y hazle la misma pregunta: responde con texto y tablas, y a veces Copilot improvisa un gráfico por su cuenta.
 
 **5. Compártelo, si hace falta**
 
