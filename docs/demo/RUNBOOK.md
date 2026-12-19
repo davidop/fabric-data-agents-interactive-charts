@@ -9,7 +9,7 @@ La demo compara dos agentes en Microsoft 365 Copilot, con los datos reales del m
 
 | | Qué es | Qué se ve | Estado |
 |---|---|---|---|
-| **`da_ventas`** | El Data Agent publicado directamente desde Fabric | Texto y tablas, sin gráfico | ✅ Probado el 19 de diciembre de 2026 |
+| **`da_ventas`** | El Data Agent publicado directamente desde Fabric | Texto y tablas; a veces Copilot improvisa un gráfico | ✅ Probado el 19 de diciembre de 2026 |
 | **Gráficos de ventas · Fabric** | Nuestro agente: el servidor MCP pregunta al Data Agent con la identidad de quien está en Copilot | El gráfico interactivo | ⏳ Probado con una persona y un intento por pregunta. Faltan [V04 y V05](../../specs/001-graficos-conversacionales/tasks.md#verificación-contra-un-tenant-real) |
 
 A `da_ventas` hay que preguntarle **en inglés**, el único idioma que admite el Data Agent. A Gráficos de ventas · Fabric, en español: el agente le pasa la pregunta en inglés.
@@ -20,7 +20,7 @@ A `da_ventas` hay que preguntarle **en inglés**, el único idioma que admite el
 
 El día antes:
 
-- [ ] Repasar las fuentes de la [matriz de capacidades](../CAPABILITIES.md) (V08) y actualizar la diapositiva "Qué está comprobado".
+- [ ] Repasar las fuentes de la [matriz de capacidades](../CAPABILITIES.md) (V08) y actualizar la diapositiva 17, «¿Hasta dónde llega nuestra prueba?».
 - [ ] Encender la capacidad de Fabric y ensayar el guion entero con los dos agentes, en el equipo de la sesión.
 - [ ] Anotar cuánto tarda cada respuesta.
 
@@ -39,7 +39,7 @@ Los tiempos son una propuesta: ajustadlos en el ensayo. Cada respuesta tarda ent
 
 ### 1. El caso · 1 min
 
-**Enseñar:** la diapositiva "El caso: las ventas de Contoso Retail en 2025".
+**Enseñar:** la diapositiva 3, «Noviembre ha ido regular. ¿A qué región llamo primero?».
 
 > "Las ventas ya están en Fabric. El problema es que para ver una tendencia hay que abrir un informe, y no hay un informe para cada pregunta."
 
@@ -47,7 +47,7 @@ Los tiempos son una propuesta: ajustadlos en el ensayo. Cada respuesta tarda ent
 
 **Con `da_ventas`, preguntar:** How did revenue evolve month by month in 2025?
 
-- **Qué se ve:** texto y una tabla con 44,237.85 en enero y 95,484.80 en diciembre, sin gráfico.
+- **Qué se ve:** texto y una tabla con 44,237.85 en enero y 95,484.80 en diciembre. A veces Copilot improvisa además un gráfico de barras sin ejes: decid que no es del Data Agent y que sus cifras las escribe el modelo.
 - **Decir:** "Las cifras son correctas, pero para ver la tendencia hay que leer doce números."
 
 **Preguntar:** What sales will we have in 2027?
@@ -92,7 +92,7 @@ Los tiempos son una propuesta: ajustadlos en el ensayo. Cada respuesta tarda ent
 |---|---|
 | Un agente no responde | Comprobad que la capacidad está activa y repetid en una conversación nueva |
 | Gráficos de ventas · Fabric pide iniciar sesión | Hacedlo y repetid la pregunta |
-| Copilot, Azure o Fabric siguen sin responder | Decidlo y contadlo con la diapositiva de la arquitectura. La diapositiva ["Las cifras de referencia"](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta) enseña las cifras del CSV, pero no es la respuesta de ningún agente: presentadla así |
+| Copilot, Azure o Fabric siguen sin responder | Decidlo y contadlo con la diapositiva de la arquitectura. La maqueta de la diapositiva 15, [«¿Por qué quiero ver también la tabla?»](https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta), enseña las cifras del CSV, pero no es la respuesta de ningún agente: presentadla como maqueta |
 | La red | La presentación abierta en local funciona sin ella. La demo, no |
 
 No dediquéis más de un minuto a arreglar nada en directo.
@@ -105,7 +105,7 @@ No dediquéis más de un minuto a arreglar nada en directo.
 | ¿Por qué no usar el gráfico del Data Agent? | Porque solo se ve dentro de Fabric |
 | ¿Y Fabric IQ? | Responde en Copilot sobre modelos de Power BI sin programar un servidor. Si basta con eso, es lo primero que hay que probar. Esta demo es para decidir cómo es el gráfico y comprobar los datos: [matriz de capacidades](../CAPABILITIES.md#fabric-iq-la-alternativa-sin-servidor-propio) |
 | ¿Y Copilot Studio? | Muestra MCP Apps en Microsoft Copilot, pero no en Teams ni en el chat web |
-| ¿Cada persona ve solo sus datos? | El servidor pregunta con su identidad, pero el filtro lo pone Fabric y hay que configurarlo: [seguridad](../SECURITY.md) |
+| ¿Cada persona ve solo sus datos? | El servidor pregunta con su identidad, pero el filtro lo pone Fabric y hay que configurarlo. Aún no lo hemos probado (V05): David y Érika pueden editar el workspace, así que la seguridad por filas no se les aplica. Hace falta una cuenta de lectura con un rol de región: [seguridad](../SECURITY.md) |
 | ¿Puede inventarse un gráfico? | Si los datos no cumplen el contrato, no lo dibuja. Una cifra errónea con el formato correcto sí pasaría, por eso importan el modelo semántico y las preguntas con respuesta conocida |
 | ¿Cuánto cuesta? | Hace falta una capacidad de Fabric F2 o superior, de pago, y licencia de Copilot |
 

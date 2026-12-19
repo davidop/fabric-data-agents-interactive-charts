@@ -6,7 +6,7 @@
 <title>De los datos a la acción: gráficos interactivos con Microsoft Fabric Data Agents y Copilot</title>
 <meta name="description" content="Presentación de David Oliva y Érika Cepeda en Fabric Christmas Presents 2026: cómo llevar un gráfico interactivo desde un Fabric Data Agent hasta Microsoft 365 Copilot con MCP Apps.">
 <meta property="og:title" content="De los datos a la acción: gráficos interactivos con Microsoft Fabric Data Agents y Copilot">
-<meta property="og:description" content="Pregunta en Copilot y explora la respuesta. Fabric Christmas Presents 2026.">
+<meta property="og:description" content="«Noviembre ha ido regular. ¿A qué región llamo primero?». Fabric Christmas Presents 2026.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://davidop.github.io/fabric-data-agents-interactive-charts/">
 <meta property="og:image" content="https://raw.githubusercontent.com/davidop/fabric-data-agents-interactive-charts/main/assets/banners/social-preview.png">
@@ -19,351 +19,468 @@
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
-<nav id="garland" aria-label="Diapositivas"></nav>
 <div class="reveal"><div class="slides">
 
 <!-- 1 -->
-<section id="portada" class="hero dark" data-background-color="#0b3b29">
-<div><div class="event"><img src="assets/fuge.webp" alt="Fabric User Group ESP"><span>Fabric Christmas Presents 2026<br>Fabric User Group ESP</span></div>
-<h1>De los datos<br>a la acción</h1>
-<p class="sub">Gráficos interactivos con Microsoft Fabric Data Agents y Copilot</p>
-<p class="who">David Oliva y Érika Cepeda</p>
-<p class="hint">Avanza con <kbd>→</kbd> o deslizando. <kbd>O</kbd> muestra todas las diapositivas.</p></div>
-<svg class="gift" viewBox="0 0 600 600" role="img" aria-label="De un regalo sale un gráfico de columnas con los ingresos de cada mes">
-<defs><linearGradient id="r" x2="1" y2="1"><stop stop-color="#e5242c"/><stop offset="1" stop-color="#b3141b"/></linearGradient><clipPath id="above"><rect x="-100" y="-200" width="800" height="640"/></clipPath></defs>
-<path d="M112 404H468V444H112Z" fill="#7d0c12"/>
-<g clip-path="url(#above)"><g class="sheet"><path d="M142 60H394L438 104V480H142Z" fill="#fff"/><path d="M394 60L438 104H394Z" fill="#b9cdc2"/><text x="168" y="104" fill="#0e5a3e" style="font-family:Gabarito;font-size:24px">Ingresos por mes</text><path d="M168 120H412" stroke="#dcebe3" stroke-width="2"/><rect class="b" style="--n:0" x="168.0" y="259.1" width="14.8" height="102.9" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:1" x="188.8" y="241.9" width="14.8" height="120.1" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:2" x="209.7" y="235.9" width="14.8" height="126.1" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:3" x="230.5" y="234.6" width="14.8" height="127.4" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:4" x="251.3" y="240.7" width="14.8" height="121.3" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:5" x="272.2" y="223.7" width="14.8" height="138.3" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:6" x="293.0" y="250.3" width="14.8" height="111.7" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:7" x="313.8" y="258.7" width="14.8" height="103.3" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:8" x="334.7" y="198.8" width="14.8" height="163.2" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:9" x="355.5" y="221.0" width="14.8" height="141.0" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:10" x="376.3" y="185.9" width="14.8" height="176.1" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:11" x="397.2" y="140.0" width="14.8" height="222.0" rx="2" fill="#d91c24"/><path d="M168 363H412" stroke="#8fa89b" stroke-width="2"/></g></g>
-<path d="M112 438H468V584Q468 596 456 596H124Q112 596 112 584Z" fill="#c9171f"/><rect x="264" y="438" width="52" height="158" fill="#f4c430"/>
-<g class="lid"><rect x="92" y="384" width="396" height="50" rx="8" fill="#e5242c"/><rect x="264" y="384" width="52" height="50" fill="#f4c430"/>
-<g fill="#f4c430" stroke="#b98a0c" stroke-width="2"><path d="M290 384Q216 318 202 358Q196 396 290 384Z"/><path d="M290 384Q364 318 378 358Q384 396 290 384Z"/><circle cx="290" cy="380" r="15"/></g></g></svg>
+<section id="portada" class="dark cover" data-background-color="#0b3b29">
+<svg class="lights" viewBox="0 0 1280 52" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q160 34 320 10T640 10T960 10T1280 8" fill="none" stroke="#5a7367" stroke-width="2"/>
+<g><circle cx="40" cy="16" r="6" fill="#f4c430"/><circle cx="120" cy="26" r="6" fill="#fff"/><circle cx="200" cy="24" r="6" fill="#d91c24"/><circle cx="280" cy="14" r="6" fill="#2e8b64"/><circle cx="360" cy="14" r="6" fill="#f4c430"/><circle cx="440" cy="24" r="6" fill="#fff"/><circle cx="520" cy="24" r="6" fill="#d91c24"/><circle cx="600" cy="14" r="6" fill="#2e8b64"/><circle cx="680" cy="14" r="6" fill="#f4c430"/><circle cx="760" cy="24" r="6" fill="#fff"/><circle cx="840" cy="24" r="6" fill="#d91c24"/><circle cx="920" cy="14" r="6" fill="#2e8b64"/><circle cx="1000" cy="14" r="6" fill="#f4c430"/><circle cx="1080" cy="24" r="6" fill="#fff"/><circle cx="1160" cy="24" r="6" fill="#d91c24"/><circle cx="1240" cy="14" r="6" fill="#2e8b64"/></g></svg>
+<div class="brand"><img src="assets/fuge.webp" alt="Logotipo de Fabric User Group ESP"><span>Fabric<br>User Group<br>ESP</span></div>
+<p class="event">FABRIC CHRISTMAS<br><span>PRESENTS <em>2026</em></span></p>
+<h1>De los datos a la acción:<br>gráficos interactivos con Microsoft<br>Fabric Data Agents y Copilot</h1>
+<p class="who">David Oliva · Érika Cepeda</p>
+<div class="ribbon"><i></i><i></i><i></i></div>
+<p class="tag"><b>#FUGE</b> · ¡Que empiecen los regalos!</p>
+<svg class="gifts" viewBox="0 0 170 120" aria-hidden="true"><rect x="10" y="44" width="80" height="70" fill="#d91c24"/><rect x="44" y="44" width="12" height="70" fill="#f4c430"/><rect x="4" y="34" width="92" height="16" fill="#e5242c"/><rect x="44" y="34" width="12" height="16" fill="#f4c430"/><rect x="100" y="70" width="60" height="44" fill="#f4c430"/><rect x="124" y="70" width="10" height="44" fill="#d91c24"/><rect x="40" y="2" width="44" height="32" fill="#2e8b64"/><rect x="58" y="2" width="8" height="32" fill="#fff"/></svg>
+<img class="santas" src="assets/santas.webp" alt="Ilustración de David, Érika y un compañero vestidos de Papá Noel con regalos">
+<p class="bubble">¡Ho, ho, ho!</p>
+<div class="burst"><svg viewBox="0 0 150 150" aria-hidden="true"><polygon fill="#f4c430" points="75,0 88,28 118,14 112,46 146,48 122,72 146,98 112,102 118,134 88,120 75,150 62,120 32,134 38,102 4,98 28,72 4,48 38,46 32,14 62,28"/></svg>¡Regalos<br>de Fabric!</div>
+<div class="hill"></div>
 <aside class="notes">
-<p>Bienvenida. La sesión parte de una situación habitual: alguien pregunta por las ventas en Copilot y recibe un párrafo, cuando lo que necesitaba era ver la tendencia.</p>
-<p>Al terminar sabréis qué gráficos se pueden ver hoy en cada sitio y cómo llevar uno interactivo hasta Microsoft 365 Copilot.</p>
+<p><b>01 · Érika y David · 00:00 a 01:00</b></p>
+<p><b>Guion</b></p>
+<p>Érika · David, ¿tú te acuerdas de cuando te pedí un gráfico para Navidad?</p>
+<p>David · Sí. Lo tienes en Fabric.</p>
+<p>Érika · Ya. Precioso. Ahora abre Copilot.</p>
+<p>David · ¿Qué pasa?</p>
+<p>Érika · Que yo trabajo aquí. ¿Dónde está mi gráfico?</p>
+<p><b>En pantalla</b></p>
+<p>Dejad un segundo de silencio después de «abre Copilot». Presentad el reto. Queremos preguntar al agente de Fabric desde Copilot y explorar allí la respuesta. Es una escena de apertura para la charla.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py</a></p>
 </aside>
 </section>
 
 <!-- 2 -->
 <section id="quienes">
-<h2>Quiénes somos</h2>
-<div class="people"><figure><span><img src="assets/david-oliva.webp" alt="Retrato de David Oliva"></span>David Oliva</figure>
-<figure><span><img src="assets/erika-cepeda.webp" alt="Retrato de Érika Cepeda"></span>Érika Cepeda</figure></div>
-<p class="repo">Todo el código: <a href="https://github.com/davidop/fabric-data-agents-interactive-charts"><b>github.com/davidop/fabric-data-agents-interactive-charts</b></a></p>
+<h2>¿Quién ha pedido un gráfico por Navidad?</h2>
+<div class="people"><figure><img src="assets/david-oliva.webp" alt="Retrato de David Oliva"><b>David Oliva</b><small>Fabric y el modelo semántico</small></figure>
+<figure><img src="assets/erika-cepeda.webp" alt="Retrato de Érika Cepeda"><b>Érika Cepeda</b><small>Copilot y la experiencia en el chat</small></figure></div>
+<p class="repo">Todo el código: <a href="https://github.com/davidop/fabric-data-agents-interactive-charts">github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 <aside class="notes">
-<p>Presentación breve de cada persona.</p>
-<p>El repositorio es público y los datos de ventas son sintéticos.</p>
+<p><b>02 · Ambos · 01:00 a 02:00</b></p>
+<p><b>Guion</b></p>
+<p>Érika · Soy Érika Cepeda, MVP de Microsoft 365 Copilot. Y sí, soy esa persona que te pide un gráfico y en cuanto se lo das te pide también los datos. En un rato vais a entender por qué.</p>
+<p>David · Soy David Oliva. Hoy me toca enseñaros de dónde salen esas cifras y qué hemos construido para llevarlas a Copilot.</p>
+<p><b>En pantalla</b></p>
+<p>Presentad el repositorio. Avisad de que la demo consulta el Data Agent real de Fabric, con los datos ficticios de Contoso.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
 <!-- 3 -->
-<section id="agenda">
-<h2>Agenda</h2>
-<div class="agenda">
-<div><svg style="--i:0" viewBox="0 0 84 210" aria-hidden="true"><path d="M42 0V92" stroke="#7d9a8c" stroke-width="2"/><rect x="31" y="90" width="22" height="20" rx="3" fill="#5a7367"/><path d="M42 106C70 112 78 140 70 164C64 184 52 200 42 206C32 200 20 184 14 164C6 140 14 112 42 106Z" fill="#d91c24"/><path d="M28 128Q22 140 26 156" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><h3>Preguntar</h3><p class="soft">Qué responde un Data Agent y dónde se ve su gráfico</p></div>
-<div><svg style="--i:1" viewBox="0 0 84 210" aria-hidden="true"><path d="M42 0V92" stroke="#7d9a8c" stroke-width="2"/><rect x="31" y="90" width="22" height="20" rx="3" fill="#5a7367"/><path d="M42 106C70 112 78 140 70 164C64 184 52 200 42 206C32 200 20 184 14 164C6 140 14 112 42 106Z" fill="#0e5a3e"/><path d="M28 128Q22 140 26 156" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><h3>Conectar</h3><p class="soft">MCP Apps: de una respuesta en texto a un gráfico interactivo</p></div>
-<div><svg style="--i:2" viewBox="0 0 84 210" aria-hidden="true"><path d="M42 0V92" stroke="#7d9a8c" stroke-width="2"/><rect x="31" y="90" width="22" height="20" rx="3" fill="#5a7367"/><path d="M42 106C70 112 78 140 70 164C64 184 52 200 42 206C32 200 20 184 14 164C6 140 14 112 42 106Z" fill="#f4c430"/><path d="M28 128Q22 140 26 156" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><h3>Demo</h3><p class="soft">Seis preguntas sobre las ventas de Contoso Retail</p></div>
-<div><svg style="--i:3" viewBox="0 0 84 210" aria-hidden="true"><path d="M42 0V92" stroke="#7d9a8c" stroke-width="2"/><rect x="31" y="90" width="22" height="20" rx="3" fill="#5a7367"/><path d="M42 106C70 112 78 140 70 164C64 184 52 200 42 206C32 200 20 184 14 164C6 140 14 112 42 106Z" fill="#132a20"/><path d="M28 128Q22 140 26 156" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/></svg><h3>Decidir</h3><p class="soft">Seguridad, límites y qué probar antes de prometerlo</p></div>
-</div>
+<section id="contoso" class="quote">
+<p class="kicker">Contoso Retail<i>/</i>Campaña de Navidad</p>
+<h2>«Noviembre ha ido regular.<br>¿A qué región llamo primero?»</h2>
+<p>¿A la que tiene menos margen o a la que más ha perdido?</p>
 <aside class="notes">
-<p>Cuatro bloques: el problema, la arquitectura, la demo y lo que hay que decidir antes de llevarlo a una organización.</p>
+<p><b>03 · Érika · 02:00 a 03:00</b></p>
+<p><b>Guion</b></p>
+<p>Érika · Imaginad que lleváis las ventas de Contoso. Estamos preparando la campaña de Navidad y os llega este mensaje. «Noviembre ha ido regular. ¿A qué región llamo primero?».</p>
+<p>Yo he pensado en dos formas de contestar. Y os adelanto que acabaría llamando a dos sitios distintos. David, vamos a preguntarle a Fabric.</p>
+<p><b>En pantalla</b></p>
+<p>Deja que se lea la pregunta. Explica que Contoso es ficticia y que seguiremos una misma consulta desde el modelo hasta la tabla de Copilot.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals">https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals</a></p>
+<p><a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps">https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps</a></p>
 </aside>
 </section>
 
 <!-- 4 -->
-<section id="preguntar" class="block" data-background-color="#c9151d" style="color:#fff">
-<h2>Preguntar</h2>
-<p>El agente ya sabe dibujar. El problema es dónde.</p>
+<section id="margen" class="section">
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="lead"><p class="kicker">01<i>/</i>Fabric Data Agent</p><h2>Empecemos por<br>el margen</h2><p>¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</p></div>
+<img class="art" src="assets/david-fabric.webp" alt="David Oliva presenta los datos de Contoso">
 <aside class="notes">
-<p>Paso al primer bloque: qué hace hoy un Data Agent y qué se pierde fuera de Fabric.</p>
+<p><b>04 · David · 03:00 a 04:00</b></p>
+<p><b>Guion</b></p>
+<p>¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</p>
+<p>Para responder necesito saber qué significa margen en Contoso, qué fechas hay en el modelo y qué regiones puede consultar la persona que pregunta.</p>
+<p><b>En pantalla</b></p>
+<p>Lee la pregunta sin añadir filtros. El conjunto solo contiene 2025. En una comparación real, fijad el mismo año en ambos recorridos.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py</a></p>
 </aside>
 </section>
 
 <!-- 5 -->
-<section id="dos-respuestas" data-steps="2">
-<h2>La misma pregunta, dos respuestas</h2>
-<div class="chats"><div class="chat " data-at="0"><p class="where">En Microsoft Fabric</p><p class="ask">¿Cómo evolucionaron los ingresos en 2025?</p><p class="reply">Los ingresos acaban el año en 95.485 €, más del doble que en enero (44.238 €).</p><svg viewBox="0 0 480 176" role="img" aria-label="Columnas con los ingresos de cada mes"><rect class="b" style="--n:0" x="4.0" y="86.5" width="31.1" height="69.5" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:1" x="44.1" y="74.9" width="31.1" height="81.1" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:2" x="84.2" y="70.8" width="31.1" height="85.2" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:3" x="124.2" y="69.9" width="31.1" height="86.1" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:4" x="164.3" y="74.0" width="31.1" height="82.0" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:5" x="204.4" y="62.5" width="31.1" height="93.5" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:6" x="244.5" y="80.5" width="31.1" height="75.5" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:7" x="284.6" y="86.2" width="31.1" height="69.8" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:8" x="324.7" y="45.8" width="31.1" height="110.2" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:9" x="364.7" y="60.7" width="31.1" height="95.3" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:10" x="404.8" y="37.0" width="31.1" height="119.0" rx="2" fill="#1b8a5f"/><rect class="b" style="--n:11" x="444.9" y="6.0" width="31.1" height="150.0" rx="2" fill="#d91c24"/><path d="M0 157H480" stroke="#8fa89b" stroke-width="2"/></svg></div><div class="chat in" data-at="1"><p class="where">En Microsoft 365 Copilot</p><p class="ask">¿Cómo evolucionaron los ingresos en 2025?</p><p class="reply">Los ingresos acaban el año en 95.485 €, más del doble que en enero (44.238 €).</p><div class="gap">Copilot puede improvisar un gráfico<br>con cifras que escribe el modelo</div></div></div>
-<p class="punch in" data-at="2">Sin MCP, el gráfico lo improvisa Copilot: no sabes de dónde salen sus cifras.</p>
+<section id="cifras">
+<h2>¿De dónde salen las cifras de Contoso?</h2>
+<div class="flow"><span>CSV de ventas</span><i>→</i><span>Lakehouse</span><i>→</i><span>Notebook Spark</span><i>→</i><span>Modelo semántico</span><i>→</i><span>Data Agent</span></div>
+<div class="origin"><table class="num"><thead><tr><th>Región</th><th>Ingresos</th><th>Margen</th><th>Margen %</th></tr></thead>
+<tbody><tr><td>Madrid</td><td>244.813 €</td><td>82.024 €</td><td>33,5 %</td></tr><tr><td>Cataluña</td><td>189.743 €</td><td>60.067 €</td><td>31,7 %</td></tr><tr><td>Andalucía</td><td>140.554 €</td><td>41.755 €</td><td>29,7 %</td></tr><tr><td>País Vasco</td><td>136.015 €</td><td>47.321 €</td><td>34,8 %</td></tr></tbody>
+<tfoot><tr><td>Total</td><td>711.124 €</td><td>231.166 €</td><td>32,5 %</td></tr></tfoot></table>
+<div class="checks"><h3>El origen de la respuesta</h3><ul><li>1.590 ventas ficticias de cinco productos en cuatro regiones</li><li>El modelo agrupa las ventas por mes y región</li><li>El agente consulta la medida de margen</li><li>El diseño prevé un rol por región</li></ul></div></div>
 <aside class="notes">
-<p>Es una recreación con los datos de la demo, no una captura.</p>
-<p>Desde septiembre de 2026, los gráficos del Data Agent están disponibles de forma general en Fabric: nueve tipos y hasta 200 filas.</p>
-<p>La documentación dice expresamente que no se ven en Microsoft 365 Copilot, Teams, Foundry ni el SDK. En Copilot Studio no lo aclara.</p>
-<p>Lo que sí puede pasar en Copilot: que dibuje su propio gráfico con code interpreter a partir del texto de la respuesta. El 19 de diciembre de 2026, con da_ventas, por la mañana solo dio texto y una tabla; por la tarde, la misma pregunta trajo un gráfico de barras sin ejes. Las cifras de ese gráfico las escribe el modelo, y nada las comprueba.</p>
-<p>Fuente: learn.microsoft.com/fabric/data-science/data-agent-visuals#limitations</p>
+<p><b>05 · David · 04:00 a 06:30</b></p>
+<p><b>Guion</b></p>
+<p>Tenemos 1.590 ventas ficticias. Seguimos una venta desde el CSV hasta las tablas del Lakehouse y el modelo semántico que consulta el agente. Aquí podéis ver los ingresos y el margen acumulados de cada región.</p>
+<p>Érika · Si ya tengo el total anual, ¿por qué voy a pedirle doce meses? Porque la media del año puede esconder justo lo que ocurrió en noviembre.</p>
+<p><b>En pantalla</b></p>
+<p>Recorre el flujo de izquierda a derecha. Enseña las cuatro regiones y los cinco productos. Abre el origen del Data Agent en Fabric y muestra el modelo seleccionado.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
 <!-- 6 -->
-<section id="modelo" data-steps="2">
-<h2>Un gráfico es tan bueno como su modelo semántico</h2>
-<div class="figures"><div class="dim" data-at="0"><strong>32,5 %</strong><h3>Margen total entre ingresos totales</h3><p class="soft">La medida <code>Margen %</code> del modelo</p></div>
-<div class="dim wrong" data-at="1"><strong>40,9 %</strong><h3>Media del porcentaje de cada venta</h3><p class="soft">Lo que sale si el cálculo se improvisa</p></div></div>
-<div class="trio"><div class="in" data-at="2"><h3>Medidas</h3><p>El cálculo se define una vez, en DAX.</p></div><div class="in" data-at="2"><h3>Descripciones</h3><p>Dicen al agente qué significa cada campo y en qué formato está.</p></div><div class="in" data-at="2"><h3>Estrella</h3><p>Es el diseño que recomienda Microsoft para que el agente genere buen DAX.</p></div></div>
+<section id="medida">
+<h2>¿Qué entiende el agente por margen?</h2>
+<div class="two"><div class="card big"><strong>32,5 %</strong><b>Margen total entre ingresos totales</b><small>La medida «Margen %» del modelo</small></div>
+<div class="card big"><strong>40,9 %</strong><b>Media del porcentaje de cada venta</b><small>Cada venta pesa lo mismo</small></div></div>
+<div class="three"><div><b>Medidas</b><p>El cálculo se define una vez, en DAX.</p></div><div><b>Descripciones</b><p>Dicen al agente qué significa cada campo y en qué formato está.</p></div><div><b>Modelo en estrella</b><p>Relaciona las ventas con las fechas, las regiones y los productos.</p></div></div>
 <aside class="notes">
-<p>Los dos porcentajes salen de las mismas 1.590 ventas del repositorio. Los dos parecen razonables y solo uno responde a la pregunta.</p>
-<p>Un gráfico bonito con el segundo número convence igual. Por eso el trabajo empieza en el modelo semántico, no en el gráfico.</p>
+<p><b>06 · David con Érika · 06:30 a 10:00</b></p>
+<p><b>Guion</b></p>
+<p>David · Contoso ganó 231.166 euros de margen sobre 711.124 euros de ingresos. Al dividir obtenemos el 32,5 %. Si calculo el porcentaje de cada venta y hago la media, obtengo el 40,9 %. Ahí un ratón y un portátil pesan lo mismo.</p>
+<p>Érika · Y si yo miro un gráfico precioso con ese 40,9 %, ¿cómo sé qué cuenta ha hecho?</p>
+<p>David · Vamos a buscar la medida que utiliza el agente.</p>
+<p><b>En pantalla</b></p>
+<p>Si es posible, abre la medida Margen % y enseña el numerador y el denominador. Explica las relaciones con mes y región. Aplica la misma división dentro de cada grupo. Deja visible la medida mientras Érika repite la pregunta.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
 <!-- 7 -->
-<section id="matriz" data-steps="4">
-<h2>¿Dónde puedo ver un gráfico hoy?</h2>
-<table class="matrix"><thead><tr><th></th><th>Fabric</th><th>Microsoft 365 Copilot</th><th>Copilot Studio</th><th>Teams</th></tr></thead><tbody><tr class="in" data-at="1"><th>Gráfico nativo del Data Agent</th><td class="yes"><i aria-hidden="true">✓</i>Disponible</td><td class="no"><i aria-hidden="true">✕</i>No</td><td class="ask"><i aria-hidden="true">?</i>Por validar</td><td class="no"><i aria-hidden="true">✕</i>No</td></tr><tr class="in" data-at="2"><th>Gráfico con <em>code interpreter</em></th><td class="na"><i aria-hidden="true"></i>No aplica</td><td class="yes"><i aria-hidden="true">✓</i>Disponible</td><td class="ask"><i aria-hidden="true">?</i>Por validar</td><td class="yes"><i aria-hidden="true">✓</i>Disponible</td></tr><tr class="in ours" data-at="3"><th><b>Widget de MCP Apps</b></th><td class="na"><i aria-hidden="true"></i>No aplica</td><td class="yes"><i aria-hidden="true">✓</i>Disponible</td><td class="yes"><i aria-hidden="true">✓</i>Disponible</td><td class="ask"><i aria-hidden="true">?</i>Por validar</td></tr><tr class="in" data-at="4"><th>Widget HTML de un bot propio</th><td class="na"><i aria-hidden="true"></i>No aplica</td><td class="na"><i aria-hidden="true"></i>No aplica</td><td class="na"><i aria-hidden="true"></i>No aplica</td><td class="pre"><i aria-hidden="true">!</i>Vista previa</td></tr></tbody></table>
-<p class="source">MCP Apps en Copilot necesita un agente declarativo. En Teams no funciona con agentes de Copilot Studio; con uno declarativo está por validar. <a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/docs/CAPABILITIES.md">Fuentes oficiales</a> consultadas el 17 de diciembre de 2026.</p>
+<section id="copilot">
+<h2>David, ¿y si te lo pido desde Copilot?</h2>
+<div class="versus"><div class="card"><p class="kicker">Fabric Data Agent</p><p class="ask">¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</p><p>En noviembre baja el margen en las cuatro regiones. Vamos a comparar las líneas.</p><div id="mini"></div></div>
+<div class="card"><p class="kicker">Microsoft 365 Copilot</p><p class="ask">¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</p><p>¿Recibimos las mismas cifras? ¿Qué podemos hacer con ellas?</p><div class="empty">La imagen de Fabric se queda en Fabric.</div></div></div>
+<p class="punch">Ejemplo con datos sintéticos. Cada cliente decide cómo mostrar la respuesta.</p>
 <aside class="notes">
-<p>Esta es la diapositiva para hacer una foto.</p>
-<p>Primera fila: el gráfico nativo, solo en Fabric. Segunda: Copilot puede dibujar el suyo con code interpreter, pero no controlamos el resultado.</p>
-<p>Tercera fila: la vía de esta demo. Disponible en Microsoft 365 Copilot desde marzo de 2026 con un agente declarativo. En Copilot Studio se ve en Microsoft Copilot y en el chat de vista previa, no en Teams.</p>
-<p>Por validar significa que la documentación no lo aclara y que todavía no lo hemos probado. No es un no.</p>
-<p>Falta una alternativa en la tabla: Fabric IQ, disponible en Copilot desde septiembre de 2026. Responde sobre informes y modelos de Power BI sin programar un servidor, y su gráfico documentado es el de la segunda fila, code interpreter. Si con eso basta, hay que empezar por ahí. La vía de esta demo es para decidir cómo es el gráfico y comprobar los datos.</p>
-<p>Un límite que no está en la tabla: el Data Agent solo admite inglés. Por eso el agente real de la demo está en inglés.</p>
-<p>Fuentes repasadas el 17 de diciembre de 2026; la del idioma, el 18.</p>
+<p><b>07 · David y Érika · 10:00 a 16:00</b></p>
+<p><b>Guion</b></p>
+<p>David · ¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</p>
+<p>Érika · Me quedo con noviembre. Ahora voy a pedir exactamente lo mismo desde Microsoft 365 Copilot. Vamos a mirar si llegan las cifras, si hay un gráfico y quién lo ha generado.</p>
+<p><b>En pantalla</b></p>
+<p>Reserva tres minutos a cada recorrido. La diapositiva es un esquema. En Fabric, muestra el origen, la respuesta y el gráfico si aparece. En Copilot abre da_ventas, el Data Agent publicado desde Fabric, y repite la pregunta en inglés en una conversación limpia. Si aparece un gráfico, comprueba su procedencia.</p>
+<p>La imagen que veis en la diapositiva la hemos construido en PowerPoint. A veces Copilot improvisa su propio gráfico con cifras que escribe el modelo: si aparece, decid quién lo ha dibujado. Para los visuales nativos Microsoft pide F2 de pago o P1 superior o equivalente con Fabric habilitado. Revisad también los ajustes geográficos del tenant.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals">https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals</a></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py</a></p>
 </aside>
 </section>
 
 <!-- 8 -->
-<section id="conectar" class="block" data-background-color="#0e5a3e" style="color:#fff">
-<h2>Conectar</h2>
-<p>Un servidor propio entre Copilot y el Data Agent.</p>
+<section id="quien-dibuja">
+<h2>Vale, hay un gráfico. ¿Quién lo ha dibujado?</h2>
+<table class="who-drew"><thead><tr><th></th><th>Fabric</th><th>Copilot web</th><th>Copilot Studio</th><th>Copilot en Teams web</th></tr></thead>
+<tbody><tr><td>Imagen nativa de Fabric</td><td class="ok">En Fabric</td><td class="no">Sin imagen</td><td>Sin imagen</td><td class="no">Sin imagen</td></tr>
+<tr><td>Gráfico nuevo con código</td><td class="other">Otra vía</td><td class="ok">Alternativa</td><td>Por probar</td><td class="ok">Por probar</td></tr>
+<tr class="hl"><td>Widget de MCP Apps</td><td class="other">No aplica</td><td class="ok">Probado</td><td class="ok">Por probar</td><td>Probado</td></tr>
+<tr><td>Consulta real de la demo</td><td class="ok">Probado</td><td class="ok">Probado</td><td>Por probar</td><td>Por probar</td></tr></tbody></table>
+<p class="small-foot">Widget en Teams web con respuestas preparadas; con el Data Agent real, en Copilot web. <a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/docs/CAPABILITIES.md">Ver fuentes</a></p>
 <aside class="notes">
-<p>Ya sabemos qué hueco hay. Vamos a ver con qué se cubre.</p>
+<p><b>08 · Érika · 16:00 a 20:00</b></p>
+<p><b>Guion</b></p>
+<p>La imagen del agente se muestra en Fabric. Un cliente puede recibir datos y crear otra visualización. Por eso, cuando alguien me dice que en Copilot también ve un gráfico, mi siguiente pregunta es cómo se ha generado.</p>
+<p>En nuestro ensayo abrimos Copilot dentro de Teams web. Ahí pudimos ocultar Andalucía y volver a mostrarla.</p>
+<p><b>En pantalla</b></p>
+<p>Dedica dos minutos a comparar la imagen, un gráfico generado por código y el widget. Después separa los canales. El ensayo en Teams web fue con un agente declarativo y respuestas preparadas. Con el Data Agent real lo hemos probado en Copilot web, con una persona. Una publicación desde Copilot Studio necesita su propia prueba.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals">https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals</a></p>
+<p><a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps">https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps</a></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/docs/CAPABILITIES.md">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/docs/CAPABILITIES.md</a></p>
 </aside>
 </section>
 
 <!-- 9 -->
-<section id="mcp-apps" data-steps="3">
-<h2>MCP trae la respuesta; MCP Apps, también la interfaz</h2>
-<div class="two tf"><div class="term"><p class="name">Lo que declara el servidor (simplificado)</p>
-<pre><span class="ln">{</span><span class="ln" data-at="1">  "name": <span class="hl">"ask_sales_chart"</span>,</span><span class="ln" data-at="1">  "inputSchema": {</span><span class="ln" data-at="1">    "question": "string"</span><span class="ln" data-at="1">  },</span><span class="ln">  "_meta": {</span><span class="ln">    "ui": {</span><span class="ln" data-at="2">      "resourceUri":</span><span class="ln" data-at="2">        <span class="hl">"ui://ventas/grafico.html"</span></span><span class="ln">    }</span><span class="ln">  }</span><span class="ln">}</span></pre></div>
-<ul class="points"><li class="dim" data-at="1"><h3>Una herramienta</h3><p>Copilot la llama cuando la pregunta es de ventas</p></li>
-<li class="dim" data-at="2"><h3>Una interfaz</h3><p>Un HTML que entrega el propio servidor</p></li>
-<li class="dim" data-at="3"><h3>Un host que la dibuja</h3><p>La muestra aislada dentro de la conversación y le pasa los datos</p></li></ul></div>
+<section id="regalo" class="section">
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="lead"><p class="kicker">02<i>/</i>MCP y MCP Apps</p><h2>¿Abrimos<br>el regalo?</h2><p>¿Cómo llevamos la respuesta de Fabric a un gráfico interactivo en Copilot?</p></div>
+<img class="art" src="assets/david-mcp.webp" alt="David Oliva abre el regalo de MCP Apps">
 <aside class="notes">
-<p>MCP es el protocolo con el que Copilot llama a herramientas externas. MCP Apps es una extensión: la herramienta puede declarar una interfaz.</p>
-<p>El esquema está simplificado para que se lea.</p>
-<p>Conectar un servidor MCP no basta para ver un widget: la herramienta tiene que declarar su interfaz y el host tiene que admitirla.</p>
-<p>Fuente: learn.microsoft.com/plugins/plugin-mcp-apps</p>
+<p><b>09 · Érika y David · 20:00 a 21:00</b></p>
+<p><b>Guion</b></p>
+<p>Érika · A ver, David, que yo he pedido un gráfico por Navidad y me has traído los datos en una caja. ¿Me ayudas a abrirla? Quiero ver las líneas, esconder una región un momento y comprobar una cifra sin salir de Copilot.</p>
+<p>David · Vamos a abrirla. Dentro hay dos piezas. Una herramienta para hacerle la pregunta al agente de Fabric y una interfaz para que explores la respuesta aquí, en Copilot.</p>
+<p><b>En pantalla</b></p>
+<p>Da paso al código de la herramienta y al recurso que contiene la interfaz.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps">https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps</a></p>
 </aside>
 </section>
 
 <!-- 10 -->
-<section id="arquitectura" class="pathslide" data-steps="4">
-<h2>El recorrido de una pregunta</h2>
-<svg class="path" viewBox="0 0 1210 450" role="img" aria-label="La persona pregunta en Microsoft 365 Copilot. Copilot pasa la pregunta al servidor MCP propio, que la envía al Data Agent. El agente consulta el modelo semántico, que lee el Lakehouse. La respuesta vuelve al servidor, que la valida, y Copilot dibuja el gráfico interactivo.">
-<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5a7367"/></marker><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d91c24"/></marker></defs>
-<rect x="160" y="60" width="220" height="340" rx="12" fill="#fff" stroke="#b9cdc2" stroke-width="1.5"/><text class="n g" x="178" y="94">Microsoft 365</text>
-<rect x="410" y="60" width="220" height="340" rx="12" fill="#fff5d6" stroke="#e2bd4a" stroke-width="1.5"/><text class="n g" x="428" y="94">Lo que se construye</text>
-<rect x="660" y="60" width="548" height="340" rx="12" fill="#dcebe3" stroke="#7fb39b" stroke-width="1.5"/><image href="assets/icons/fabric.svg" x="678" y="74" width="24" height="24"/><text class="n g" x="712" y="94">Microsoft Fabric</text>
-<g class="flow" data-at="1"><path class="run" d="M98 170H228" marker-end="url(#a)"/><path class="run" d="M308 170H478" marker-end="url(#a)"/><path class="run" d="M558 170H728" marker-end="url(#a)"/></g>
-<g class="flow" data-at="2"><path class="run" d="M808 160H918" marker-end="url(#a)"/><path class="run" d="M998 160H1104" marker-end="url(#a)"/><text x="863" y="146">DAX</text><path class="run" d="M1108 184H1002" marker-end="url(#a)"/><path class="run" d="M922 184H812" marker-end="url(#a)"/><text x="867" y="212">filas</text></g>
-<g class="flow" data-at="3"><path class="main" d="M770 270V340H566" marker-end="url(#m)"/><text x="712" y="328" style="fill:#b3141b;font-weight:700">datos</text><rect x="482" y="306" width="76" height="60" rx="8" fill="#0b3b29"/><path class="tick" style="stroke:#f4c430" d="M503 337 l11 12 l22 -26"/><text x="520" y="389">valida el contrato</text></g>
-<g class="flow" data-at="4"><path class="main" d="M478 336H350" marker-end="url(#m)"/><rect x="198" y="280" width="144" height="104" rx="8" fill="#fff" stroke="#1b8a5f" stroke-width="2.5"/><rect class="bb" style="--n:0" x="210.0" y="335.7" width="7.2" height="34.3" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:1" x="220.2" y="330.0" width="7.2" height="40.0" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:2" x="230.5" y="328.0" width="7.2" height="42.0" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:3" x="240.8" y="327.5" width="7.2" height="42.5" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:4" x="251.0" y="329.6" width="7.2" height="40.4" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:5" x="261.2" y="323.9" width="7.2" height="46.1" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:6" x="271.5" y="332.8" width="7.2" height="37.2" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:7" x="281.8" y="335.6" width="7.2" height="34.4" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:8" x="292.0" y="315.6" width="7.2" height="54.4" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:9" x="302.2" y="323.0" width="7.2" height="47.0" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:10" x="312.5" y="311.3" width="7.2" height="58.7" rx="2" fill="#1b8a5f"/><rect class="bb" style="--n:11" x="322.8" y="296.0" width="7.2" height="74.0" rx="2" fill="#d91c24"/></g>
-<rect class="tile" x="26" y="136" width="68" height="68" rx="12"/><g transform="translate(39 149)"><circle cx="21" cy="13" r="8" fill="none" stroke="#0e5a3e" stroke-width="3"/><path d="M6 38C6 18 36 18 36 38" fill="none" stroke="#0e5a3e" stroke-width="3"/></g><text class="n" x="60" y="232">Persona</text><text x="60" y="255">pregunta</text><rect class="tile" x="236" y="136" width="68" height="68" rx="12"/><g transform="translate(249 149)"><path d="M5 8H37V29H19L10 37V29H5Z" fill="none" stroke="#0e5a3e" stroke-width="3" stroke-linejoin="round"/><path d="M12 16H30M12 22H24" stroke="#0e5a3e" stroke-width="3"/></g><text class="n" x="270" y="232">Copilot</text><text x="270" y="255">agente declarativo</text><rect class="tile" x="486" y="136" width="68" height="68" rx="12"/><g transform="translate(499 149)"><path d="M5 6H37V18H5ZM5 24H37V36H5Z" fill="none" stroke="#0e5a3e" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="#d91c24"/><circle cx="12" cy="30" r="2.6" fill="#d91c24"/><path d="M19 12H31M19 30H31" stroke="#0e5a3e" stroke-width="3"/></g><text class="n" x="520" y="232">Servidor MCP</text><text x="520" y="255">herramienta y widget</text><rect class="tile" x="736" y="136" width="68" height="68" rx="12"/><image href="assets/icons/bot.svg" x="749" y="149" width="42" height="42"/><text class="n" x="770" y="232">Data Agent</text><text x="770" y="255">solo lectura</text><rect class="tile" x="926" y="136" width="68" height="68" rx="12"/><g transform="translate(939 149)"><path d="M21 21L7 8M21 21L35 8M21 21L7 34M21 21L35 34" stroke="#0e5a3e" stroke-width="3"/><circle cx="21" cy="21" r="8" fill="#f4c430" stroke="#0e5a3e" stroke-width="3"/><g fill="#0e5a3e"><circle cx="7" cy="8" r="5"/><circle cx="35" cy="8" r="5"/><circle cx="7" cy="34" r="5"/><circle cx="35" cy="34" r="5"/></g></g><text class="n" x="960" y="232">Modelo</text><text x="960" y="255">semántico</text><rect class="tile" x="1112" y="136" width="68" height="68" rx="12"/><image href="assets/icons/lakehouse.svg" x="1125" y="149" width="42" height="42"/><text class="n" x="1146" y="232">Lakehouse</text><text x="1146" y="255">en estrella</text>
-</svg>
-<p class="identity dim" data-at="1">El diseño lleva la identidad de quien pregunta hasta el modelo semántico.</p>
+<section id="caja">
+<h2>¿Qué lleva la caja? Una herramienta y una interfaz</h2>
+<div class="box"><pre class="code"><span class="c">Lo que declara el servidor (simplificado)</span>{
+  "name": <span class="s">"ask_sales_chart"</span>,
+  "inputSchema": {
+    "question": "string"
+  },
+  "_meta": {
+    "ui": {
+      "resourceUri":
+        <span class="s">"ui://ventas/grafico.html"</span>
+    }
+  }
+}</pre>
+<ol class="steps"><li><span class="dot">1</span><div><b>Herramienta MCP</b><p>Recibe la pregunta sobre las ventas.</p></div></li>
+<li><span class="dot g">2</span><div><b>Interfaz de MCP Apps</b><p>El servidor ofrece el HTML del gráfico.</p></div></li>
+<li><span class="dot y">3</span><div><b>Microsoft 365 Copilot</b><p>Abre el widget en el chat y le entrega los datos.</p></div></li></ol></div>
 <aside class="notes">
-<p>1. La persona pregunta. Copilot elige la herramienta y le pasa la pregunta, nada más.</p>
-<p>2. El Data Agent genera DAX sobre el modelo semántico, con los permisos de la persona.</p>
-<p>3. La respuesta vuelve al servidor, que comprueba que los datos cumplen el contrato del gráfico.</p>
-<p>4. Copilot dibuja el widget dentro de la conversación.</p>
-<p>La pieza amarilla es la única que hay que construir y mantener. Lo demás es plataforma.</p>
+<p><b>10 · David · 21:00 a 23:00</b></p>
+<p><b>Guion</b></p>
+<p>El agente declarativo tiene una herramienta llamada ask_sales_chart. Su entrada es la pregunta. El servidor también ofrece una pequeña interfaz web. La dirección que veis en resourceUri indica qué interfaz debe cargar el cliente para presentar el resultado.</p>
+<p><b>En pantalla</b></p>
+<p>Señala question y después resourceUri. Lee solo esos dos campos. El fragmento está simplificado. Copilot aloja la interfaz y le entrega los datos. El widget permite cambiar de vista.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps">https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps</a></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
 <!-- 11 -->
-<section id="solo-pregunta" data-steps="2">
-<h2>La herramienta recibe la pregunta, nunca las cifras</h2>
-<div class="two copy"><div class="dim" data-at="0"><h3>Si Copilot copia los datos</h3><div class="term"><p class="name">draw_chart</p><pre>{
-  "values": [
-    44238, 51643, 54237,
-    54784, 52170, 59501,
-    48040, 44443, 70180,
-    60654, 75749, <span class="swapd"><span data-at="1" class="was">95485</span><span class="in bad" data-at="1">94585</span></span>
-  ]
-}</pre></div><p class="after in" data-at="1">Dos cifras cambiadas de sitio y 900 € menos. El gráfico sale igual de bonito.</p></div>
-<div class="in" data-at="2"><h3 style="color:var(--fir)">Si solo pasa la pregunta</h3><div class="term"><p class="name">ask_sales_chart</p><pre>{
-  "question": <span class="hl">"¿Cómo evolucionaron
-    los ingresos mes a mes
-    en 2025?"</span>
-}</pre></div><p class="after">El servidor pide los datos al Data Agent y los entrega al gráfico sin que Copilot los reescriba.</p></div></div>
+<section id="arquitectura">
+<h2>Cómo se conecta Copilot con el agente de Fabric</h2>
+<div class="arch" role="img" aria-label="La persona pregunta en Copilot; el agente declarativo llama al servidor MCP, que pregunta al Data Agent de Fabric; el agente consulta el modelo semántico sobre el Lakehouse. Los datos vuelven al servidor, que valida el contrato, y Copilot dibuja el gráfico.">
+<div class="zone m365">Microsoft 365</div><div class="zone built">Lo que se construye</div><div class="zone fabric"><img src="assets/icons/fabric-color.png" alt="">Microsoft Fabric</div>
+<div class="node" style="left:-14px"><img src="assets/icons/persona.png" alt="">Persona<small>pregunta</small></div>
+<div class="node" style="left:168px"><img src="assets/icons/copilot.png" alt="">Copilot<small>agente declarativo</small></div>
+<div class="node" style="left:411px"><img src="assets/icons/servidor.png" alt="">Servidor MCP<small>herramienta y widget</small></div>
+<div class="node" style="left:624px"><img src="assets/icons/agente.png" alt="">Data Agent<small>solo lectura</small></div>
+<div class="node" style="left:806px"><img src="assets/icons/modelo.png" alt="">Modelo<small>semántico</small></div>
+<div class="node" style="left:990px"><img src="assets/icons/lakehouse.png" alt="">Lakehouse<small>en estrella</small></div>
+<div class="wire" style="left:94px;width:146px"></div><div class="wire" style="left:276px;width:206px"></div><div class="wire" style="left:518px;width:176px"></div><div class="wire" style="left:732px;width:142px"></div><div class="wire" style="left:914px;width:144px"></div>
+<span class="dax" style="left:790px;top:72px">DAX</span><span class="dax" style="left:790px;top:104px">filas</span>
+<svg class="bars" viewBox="0 0 186 112" aria-hidden="true"><g fill="#1b8a5f"><rect x="14" y="60" width="9" height="40"/><rect x="27" y="52" width="9" height="48"/><rect x="40" y="50" width="9" height="50"/><rect x="53" y="50" width="9" height="50"/><rect x="66" y="52" width="9" height="48"/><rect x="79" y="45" width="9" height="55"/><rect x="92" y="56" width="9" height="44"/><rect x="105" y="60" width="9" height="40"/><rect x="118" y="34" width="9" height="66"/><rect x="131" y="42" width="9" height="58"/><rect x="144" y="28" width="9" height="72"/></g><rect x="157" y="10" width="9" height="90" fill="#ad1859"/></svg>
+<div class="check"><span>✓</span>valida el contrato</div>
+<div class="back" style="left:344px;width:92px"></div><div class="back" style="left:524px;width:176px"></div><div class="drop"></div><span class="datos">datos</span>
+</div>
+<p class="punch">El servidor consulta el Data Agent con la identidad de la persona.</p>
 <aside class="notes">
-<p>Es la decisión de diseño más importante de la demo.</p>
-<p>El error de la izquierda es un ejemplo preparado: un modelo de lenguaje puede equivocarse al copiar números, y en un gráfico nadie lo nota.</p>
-<p>A la derecha no hay cifras que copiar. En el repositorio es la decisión D-02 del plan.</p>
+<p><b>11 · David · 23:00 a 25:30</b></p>
+<p><b>Guion</b></p>
+<p>Vamos a seguir las flechas. La pregunta pasa por el servidor MCP hasta el Data Agent de Fabric. El agente consulta el modelo. De vuelta, el servidor comprueba la estructura y el widget dibuja las series en Copilot.</p>
+<p>El servidor pregunta con la identidad de quien está en Copilot, así que el agente solo ve lo que esa persona puede leer.</p>
+<p><b>En pantalla</b></p>
+<p>Marca con el cursor el límite entre el servidor y Fabric. El recorrido de identidad está probado con una persona; con varios roles sigue pendiente. Microsoft documenta una especificación en los pasos de ejecución. Este prototipo usa su propio ChartSpec solicitado en las instrucciones del agente.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals">https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals</a></p>
+<p><a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps">https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps</a></p>
 </aside>
 </section>
 
 <!-- 12 -->
-<section id="contrato" data-steps="5">
-<h2>Si los datos no cumplen el contrato, no hay gráfico</h2>
-<div class="gate"><div><h3>El servidor comprueba</h3><ol>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><path class="tick" data-at="1" d="M7 17 l7 8 l12 -17"/></svg><span>Un tipo de gráfico admitido</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><path class="tick" data-at="2" d="M7 17 l7 8 l12 -17"/></svg><span>Columnas que existen en las filas</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><path class="tick" data-at="3" d="M7 17 l7 8 l12 -17"/></svg><span>Valores numéricos y 200 filas como máximo</span></li>
-</ol></div>
-<svg class="barrier" viewBox="0 0 250 290" role="img" aria-label="Una barrera que se abre cuando pasan las tres comprobaciones"><path d="M0 280H250" stroke="#b9cdc2" stroke-width="4"/><rect x="18" y="120" width="40" height="160" rx="5" fill="#0b3b29"/><circle class="lamp" data-at="4" cx="38" cy="142" r="11"/>
-<g class="arm" data-at="4"><rect x="38" y="166" width="200" height="20" rx="10" fill="#fff" stroke="#d91c24" stroke-width="3"/><path d="M76 166h26l-12 20h-26zM132 166h26l-12 20h-26zM188 166h26l-12 20h-26z" fill="#d91c24"/><circle cx="38" cy="176" r="13" fill="#f4c430"/></g></svg>
-<div class="outcome"><div class="dim" data-at="4"><h3>Cumple</h3><p>Gráfico interactivo, con su tabla y su origen</p></div><div class="dim" data-at="5"><h3 style="color:#b3141b">No cumple</h3><p>El texto del agente y el motivo por el que no hay gráfico</p></div></div></div>
-<p class="rules in" data-at="5"><b>Nunca se completan ni se inventan valores.</b> Las instrucciones piden un formato al agente, pero un modelo de lenguaje no lo garantiza.</p>
+<section id="novecientos">
+<h2>¿Quién se ha llevado 900 euros de diciembre?</h2>
+<div class="two trap"><div><h3>Si Copilot copia los datos</h3><pre class="code"><span class="c">draw_chart</span>{
+  "values": [
+    44238, 51643, 54237,
+    54784, 52170, 59501,
+    48040, 44443, 70180,
+    60654, 75749, <span class="bad">94585</span>
+  ]
+}</pre><p>El dato correcto era 95.485 €. <b>Hemos quitado 900 €</b> al cambiar dos dígitos en este ejemplo.</p></div>
+<div><h3>Si solo pasa la pregunta</h3><pre class="code"><span class="c">ask_sales_chart</span>{
+  "question": <span class="s">"¿Cómo evolucionaron
+    los ingresos mes a mes
+    en 2025?"</span>
+}</pre><p>El servidor obtiene la respuesta y entrega los datos al widget tras comprobar el formato.</p></div></div>
 <aside class="notes">
-<p>Contamos con que el Data Agent devuelva texto. Sus instrucciones le piden que añada un bloque JSON con las filas, pero nada garantiza que lo haga siempre. Ese es el motivo de esta puerta.</p>
-<p>Cuántas veces lo cumple es una de las cosas que hay que medir en un tenant: es la tarea V04 del repositorio.</p>
+<p><b>12 · David · 25:30 a 27:00</b></p>
+<p><b>Guion</b></p>
+<p>Vamos a hacer una pequeña trampa con los ingresos de diciembre. En el ejemplo de la izquierda he cambiado 95.485 por 94.585. Acabo de quitarle 900 euros a Contoso y la barra sigue pareciendo perfectamente razonable. Por eso el único argumento de nuestra herramienta es la pregunta.</p>
+<p><b>En pantalla</b></p>
+<p>Es un fallo inventado para explicar el diseño. Señala la última cifra y vuelve al margen. Aún hay que contrastar la respuesta del agente con el modelo.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
 <!-- 13 -->
-<section id="demo" class="block" data-background-color="#f4c430" style="color:#132a20">
-<h2>Demo</h2>
-<p>Ventas de Contoso Retail: pregunta, gráfico y decisión.</p>
+<section id="contrato">
+<h2>¿Puede colarse un dato equivocado en un gráfico válido?</h2>
+<div class="gate"><div class="card"><p class="kicker">El servidor comprueba</p><ul><li><i>1</i>Un tipo de gráfico admitido</li><li><i>2</i>Columnas que existen en las filas</li><li><i>3</i>Valores numéricos y 200 filas como máximo</li></ul></div>
+<div class="verdict"><div><b>Cumple</b><p>Gráfico interactivo, con su tabla y su origen</p></div><div><b>No cumple</b><p>El texto del agente y el motivo por el que no hay gráfico</p></div></div></div>
+<p class="note"><b>ChartSpec define la estructura.</b> Para comprobar las cifras hay que contrastarlas con el modelo.</p>
 <aside class="notes">
-<p>Paso a la demo. La siguiente diapositiva explica el caso y la otra muestra las cifras de referencia, calculadas a partir del CSV.</p>
+<p><b>13 · David y Érika · 27:00 a 29:00</b></p>
+<p><b>Guion</b></p>
+<p>David · Las instrucciones piden una respuesta acompañada de un bloque JSON. ChartSpec describe el tipo de gráfico, los ejes, las series y las filas. Si falta una columna necesaria, mantenemos el texto y explicamos el problema.</p>
+<p>Érika · Si me mandas un 70 % perfectamente escrito en una columna numérica, ¿pasa?</p>
+<p>David · Podría pasar. Para saber si es correcto tenemos que compararlo con la medida de Fabric.</p>
+<p><b>En pantalla</b></p>
+<p>Abre el esquema de ChartSpec y las instrucciones del agente en stage_config.json. Enseña el tipo de gráfico, los ejes y las series. El máximo de 200 filas corresponde aquí al validador del proyecto. En Fabric el visual nativo puede truncar resultados. Son comportamientos distintos.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/src/mcp-server/schema/chart-spec.schema.json">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/src/mcp-server/schema/chart-spec.schema.json</a></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals">https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals</a></p>
 </aside>
 </section>
 
 <!-- 14 -->
-<section id="contoso" data-steps="2">
-<h2>El caso: las ventas de Contoso Retail en 2025</h2>
-<div class="flowline"><span class="on">CSV de ventas</span><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H22M16 1l7 6-7 6" fill="none" stroke="#5a7367" stroke-width="2.5"/></svg><span class="on">Lakehouse</span><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H22M16 1l7 6-7 6" fill="none" stroke="#5a7367" stroke-width="2.5"/></svg><span data-at="1">Notebook con Spark</span><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H22M16 1l7 6-7 6" fill="none" stroke="#5a7367" stroke-width="2.5"/></svg><span data-at="1">Modelo semántico</span><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H22M16 1l7 6-7 6" fill="none" stroke="#5a7367" stroke-width="2.5"/></svg><span data-at="2">Data Agent</span></div>
-<div class="case"><table><thead><tr><th>Región</th><th>Ingresos</th><th>Margen</th><th>Margen %</th></tr></thead><tbody>
-<tr><td>Madrid</td><td>244.813 €</td><td class="in" data-at="1">82.024 €</td><td class="in" data-at="1">33,5 %</td></tr>
-<tr><td>Cataluña</td><td>189.743 €</td><td class="in" data-at="1">60.067 €</td><td class="in" data-at="1">31,7 %</td></tr>
-<tr><td>Andalucía</td><td>140.554 €</td><td class="in" data-at="1">41.755 €</td><td class="in" data-at="1">29,7 %</td></tr>
-<tr><td>País Vasco</td><td>136.015 €</td><td class="in" data-at="1">47.321 €</td><td class="in" data-at="1">34,8 %</td></tr>
-</tbody><tfoot><tr class="in" data-at="2"><td>Total</td><td data-at="2" data-effect="count">711.124 €</td><td data-at="2" data-effect="count">231.166 €</td><td>32,5 %</td></tr></tfoot></table>
-<div><h3>Qué hay en el repositorio</h3><ul class="checks">
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="tick" d="M4 17 l8 9 l16 -20"/></svg><span>1.590 ventas sintéticas: 12 meses, 4 regiones y 5 productos</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="tick" d="M4 17 l8 9 l16 -20"/></svg><span>Lakehouse, notebook, modelo semántico y Data Agent, definidos en archivos</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="tick" d="M4 17 l8 9 l16 -20"/></svg><span>Un producto sin coste conocido detiene la carga</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="tick" d="M4 17 l8 9 l16 -20"/></svg><span>Un rol de seguridad por región</span></li>
-</ul></div></div>
+<section id="demo" class="section">
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="lead"><p class="kicker">03<i>/</i>Demo en Copilot</p><h2>Una llamada antes<br>de Navidad</h2><p>¿Buscamos el margen más bajo o la mayor caída desde octubre?</p></div>
+<img class="art" src="assets/erika-copilot.webp" alt="Érika Cepeda explora el gráfico en Copilot">
 <aside class="notes">
-<p>Contoso Retail es ficticia y los datos los genera un script con semilla fija: cualquiera obtiene las mismas cifras.</p>
-<p>Las cifras de la tabla salen del CSV, y el notebook se ha ejecutado en Spark local con el mismo total.</p>
+<p><b>14 · Érika · 29:00 a 30:00</b></p>
+<p><b>Guion</b></p>
+<p>Érika · Venga, vamos a mojarnos. Si solo pudierais hacer una llamada, ¿buscaríais la región con el margen más bajo o la que más margen ha perdido desde octubre? Elegid una. Voy a empezar por el gráfico.</p>
+<p><b>En pantalla</b></p>
+<p>Abre Gráficos de ventas · Fabric en Copilot web. Di «El widget se ejecuta en Copilot y dibuja lo que responde el Data Agent real. Los datos de Contoso son ficticios». Cada respuesta tarda entre 20 y 60 segundos: en el vídeo, recortad la espera y decidlo.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/docs/demo/GRABACION.md">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/docs/demo/GRABACION.md</a></p>
+<p><a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps">https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps</a></p>
 </aside>
 </section>
 
 <!-- 15 -->
 <section id="pregunta" class="liveslide">
-<h2>Las cifras de referencia: lo que debe dibujar el gráfico</h2>
+<h2>¿Por qué quiero ver también la tabla?</h2>
 <div class="live"><div class="asks"><button type="button" data-q="Q1" aria-pressed="false">¿Cómo evolucionaron los ingresos mes a mes en 2025?</button><button type="button" data-q="Q2" aria-pressed="false">Compara los ingresos de 2025 por región.</button><button type="button" data-q="Q3" aria-pressed="false">Desglosa los ingresos de cada región por producto.</button><button type="button" data-q="Q4" aria-pressed="false">¿Qué peso tiene cada producto en los ingresos?</button><button type="button" data-q="Q5" aria-pressed="false">¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</button><button type="button" data-q="Q6" aria-pressed="false">¿Qué ventas tendremos en 2027?</button></div>
 <div id="chart" aria-live="polite"></div></div>
+<p class="mock">Maqueta interactiva · <a href="https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta">davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta</a></p>
 <aside class="notes">
-<p>Esta diapositiva funciona: pulsad una pregunta, pasad el ratón por el gráfico, ocultad series, cambiad de tipo y abrid la tabla.</p>
-<p>No es la respuesta de ningún agente: son las cifras calculadas a partir de sales.csv, con las que comprobamos lo que responde el Data Agent real. Por eso lleva la etiqueta Referencia.</p>
-<p>Recorrido recomendado: la primera, la del margen por región (¿qué pasó en noviembre?) y la última, que no tiene respuesta y no dibuja nada.</p>
-<p>La pregunta para el público: en noviembre subieron los ingresos y bajó el porcentaje de margen. ¿Repetiríais la campaña?</p>
+<p><b>15 · Érika · 30:00 a 34:00</b></p>
+<p><b>Guion</b></p>
+<p>¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?</p>
+<p>Ahí está noviembre. Las cuatro líneas bajan. Voy a mirar el punto más bajo y después quiero ver las cifras de octubre. ¿Me acompañáis a la tabla?</p>
+<p>Andalucía termina con un 17,7 %. Ahora fijaos en la línea de Cataluña.</p>
+<p><b>En pantalla</b></p>
+<p>Minuto 30. Lanza la quinta pregunta en un chat nuevo. Minuto 31. Pasa el cursor por noviembre. Minuto 32. Cambia a tabla y lee octubre y noviembre. Minuto 33. Vuelve a líneas. Si la leyenda responde, oculta Andalucía y recupérala: solo lo comprobamos en Teams web. Aclara que ocultar una serie solo cambia la vista.</p>
+<p>Si el widget falla, usa la maqueta enlazada y llámala maqueta. Si el Data Agent devuelve otro valor, comparad filtros y medida antes de grabar.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py</a></p>
+<p><a href="https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta">https://davidop.github.io/fabric-data-agents-interactive-charts/#/pregunta</a></p>
 </aside>
 </section>
 
 <!-- 16 -->
-<section id="comandos" data-steps="3">
-<h2>Cuatro comandos, del repositorio al agente publicado</h2>
-<div class="cmds"><ol>
-<li class="dim" data-at="0"><h3>Validar</h3><p>¿El repositorio cumple la especificación?</p></li>
-<li class="dim" data-at="1"><h3>Publicar</h3><p>Lakehouse, notebook, modelo y borrador del agente</p></li>
-<li class="dim" data-at="2"><h3>Comprobar</h3><p>Carga los datos, crea las tablas y refresca el modelo</p></li>
-<li class="dim" data-at="3"><h3>Activar</h3><p>Sin publicar el agente, su endpoint MCP no responde</p></li>
-</ol><div class="term"><pre><span class="cmd in" data-at="0"><span class="prompt">&gt; </span><span data-at="0" data-effect="type">python scripts/sdd/validate_spec.py</span></span><span class="cmd in" data-at="1"><span class="prompt">&gt; </span><span data-at="1" data-effect="type">python scripts/sdd/deploy.py --environment test</span></span><span class="cmd in" data-at="2"><span class="prompt">&gt; </span><span data-at="2" data-effect="type">python scripts/sdd/smoke_test.py --environment test</span></span><span class="cmd in" data-at="3"><span class="prompt">&gt; </span><span data-at="3" data-effect="type">python scripts/sdd/publish_agent.py --environment test</span></span></pre></div></div>
+<section id="llamada" class="call">
+<h2>¿A qué región llamo primero?</h2>
+<div class="two"><div><p class="kicker">El margen más bajo</p><h3>Andalucía</h3><strong>17,7 %</strong><p>Del 31,4 % en octubre al 17,7 % en noviembre.</p></div>
+<div><p class="kicker">La mayor caída</p><h3>Cataluña</h3><strong>14,2 puntos</strong><p>Del 34,4 % en octubre al 20,2 % en noviembre.</p></div></div>
 <aside class="notes">
-<p>El Data Agent también se versiona: instrucciones, fuente y elementos seleccionados son archivos del repositorio.</p>
-<p>Antes de estos comandos, Terraform crea los workspaces de dev y test.</p>
-<p>Los tres últimos tienen --dry-run. El 18 de diciembre de 2026 los ejecutamos contra un Fabric real, con una capacidad F2 que también crea y borra Terraform. Es la misma base que la sesión Fabric as Code de este evento.</p>
+<p><b>16 · Érika y David · 34:00 a 36:00</b></p>
+<p><b>Guion</b></p>
+<p>Érika · Quienes habéis elegido Andalucía, tenéis razón. En noviembre se quedó en el 17,7 %. Pero levantad la mano quienes habéis elegido Cataluña. También tenéis razón. Perdió 14,2 puntos en un mes.</p>
+<p>David · Entonces, ¿a quién llamas?</p>
+<p>Érika · Primero a Cataluña para preguntar qué cambió desde octubre. Y a Andalucía para entender por qué su margen está tan bajo. A eso me refería cuando te pedía la tabla.</p>
+<p><b>En pantalla</b></p>
+<p>Señala octubre y noviembre en cada caso. Compara los puntos porcentuales y el porcentaje final. Las otras caídas son menores. Si David pregunta por los descuentos, explica que haría falta identificar las ventas con promoción y compararlas con ventas similares.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py</a></p>
 </aside>
 </section>
 
 <!-- 17 -->
-<section id="comprobado" data-steps="3">
-<h2>Qué está comprobado y qué falta</h2>
-<div class="method three">
-<div class="dim" data-at="0" style="--c:#2f9d70"><h3>Ensayo</h3><code>Hecho</code><p class="soft">Validación, tests y despliegue en modo de ensayo, en local</p></div>
-<div class="dim" data-at="1" style="--c:#f4c430"><h3>Real</h3><code>Hecho</code><p class="soft">Data Agent publicado sobre una F2 y el gráfico en Copilot con sus respuestas, con una persona</p></div>
-<div class="dim" data-at="2" style="--c:#d91c24"><h3>Falta</h3><code style="color:#b3141b">Pendiente</code><p class="soft">Varias personas con roles distintos y diez intentos por pregunta</p></div>
-</div>
-<p class="rules in" data-at="3"><b>Comprobado con datos reales:</b> una persona, seis preguntas y un intento por pregunta.</p>
+<section id="prueba">
+<h2>¿Hasta dónde llega nuestra prueba?</h2>
+<div class="proof"><div class="card"><span class="badge">Verificado</span><h3>48 valores</h3><p>Comparamos las cifras de la presentación con el CSV: cuatro regiones durante doce meses.</p></div>
+<div class="card"><span class="badge y">Probado</span><h3>Copilot y Fabric</h3><p>El widget dibuja en Copilot web lo que responde el Data Agent real. Una persona, un intento por pregunta.</p></div>
+<div class="card"><span class="badge p">Pendiente</span><h3>Permisos</h3><p>Falta probar dos cuentas con roles de región distintos y repetir cada pregunta diez veces.</p></div></div>
+<p class="note"><b>El widget funciona en Copilot con el Data Agent real.</b> Los datos de Contoso son sintéticos.</p>
 <aside class="notes">
-<p>Actualizad esta diapositiva antes de la sesión: refleja el estado a 19 de diciembre de 2026.</p>
-<p>Hechas: V01 a V03, el Data Agent real desplegado y publicado sobre una F2 creada con Terraform. Responde en inglés y da las mismas cifras que el CSV. V06 se hizo antes con un servidor de respuestas preparadas, retirado el 19 de diciembre: la demo ya no usa nada simulado.</p>
-<p>Desde el 19 de diciembre, además, el servidor pregunta al Data Agent con la identidad de quien está en Copilot y el gráfico dibuja esas respuestas. Las seis preguntas se comportaron como se esperaba, pero con un solo intento cada una y una sola persona.</p>
-<p>Pendientes V05 y V07, y V04 en parte, en specs/001-graficos-conversacionales/tasks.md. Falta sobre todo comprobar que dos personas con roles distintos ven solo su región, y medir cuántas veces de diez cumple el contrato cada pregunta.</p>
+<p><b>17 · Érika · 36:00 a 38:00</b></p>
+<p><b>Guion</b></p>
+<p>Tenemos doce meses y cuatro regiones. Son 48 cruces. Hemos contrastado las cifras de la presentación con los datos del caso. Y hemos seguido la pregunta hasta Fabric y vuelta: el gráfico de Copilot dibuja la respuesta del Data Agent real. Falta probarlo con varias personas y repetirlo.</p>
+<p><b>En pantalla</b></p>
+<p>Estado a 19 de diciembre de 2026: una persona y un intento por pregunta. Si cambia antes de grabar, actualizad esta diapositiva. Evitad mostrar tokens o identificadores del tenant.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py</a></p>
 </aside>
 </section>
 
 <!-- 18 -->
-<section id="decidir" class="block" data-background-color="#0b3b29" style="color:#fff">
-<h2>Decidir</h2>
-<p>Qué puedes prometer hoy y qué tienes que probar antes.</p>
+<section id="seguridad" class="section">
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="lead"><p class="kicker">04<i>/</i>Seguridad en Fabric</p><h2>Un momento,<br>David…</h2><p>Si solo puedo consultar Madrid, ¿qué hace Andalucía en mi gráfico?</p></div>
+<img class="art" src="assets/erika-lupa.webp" alt="Érika Cepeda revisa los permisos con una lupa">
 <aside class="notes">
-<p>Último bloque: seguridad, límites y por dónde empezar.</p>
+<p><b>18 · Érika · 38:00 a 38:45</b></p>
+<p><b>Guion</b></p>
+<p>Vale, David. Acabo de ocultar Andalucía y la he vuelto a poner. Si yo solo puedo consultar Madrid, ¿qué hacía Andalucía en mi gráfico para empezar?</p>
+<p><b>En pantalla</b></p>
+<p>Pausa y pasa la palabra. Es una hipótesis para explicar permisos. En la demo se usan datos ficticios de las cuatro regiones y una cuenta que puede leerlas todas.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration">https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration</a></p>
 </aside>
 </section>
 
 <!-- 19 -->
-<section id="seguridad" data-steps="4">
-<h2>Cada persona ve lo suyo solo si lo configuras así</h2>
-<div class="versus"><div class="head"></div><div class="head">No filtra por región</div><div class="head" style="color:var(--fir)">Sí filtra</div>
-<div class="theme">Autenticación</div><div class="old" data-at="1"><i>La de quien creó el agente</i></div><div class="new" data-at="1">La de quien pregunta</div>
-<div class="theme">Rol en el workspace</div><div class="old" data-at="2"><i>Colaborador o superior</i></div><div class="new" data-at="2">Lector, con su rol de región</div>
-<div class="theme">Acceso a las tablas</div><div class="old" data-at="3"><i>SSO y permiso para leer OneLake</i></div><div class="new" data-at="3">Conexión con identidad fija, o reglas en OneLake</div>
-</div>
-<p class="punch in" data-at="4" style="margin-top:44px">Pruébalo con dos personas y la misma pregunta.</p>
+<section id="acceso">
+<h2>Ocultar una línea no protege los datos</h2>
+<table class="access"><thead><tr><th></th><th>Riesgo de acceso excesivo</th><th>Qué comprobar</th></tr></thead>
+<tbody><tr><td>Autenticación</td><td>Credenciales de quien lo creó</td><td>Identidad de quien pregunta</td></tr>
+<tr><td>Rol en el workspace</td><td>Permiso de escritura</td><td>Lectura y rol de región</td></tr>
+<tr><td>Acceso a las tablas</td><td>Lectura directa sin restricciones</td><td>Reglas de OneLake o identidad fija según el diseño</td></tr></tbody></table>
+<p class="punch">Repite la pregunta con dos cuentas y revisa también las filas que recibe el widget.</p>
 <aside class="notes">
-<p>Primera fila: en Copilot Studio, la autenticación Maker da a todo el mundo el acceso de quien creó el agente.</p>
-<p>Segunda: los roles del modelo semántico no se aplican a quien tiene permiso de escritura sobre él, y eso incluye Colaborador, Miembro y Administrador.</p>
-<p>Tercera: con Direct Lake y SSO, la persona necesita permiso de lectura sobre los datos, así que podría leerlos sin pasar por el modelo. Microsoft recomienda definir las reglas en la seguridad de OneLake, o una conexión con identidad fija si las reglas están en el modelo.</p>
-<p>Fuente: learn.microsoft.com/fabric/fundamentals/direct-lake-security-integration</p>
+<p><b>19 · David · 38:45 a 40:30</b></p>
+<p><b>Guion</b></p>
+<p>Queremos que el modelo reciba la identidad adecuada y aplique la seguridad por filas. Para probarlo usaríamos dos cuentas de lectura con regiones distintas. Pediríamos todas las regiones con ambas y revisaríamos también las filas que recibe la interfaz.</p>
+<p><b>En pantalla</b></p>
+<p>Distingue autenticación, permisos de escritura y acceso directo a los datos en OneLake. Un filtro visual no impide leer el resto de la respuesta. Esta prueba sigue pendiente (V05). David es administrador del workspace y Érika colaboradora, así que la seguridad por filas no se aplica a ninguno de los dos. Hace falta una cuenta de lectura asignada a un rol de región. Los datos de la demo son sintéticos.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration">https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration</a></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
 <!-- 20 -->
-<section id="prudencia">
-<h2>Qué no prometer todavía</h2>
-<div class="care">
-<div><h3>El gráfico en Teams</h3><p>Hay vías, pero la de esta demo está sin confirmar. Pruébala antes de anunciarla.</p></div>
-<div><h3>Que el agente acierte siempre</h3><p>Prepara preguntas con respuesta conocida y mide cuántas acierta.</p></div>
-<div><h3>Que los datos no salen de Fabric</h3><p>Al preguntar desde fuera, la respuesta puede salir del límite de cumplimiento o de la región.</p></div>
-<div><h3>Que esto no va a cambiar</h3><p>Una parte está en vista previa, y hay páginas oficiales que se contradicen.</p></div>
-</div>
+<section id="empresa">
+<h2>¿Lo pondrías mañana en tu empresa?</h2>
+<div class="grid4"><div class="card"><span class="dot">1</span><div><b>Canal de destino</b><p>Repite la prueba en la aplicación que usará el equipo.</p></div></div>
+<div class="card"><span class="dot g">2</span><div><b>Exactitud</b><p>Compara cada cifra con la medida de Fabric y los mismos filtros.</p></div></div>
+<div class="card"><span class="dot y">3</span><div><b>Recorrido de los datos</b><p>Revisa qué información sale de Fabric y dónde se procesa.</p></div></div>
+<div class="card"><span class="dot k">4</span><div><b>Respuesta incompleta</b><p>Comprueba qué ve la persona si el servidor rechaza el gráfico.</p></div></div></div>
 <aside class="notes">
-<p>El resumen de la sesión menciona Teams: aquí es donde se explica qué vías existen y cuál falta por confirmar.</p>
-<p>Sobre los datos: lo dice la página de ajustes del tenant para Data Agents. Habladlo con quien lleve el cumplimiento antes de abrirlo.</p>
-<p>Contradicciones encontradas: consultas de ejemplo en modelos semánticos y uso de service principals para preguntar. Están en docs/CAPABILITIES.md.</p>
+<p><b>20 · Érika · 40:30 a 43:00</b></p>
+<p><b>Guion</b></p>
+<p>Si mañana me pedís esto en vuestra empresa, primero os preguntaré en qué aplicación trabajáis, con qué cuenta y qué información puede salir de Fabric. Después repetiría la misma pregunta en ese cliente y comprobaría qué pasa cuando el gráfico falla.</p>
+<p><b>En pantalla</b></p>
+<p>Recuerda que con el Data Agent real solo hemos probado Copilot web, con el agente declarativo. En Teams web solo se ensayó el widget con respuestas preparadas. Con Copilot Studio habría que repetir la prueba en el canal de destino. Revisa las condiciones del tenant y el recorrido de los datos antes de usar información real.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals">https://learn.microsoft.com/en-us/fabric/data-science/data-agent-visuals</a></p>
+<p><a href="https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps">https://learn.microsoft.com/en-us/plugins/plugin-mcp-apps</a></p>
+<p><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration">https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration</a></p>
 </aside>
 </section>
 
 <!-- 21 -->
-<section id="cierre" data-steps="4">
-<h2>De la pregunta a la decisión, en la misma conversación</h2>
-<div class="two ideas"><ul class="points"><li><h3>Empieza por el modelo semántico</h3><p>Si la medida está mal, el gráfico la hace más creíble.</p></li>
-<li><h3>Que Copilot no copie las cifras</h3><p>La herramienta recibe la pregunta y el servidor valida los datos.</p></li>
-<li><h3>Comprueba el canal antes de prometerlo</h3><p>No todos los chats saben dibujar.</p></li>
-<li><p>Código, especificación y fuentes:<br><a href="https://github.com/davidop/fabric-data-agents-interactive-charts"><b>github.com/davidop/fabric-data-agents-interactive-charts</b></a></p></li></ul>
-<div class="todo"><h3>Para el lunes</h3><ol>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><path class="tick" data-at="1" d="M7 17 l7 8 l12 -17"/></svg><span>Revisa las medidas de un modelo semántico</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><path class="tick" data-at="2" d="M7 17 l7 8 l12 -17"/></svg><span>Escribe cinco preguntas con su respuesta correcta</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><path class="tick" data-at="3" d="M7 17 l7 8 l12 -17"/></svg><span>Házselas a un Data Agent en Fabric</span></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><path class="tick" data-at="4" d="M7 17 l7 8 l12 -17"/></svg><span>Después, decide dónde quieres ver el gráfico</span></li>
-</ol></div></div>
+<section id="dos-llamadas">
+<h2>Al final, hice dos llamadas</h2>
+<div class="calls"><div><ol><li><span class="dot">1</span><div><b>Andalucía tuvo el margen más bajo</b><p>Cerró noviembre con un 17,7 %.</p></div></li>
+<li><span class="dot g">2</span><div><b>Cataluña perdió más puntos</b><p>Pasó del 34,4 % al 20,2 % en un mes.</p></div></li>
+<li><span class="dot y">3</span><div><b>La causa sigue abierta</b><p>¿Qué ventas tuvieron promoción?</p></div></li></ol>
+<p class="repo-box">Código, especificación y fuentes<br><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">Abrir el repositorio de la charla</a></p></div>
+<div class="try"><p class="kicker">Pruébalo</p><ol><li><span class="dot y">1</span>Elige una medida del modelo</li><li><span class="dot y">2</span>Calcula un resultado conocido</li><li><span class="dot y">3</span>Pregunta al agente en Fabric</li><li><span class="dot y">4</span>Contrasta la tabla en Copilot</li></ol></div></div>
 <aside class="notes">
-<p>Tres ideas y una tarea.</p>
-<p>La tarea no necesita nada de lo que hemos construido: con un modelo semántico y cinco preguntas ya se sabe si merece la pena seguir.</p>
+<p><b>21 · Ambos · 43:00 a 44:30</b></p>
+<p><b>Guion</b></p>
+<p>David · Érika, ¿te he acertado con el regalo?</p>
+<p>Érika · Sí. Te pedí un gráfico y ahora puedo explicar a quién voy a llamar y por qué. Y lo que más me gusta es que si alguien me pregunta de dónde sale ese 17,7 %, sé qué medida ir a buscar en Fabric.</p>
+<p><b>En pantalla</b></p>
+<p>Muestra el enlace al repositorio. Recuerda qué está probado: el Data Agent real en Copilot web, con una persona y un intento por pregunta. Si podéis, cerrad con los dos en cámara.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py">https://github.com/davidop/fabric-data-agents-interactive-charts/blob/main/scripts/data/check_margin.py</a></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
 <!-- 22 -->
-<section id="gracias" class="hero dark thanks" data-background-color="#0b3b29">
-<div><div class="event"><img src="assets/fuge.webp" alt="Fabric User Group ESP"><span>Comparte tu conocimiento…<br>¡regala Fabric!</span></div>
-<h1>¡Muchas gracias!</h1>
-<p>¿Alguna pregunta?</p>
-<p>El código está en<br><a href="https://github.com/davidop/fabric-data-agents-interactive-charts"><b>github.com/davidop/fabric-data-agents-interactive-charts</b></a></p>
-<p class="small">Organizan Toni Ferrà, Mónica Mesa y Rafa Báguena.<br><a href="https://www.youtube.com/@FabricUserGroupESP">youtube.com/@FabricUserGroupESP</a></p></div>
-<svg class="gift" viewBox="0 0 600 600" role="img" aria-label="De un regalo sale un código QR que lleva a linktr.ee/FabricUserGroupESP">
-<defs><linearGradient id="r" x2="1" y2="1"><stop stop-color="#e5242c"/><stop offset="1" stop-color="#b3141b"/></linearGradient><clipPath id="above"><rect x="-100" y="-200" width="800" height="640"/></clipPath></defs>
-<path d="M112 404H468V444H112Z" fill="#7d0c12"/>
-<g clip-path="url(#above)"><g class="sheet"><rect x="150" y="70" width="280" height="420" rx="10" fill="#fff"/><image href="assets/qr-fuge.png" x="166" y="86" width="248" height="248"/><g fill="#132a20" text-anchor="middle"><text x="290" y="362" style="font-size:19px">linktr.ee/</text><text x="290" y="387" style="font-size:19px">FabricUserGroupESP</text></g></g></g>
-<path d="M112 438H468V584Q468 596 456 596H124Q112 596 112 584Z" fill="#c9171f"/><rect x="264" y="438" width="52" height="158" fill="#f4c430"/>
-<g class="lid"><rect x="92" y="384" width="396" height="50" rx="8" fill="#e5242c"/><rect x="264" y="384" width="52" height="50" fill="#f4c430"/>
-<g fill="#f4c430" stroke="#b98a0c" stroke-width="2"><path d="M290 384Q216 318 202 358Q196 396 290 384Z"/><path d="M290 384Q364 318 378 358Q384 396 290 384Z"/><circle cx="290" cy="380" r="15"/></g></g></svg>
+<section id="gracias" class="dark thanks" data-background-color="#0b3b29">
+<div class="brand"><img src="assets/fuge.webp" alt="Logotipo de Fabric User Group ESP"><span>Fabric<br>User Group<br>ESP</span></div>
+<div class="center"><small>Comparte tu conocimiento... ¡regala Fabric!</small><h1>¡Muchas gracias!</h1><p>¿Alguna pregunta? • youtube.com/@FabricUserGroupESP</p><div class="ribbon"><i></i><i></i><i></i></div></div>
+<div class="orgs"><small>Organizan</small><b>Toni Ferrà</b><b>Mónica Mesa</b><b>Rafa Báguena</b>Microsoft Data Platform MVPs<br><span style="color:#f4c430;font-weight:750">#FUGE</span><img class="mvp" src="assets/mvp.webp" alt="Logotipo de Microsoft MVP"></div>
+<img class="santas" src="assets/santas.webp" alt="Ilustración de David, Érika y un compañero vestidos de Papá Noel">
+<div class="qr"><img src="assets/qr-fuge.png" alt="Código QR del enlace de Fabric User Group ESP">¡Síguenos!<small>linktr.ee/FabricUserGroupESP</small></div>
 <aside class="notes">
-<p>Gracias. Turno de preguntas.</p>
-<p>Si preguntan por Power BI: un informe sigue siendo la respuesta para lo que se consulta cada día. Esto es para la pregunta que no tiene informe.</p>
+<p><b>22 · Ambos · 44:30 a 45:00</b></p>
+<p><b>Guion</b></p>
+<p>Érika · Os dejamos un último reto para estas fiestas. Cuando alguien os diga que una región va peor, preguntadle «¿Peor que quién o peor que cuándo?».</p>
+<p>David · Gracias a Fabric User Group España y a quienes nos estáis viendo.</p>
+<p>Ambos · ¡Felices fiestas!</p>
+<p><b>En pantalla</b></p>
+<p>Mirad a cámara y dejad cinco segundos de cierre con el QR del evento.</p>
+<p><b>Fuentes</b></p>
+<p><a href="https://github.com/davidop/fabric-data-agents-interactive-charts">https://github.com/davidop/fabric-data-agents-interactive-charts</a></p>
 </aside>
 </section>
 
@@ -372,6 +489,7 @@
 <script src="vendor/reveal/plugin/notes/notes.js"></script>
 <script src="data.js"></script>
 <script src="chart.js"></script>
+<script src="margin.js"></script>
 <script src="deck.js"></script>
 </body>
 </html>
