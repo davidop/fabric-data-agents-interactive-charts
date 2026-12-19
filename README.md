@@ -109,9 +109,9 @@ Especificación, seguridad y decisiones
 <td colspan="4" align="center">
 <strong>🎅🏻 Santa's Data Lab</strong><br/>
 Conviértete en el analista de datos de Papá Noel y explora seis misiones empresariales mediante visualizaciones interactivas, datos sintéticos y respuestas preparadas, sin necesidad de activar Fabric.<br/>
-<a href="slides/santas-data-lab.html">Código fuente de la experiencia</a> ·
+<a href="https://davidop.github.io/fabric-data-agents-interactive-charts/santas-data-lab.html">Abrir el laboratorio</a> ·
 <a href="docs/review/erika-session-materials/">Materiales de revisión de la sesión</a><br/>
-<small>La experiencia está pendiente de integración y despliegue en GitHub Pages; no se presenta aquí como publicada. Ejecución local: <code>python3 -m http.server 8000 --directory slides</code> y abre <code>http://127.0.0.1:8000/santas-data-lab.html</code>. No consulta un agente real.</small>
+<small>Recurso educativo, no la demo de la sesión: usa respuestas preparadas con los datos sintéticos y no consulta ningún agente. La demo usa el Data Agent real. Ejecución local: <code>python3 -m http.server 8000 --directory slides</code> y abre <code>http://127.0.0.1:8000/santas-data-lab.html</code>. No consulta un agente real.</small>
 </td>
 </tr>
 </table>
