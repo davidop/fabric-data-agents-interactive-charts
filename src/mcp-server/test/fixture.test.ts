@@ -14,3 +14,9 @@ test("ante una pregunta desconocida no improvisa: dice cuáles sabe responder", 
   assert.equal(chart, null);
   assert.match(text, /Compara los ingresos de 2025 por región/);
 });
+
+test("reconoce también la pregunta en inglés, como la envía el agente al Data Agent", async () => {
+  const spanish = await fixture.ask("¿Qué peso tiene cada producto en los ingresos?");
+  assert.equal(await fixture.ask("What share of revenue does each product have?"), spanish);
+  assert.doesNotMatch(spanish, /^# /m);
+});

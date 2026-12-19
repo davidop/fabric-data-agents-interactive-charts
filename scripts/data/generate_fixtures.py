@@ -89,8 +89,9 @@ def render(solution: dict) -> dict[str, str]:
     sales = load_sales(solution["dataset"])
     answers = {}
     for item in solution["demo_questions"]:
+        heading = f"# {item['question']}\n# {item['question_en']}"
         if item["chart"] is None:
-            answers[item["id"]] = (f"# {item['question']}\n\nNo puedo responder: solo tengo ventas de "
+            answers[item["id"]] = (f"{heading}\n\nNo puedo responder: solo tengo ventas de "
                                    f"{solution['dataset']['year']} y no hay previsiones en el modelo.\n")
             continue
         rows = aggregate(sales, item["dimensions"], item["measure"])
@@ -106,7 +107,7 @@ def render(solution: dict) -> dict[str, str]:
         fields = [f"  {json.dumps(key)}: {json.dumps(value, ensure_ascii=False)}," for key, value in header.items()]
         lines = ",\n".join(f"    {json.dumps(row, ensure_ascii=False)}" for row in rows)
         block = "\n".join(["{", *fields, '  "rows": [', lines, "  ],", '  "truncated": false', "}"])
-        answers[item["id"]] = f"# {item['question']}\n\n{conclusion}\n\n```json\n{block}\n```\n"
+        answers[item["id"]] = f"{heading}\n\n{conclusion}\n\n```json\n{block}\n```\n"
     return answers
 
 

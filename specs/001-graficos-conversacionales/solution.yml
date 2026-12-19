@@ -81,30 +81,35 @@ chart_spec:
 demo_questions:
   - id: Q1
     question: ¿Cómo evolucionaron los ingresos mes a mes en 2025?
+    question_en: "How did revenue evolve month by month in 2025?"
     chart: line
     measure: Ingresos
     dimensions: [Mes]
     rows: 12
   - id: Q2
     question: Compara los ingresos de 2025 por región.
+    question_en: "Compare 2025 revenue by region."
     chart: column
     measure: Ingresos
     dimensions: [Región]
     rows: 4
   - id: Q3
     question: Desglosa los ingresos de cada región por producto.
+    question_en: "Break down each region's revenue by product."
     chart: stackedColumn
     measure: Ingresos
     dimensions: [Región, Producto]
     rows: 20
   - id: Q4
     question: ¿Qué peso tiene cada producto en los ingresos?
+    question_en: "What share of revenue does each product have?"
     chart: pie
     measure: Ingresos
     dimensions: [Producto]
     rows: 5
   - id: Q5
     question: ¿Cómo evolucionó el porcentaje de margen de cada región mes a mes?
+    question_en: "How did each region's margin percentage evolve month by month?"
     chart: line
     measure: Margen %
     dimensions: [Mes, Región]
@@ -112,4 +117,5 @@ demo_questions:
   # Sin respuesta en los datos: devuelve texto y ningún gráfico (RF-07).
   - id: Q6
     question: ¿Qué ventas tendremos en 2027?
+    question_en: "What sales will we have in 2027?"
     chart: null

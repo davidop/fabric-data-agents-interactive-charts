@@ -10,6 +10,27 @@ provision:
       name: Gráficos de ventas
     writeToEnvironmentFile:
       teamsAppId: TEAMS_APP_ID
+  # Configuración OAuth de Copilot para el servidor con datos reales (T37). No tiene proveedor de Terraform:
+  # se borra en el portal para desarrolladores de Teams. Con datos simulados, quita este paso.
+  - uses: oauth/register
+    with:
+      name: graficos-ventas-fabric
+      appId: ${{TEAMS_APP_ID}}
+      clientId: ${{MCP_CLIENT_ID}}
+      clientSecret: ${{SECRET_MCP_CLIENT_SECRET}}
+      authorizationUrl: https://login.microsoftonline.com/${{ENTRA_TENANT_ID}}/oauth2/v2.0/authorize
+      tokenUrl: https://login.microsoftonline.com/${{ENTRA_TENANT_ID}}/oauth2/v2.0/token
+      refreshUrl: https://login.microsoftonline.com/${{ENTRA_TENANT_ID}}/oauth2/v2.0/token
+      scope: api://${{MCP_CLIENT_ID}}/mcp.access,offline_access
+      flow: authorizationCode
+      identityProvider: Custom
+      isPKCEEnabled: true
+      tokenExchangeMethodType: PostRequestBody
+      baseUrl: ${{MCP_SERVER_URL}}
+      # Con una app concreta, Copilot no encuentra la configuración y cada llamada da 404.
+      applicableToApps: AnyApp
+    writeToEnvironmentFile:
+      configurationId: MCP_AUTH_ID
 
   - uses: teamsApp/zipAppPackage
     with:

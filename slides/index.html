@@ -274,13 +274,14 @@
 <div class="method three">
 <div class="dim" data-at="0" style="--c:#2f9d70"><h3>Ensayo</h3><code>Hecho</code><p class="soft">Validación, tests y despliegue en modo de ensayo, en local</p></div>
 <div class="dim" data-at="1" style="--c:#f4c430"><h3>Simulado</h3><code>Hecho</code><p class="soft">Terraform, notebook, servidor MCP, widget y conexión con Fabric, contra servicios simulados</p></div>
-<div class="dim" data-at="2" style="--c:#d91c24"><h3>Real</h3><code style="color:#b3141b">En parte</code><p class="soft">El Data Agent ya responde con datos reales. El gráfico se ve en Copilot, con datos simulados. Falta unirlos</p></div>
+<div class="dim" data-at="2" style="--c:#d91c24"><h3>Real</h3><code style="color:#b3141b">En parte</code><p class="soft">El gráfico ya dibuja en Copilot lo que responde el Data Agent real. Falta probarlo con varias personas y roles</p></div>
 </div>
-<p class="rules in" data-at="3"><b>Lo simulado lleva etiqueta.</b> Las cifras del gráfico son preparadas. El agente real coincide en la primera pregunta.</p>
+<p class="rules in" data-at="3"><b>Lo simulado lleva etiqueta.</b> Con datos reales, seis preguntas y un solo intento por pregunta.</p>
 <aside class="notes">
-<p>Actualizad esta diapositiva antes de la sesión: refleja el estado a 18 de diciembre de 2026.</p>
-<p>Hechas: V06, el gráfico en Microsoft 365 Copilot con respuestas preparadas y sin autenticación, y V01 a V03, el Data Agent real desplegado y publicado sobre una F2 creada con Terraform. Responde en inglés y en la primera pregunta da las mismas cifras que el CSV.</p>
-<p>Pendientes V04, V05 y V07, en specs/001-graficos-conversacionales/tasks.md. Falta sobre todo que el servidor pregunte al agente real con la identidad de cada persona.</p>
+<p>Actualizad esta diapositiva antes de la sesión: refleja el estado a 19 de diciembre de 2026.</p>
+<p>Hechas: V06, el gráfico en Microsoft 365 Copilot con respuestas preparadas y sin autenticación, y V01 a V03, el Data Agent real desplegado y publicado sobre una F2 creada con Terraform. Responde en inglés y da las mismas cifras que el CSV.</p>
+<p>Desde el 19 de diciembre, además, el servidor pregunta al Data Agent con la identidad de quien está en Copilot y el gráfico dibuja esas respuestas. Las seis preguntas se comportaron como se esperaba, pero con un solo intento cada una y una sola persona.</p>
+<p>Pendientes V05 y V07, y V04 en parte, en specs/001-graficos-conversacionales/tasks.md. Falta sobre todo comprobar que dos personas con roles distintos ven solo su región, y medir cuántas veces de diez cumple el contrato cada pregunta.</p>
 </aside>
 </section>
 

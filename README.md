@@ -313,25 +313,12 @@ Para borrarlo todo, ejecuta `terraform destroy` en `infra/terraform` y después 
 
 ### Conecta el servidor MCP con tu Data Agent
 
+El servidor pregunta a Fabric con la identidad de cada persona (*on-behalf-of*). Si falta algún dato de la configuración, no arranca. La aplicación de Entra que necesita, con el permiso `mcp.access`, el delegado `DataAgent.Execute.All` y su consentimiento, la crea Terraform: está en el [apartado de Copilot](#llévalo-a-microsoft-365-copilot).
+
 <details>
-  <summary>Registro en Entra y configuración (sin verificar todavía contra un tenant real)</summary>
+  <summary>Arrancarlo en tu equipo (sin probar: la demo lo ejecuta en Azure Container Apps)</summary>
 
-El servidor pregunta a Fabric con la identidad de cada persona (*on-behalf-of*). Si falta algún dato de la configuración, no arranca.
-
-**1. Registra una aplicación en Microsoft Entra**
-
-- En **Exponer una API**, usa el identificador `api://<client-id>` y crea el permiso `mcp.access`.
-- En el **manifiesto**, pon `requestedAccessTokenVersion` a `2`.
-- En **Permisos de API**, añade el permiso delegado `DataAgent.Execute.All` de Power BI Service. Es el que [documenta Foundry](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-user-delegation) para este caso.
-- En **Certificados y secretos**, crea un secreto.
-
-Después, una persona administradora debe dar el consentimiento al permiso de Fabric, o permitir que cada usuario lo dé.
-
-**2. Configura el servidor**
-
-Copia `.env.sample` como `.env`, que Git ignora, y rellena la segunda parte. `PUBLIC_URL` es la dirección https de tu túnel, que se abre en el [apartado siguiente](#llévalo-a-microsoft-365-copilot).
-
-**3. Arráncalo**
+Copia `.env.sample` como `.env`, que Git ignora, y rellena la segunda parte con las salidas de Terraform (`entra_client_id`, `entra_tenant_id` y `entra_client_secret`). `PUBLIC_URL` es la dirección https pública por la que llega Copilot.
 
 ```bash
 npm run build --prefix src/widget
@@ -362,7 +349,8 @@ Cualquiera que conozca esa dirección puede consultar el servidor. Es aceptable 
 En tu equipo:
 
 1. En `src/m365-agent/appPackage/ai-plugin.json`, cambia `auth` por `{ "type": "None" }`. Copilot lo admite [solo para desarrollo](https://learn.microsoft.com/plugins/plugin-mcp-apps#mcp-server-requirements-for-mcp-apps). No subas ese cambio.
-2. Copia `src/m365-agent/env/.env.dev.sample` como `.env.dev` y rellena `MCP_SERVER_URL` con la dirección del puerto y `/mcp` al final. Deja `MCP_AUTH_ID` vacío.
+2. En `src/m365-agent/m365agents.yml`, quita el paso `oauth/register`: solo hace falta con datos reales. No subas ese cambio.
+3. Copia `src/m365-agent/env/.env.dev.sample` como `.env.dev` y rellena `MCP_SERVER_URL` con la dirección del puerto y `/mcp` al final. Deja vacíos los demás valores.
 
 **3. Cárgalo en tu cuenta**
 
@@ -467,39 +455,73 @@ terraform destroy
 ### Llévalo a Microsoft 365 Copilot
 
 <details>
-  <summary>Túnel, autenticación y carga del agente (sin verificar todavía contra un tenant real)</summary>
+  <summary>Servidor con datos reales, aplicación de Entra y agente con inicio de sesión (probado el 19 de diciembre de 2026)</summary>
 
-Necesitas permiso para cargar aplicaciones personalizadas, Visual Studio Code con [Microsoft 365 Agents Toolkit](https://aka.ms/M365AgentsToolkit) y la CLI de [dev tunnels](https://learn.microsoft.com/azure/developer/dev-tunnels/get-started).
+Necesitas el Data Agent publicado (pasos anteriores), una suscripción de Azure, permiso de administrador en Entra para el consentimiento y permiso para subir aplicaciones personalizadas. Todo lo que crea Terraform se borra con `terraform destroy`.
 
-**1. Abre un túnel hasta el servidor**
+**1. Imagen del servidor**
 
-```bash
-devtunnel user login
-devtunnel host --port-numbers 3000 --allow-anonymous --host-header localhost
+Lanza el workflow `image` en GitHub Actions y copia el valor de `image` que muestra al terminar.
+
+**2. Servidor y aplicación de Entra**
+
+En `infra/container-app`, crea un archivo `fabric.tfvars`, que Git ignora:
+
+```hcl
+image = "ghcr.io/<propietario>/fabric-data-agents-interactive-charts@sha256:<resumen>"
+name  = "graficos-ventas-fabric"
+fabric = {
+  data_agent_mcp_url = "<endpoint que muestra publish_agent.py>"
+}
 ```
 
-> [!CAUTION]
-> El túnel publica lo que haya en ese puerto. Antes de abrirlo, comprueba que el 3000 lo ocupa este servidor y no otro programa. Algunas empresas bloquean dev tunnels en sus equipos: pide permiso antes de usarlo.
+```bash
+cd infra/container-app
+terraform workspace new fabric
+terraform plan -var-file=fabric.tfvars -out fabric.tfplan
+terraform apply fabric.tfplan
+```
 
-`--allow-anonymous` permite que Copilot llegue al túnel. Con el adaptador `fabric`, el servidor sigue pidiendo el token de cada persona. Usa la dirección https que aparece como `PUBLIC_URL` y cierra el túnel al terminar.
+Crea once recursos:
+- **La aplicación de Entra**, que expone el permiso `mcp.access`, pide el delegado `DataAgent.Execute.All` de Power BI Service y acepta la dirección de retorno de Copilot.
+- **Su secreto.** Queda en el estado local de Terraform, que Git ignora.
+- **El consentimiento de administrador para todo el tenant**, sobre `mcp.access`, `DataAgent.Execute.All`, `openid` y `offline_access`. Así nadie ve una petición de permisos.
+- **El servidor en modo `fabric`**, en su propio grupo de recursos. Recibe el secreto como secreto del contenedor.
 
-**2. Registra la autenticación**
+El servidor simulado vive en el workspace `default` y no cambia.
 
-En el [portal de desarrolladores de Teams](https://dev.teams.microsoft.com/tools), abre **Microsoft Entra SSO client ID registration** y crea un registro con la dirección del servidor, el *client ID* de tu aplicación y el permiso `mcp.access`. Con los dos valores que devuelve:
+**3. Agente con inicio de sesión**
 
-- Guarda el ID del registro: es `MCP_AUTH_ID`.
-- Añade el *Application ID URI* a `identifierUris`, en el manifiesto de tu aplicación de Entra. No quites el que ya tenías.
+1. Copia `src/m365-agent/env/.env.dev.sample` como `.env.dev` y rellena `MCP_SERVER_URL`, `MCP_CLIENT_ID` y `ENTRA_TENANT_ID` con las salidas de Terraform.
+2. Provisiona el agente pasando el secreto solo a ese comando:
 
-En esa misma aplicación, añade la dirección de retorno y el cliente autorizado que indica la [guía de Microsoft](https://learn.microsoft.com/plugins/plugin-authentication-entra-sso#step-3-update-the-entra-app-registration).
+   ```bash
+   cd src/m365-agent
+   SECRET_MCP_CLIENT_SECRET="$(terraform -chdir=../../infra/container-app output -raw entra_client_secret)" \
+     npx @microsoft/m365agentstoolkit-cli@1.1.19 provision --env dev
+   ```
 
-**3. Carga el agente**
+   El paso `oauth/register` crea la configuración OAuth de Copilot y guarda su ID en `MCP_AUTH_ID`. Esa configuración no tiene proveedor de Terraform: se borra en el [portal para desarrolladores de Teams](https://dev.teams.microsoft.com/tools), en **OAuth client registration**.
 
-1. Copia `src/m365-agent/env/.env.dev.sample` como `.env.dev` y rellena `MCP_SERVER_URL`, con `/mcp` al final, y `MCP_AUTH_ID`.
-2. Abre la carpeta `src/m365-agent` en Visual Studio Code.
-3. En Agents Toolkit, inicia sesión en Microsoft 365 y pulsa **Provision**.
-4. Abre [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat), elige **Gráficos de ventas** y haz una pregunta.
+**4. Pregunta**
 
-Para ver solo el gráfico, sin Fabric ni Entra, sigue [estos otros pasos](#míralo-en-microsoft-365-copilot-con-datos-simulados).
+Abre [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat), elige **Gráficos de ventas** y haz una pregunta, en español o en inglés: el agente la pasa en inglés, el único idioma que admite el Data Agent. La primera vez:
+1. Pulsa **Iniciar sesión** y elige tu cuenta.
+2. Pulsa **Permitir**.
+
+Cada respuesta tarda entre 20 y 60 segundos.
+
+**5. Recoge**
+
+```bash
+npx @microsoft/m365agentstoolkit-cli@1.1.19 uninstall -i false --mode title-id --title-id <M365_TITLE_ID>
+cd ../../infra/container-app
+terraform workspace select fabric
+terraform destroy -var-file=fabric.tfvars
+terraform workspace select default
+```
+
+Después, borra la configuración OAuth en el portal para desarrolladores de Teams.
 
 Si el gráfico no aparece, escribe `-developer on` en el chat para ver qué ha ocurrido y consulta la [guía de problemas](https://learn.microsoft.com/plugins/plugin-mcp-apps-troubleshooting).
 

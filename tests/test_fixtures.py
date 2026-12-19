@@ -22,3 +22,10 @@ def test_each_answer_carries_the_rows_of_the_contract(question):
         assert blocks == []
     else:
         assert len(json.loads(blocks[0])["rows"]) == question["rows"]
+
+
+@pytest.mark.parametrize("question", SOLUTION["demo_questions"], ids=lambda question: question["id"])
+def test_each_answer_also_matches_the_english_question(question):
+    """RNF-03: el agente pasa la pregunta en inglés al Data Agent."""
+    answer = generate_fixtures.render(SOLUTION)[question["id"]]
+    assert answer.startswith(f"# {question['question']}\n# {question['question_en']}\n\n")

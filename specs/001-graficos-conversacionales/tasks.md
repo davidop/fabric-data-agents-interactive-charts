@@ -64,16 +64,16 @@ Cada tarea indica los requisitos que cubre y el artefacto que la demuestra. La p
 
 - [x] T35 (RF-06): aceptar columnas con el nombre de su tabla delante, como las devuelve el agente real → `src/mcp-server/src/chart-spec.ts`
 - [x] T36 (RNF-12): crear y borrar con Terraform la aplicación de Entra y el servidor en modo `fabric` → `infra/container-app/main.tf`
-- [ ] T37 (RNF-05): registrar en Copilot la configuración OAuth del agente → `src/m365-agent/m365agents.yml`
+- [x] T37 (RNF-05): registrar en Copilot la configuración OAuth del agente → `src/m365-agent/m365agents.yml`
 
 ## Verificación contra un tenant real
 
-Están hechas V01 a V03 y V06, y V09 en parte. V06 y V09 usan datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
+Están hechas V01 a V03 y V06, y V04 y V09 en parte. V06 y V09 usan datos simulados. Hasta que se haga el resto, la charla lo presenta como pendiente.
 
 - [x] V01: `terraform apply` crea los dos workspaces. Hecho el 18 de diciembre de 2026, sobre la F2 de `infra/fabric-capacity`
 - [x] V02: `deploy.py --environment test` publica los cuatro ítems y el agente apunta al modelo semántico del workspace de destino. Hecho el 18 de diciembre de 2026. El smoke test tuvo que buscar el agente con la API, porque `fab` 1.9.0 no admite su ruta
 - [x] V03: `publish_agent.py --environment test` publica el agente y el endpoint MCP responde. Hecho el 18 de diciembre de 2026: la pregunta 1, en inglés, respondió en 20 s con las cifras del CSV, un bloque JSON y un CSV adjunto
-- [ ] V04: registrar qué devuelve el endpoint a las seis preguntas y cuántas veces, de diez intentos por pregunta, cumple `ChartSpec` (P-01, P-02)
+- [ ] V04: registrar qué devuelve el endpoint a las seis preguntas y cuántas veces, de diez intentos por pregunta, cumple `ChartSpec` (P-01, P-02). En parte: el 19 de diciembre de 2026, con un intento por pregunta, el endpoint devolvió datos que cumplen el contrato en las preguntas 1 a 5 y se negó a la 6, en 3 a 26 s. En Copilot, con el servidor en modo `fabric` y la identidad de una persona, se vieron los gráficos de las preguntas 1 y 5 y la negativa de la 6. Faltan los diez intentos
 - [ ] V05: con el modelo sobre una conexión de identidad fija (D-11), dos personas con roles distintos hacen la misma pregunta y cada una ve solo su región (P-03)
 - [x] V06: el widget se ve y responde en Microsoft 365 Copilot en el navegador. Hecho el 17 de diciembre de 2026 con el adaptador `fixture` y sin autenticación; el detalle está [más abajo](#registro-de-v06)
 - [ ] V07: comprobar qué muestra el agente declarativo al abrirlo desde Teams (P-04)

@@ -33,8 +33,9 @@ def test_copilot_discovers_the_tool_at_runtime():
 
 
 def test_package_has_no_environment_ids_or_urls():
-    """RNF-02: solo enlaces públicos a los esquemas y a este repositorio."""
-    allowed = ("https://developer.microsoft.com/", "https://aka.ms/", "https://github.com/davidop/")
+    """RNF-02: solo enlaces públicos a los esquemas, a este repositorio y al inicio de sesión de Entra, con el tenant como variable."""
+    allowed = ("https://developer.microsoft.com/", "https://aka.ms/", "https://github.com/davidop/",
+               "https://login.microsoftonline.com/${{ENTRA_TENANT_ID}}/")
     files = [path for pattern in ("appPackage/*.json", "appPackage/*.txt", "*.yml", "env/*.sample") for path in AGENT.glob(pattern)]
     assert len(files) == 6
     for path in files:
@@ -46,7 +47,11 @@ def test_package_has_no_environment_ids_or_urls():
 def test_every_placeholder_is_documented_without_a_value():
     used = {name for path in [*PACKAGE.glob("*.json"), AGENT / "m365agents.yml"] for name in PLACEHOLDER.findall(path.read_text(encoding="utf-8"))}
     sample = dict(line.split("=", 1) for line in (AGENT / "env/.env.dev.sample").read_text(encoding="utf-8").splitlines() if "=" in line and not line.startswith("#"))
-    assert used - set(sample) == set()
+    # Un secreto no va en el archivo: se pasa al ejecutar provision, y la plantilla lo explica.
+    sample_text = (AGENT / "env/.env.dev.sample").read_text(encoding="utf-8")
+    secrets = {name for name in used if name.startswith("SECRET_")}
+    assert {name for name in secrets if name not in sample_text} == set()
+    assert used - secrets - set(sample) == set()
     assert {name: value for name, value in sample.items() if value} == {"TEAMSFX_ENV": "dev"}
 
 

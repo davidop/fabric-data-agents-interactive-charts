@@ -4,10 +4,12 @@ import type { DataAgent } from "./index.ts";
 
 const FOLDER = new URL("../../fixtures/", import.meta.url);
 
-/** Cada archivo lleva la pregunta en la primera línea y, debajo, la respuesta. */
+/** Cada archivo lleva la pregunta en español en la primera línea, su versión en inglés en la segunda y, debajo, la respuesta. */
 const ANSWERS = readdirSync(FOLDER).filter((name) => name.endsWith(".md")).sort().map((name) => {
-  const [heading = "", ...lines] = readFileSync(new URL(name, FOLDER), "utf8").split(/\r?\n/);
-  return { question: heading.replace(/^# /, ""), answer: lines.join("\n").trim() };
+  const lines = readFileSync(new URL(name, FOLDER), "utf8").split(/\r?\n/);
+  const headings = lines.findIndex((line) => !line.startsWith("# "));
+  const questions = lines.slice(0, headings).map((line) => line.replace(/^# /, ""));
+  return { question: questions[0] ?? "", questions, answer: lines.slice(headings).join("\n").trim() };
 });
 
 const normalize = (text: string) =>
@@ -17,7 +19,7 @@ const normalize = (text: string) =>
 export const fixture: DataAgent = {
   simulated: true,
   async ask(question) {
-    const match = ANSWERS.find((item) => normalize(item.question) === normalize(question));
+    const match = ANSWERS.find((item) => item.questions.some((known) => normalize(known) === normalize(question)));
     return match?.answer
       ?? `No tengo una respuesta preparada para esa pregunta. Con datos simulados puedo responder a estas:\n${ANSWERS.map((item) => `- ${item.question}`).join("\n")}`;
   },
