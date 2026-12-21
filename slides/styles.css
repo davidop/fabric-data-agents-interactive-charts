@@ -67,8 +67,11 @@
 .thanks .center p{font-size:17px}
 .thanks .ribbon{justify-content:center;margin-top:20px}
 .thanks .orgs{position:absolute;left:62px;top:342px;font-size:15px;line-height:1.25}
-.thanks .orgs small{display:block;color:var(--gold);font-weight:750;font-size:12px;margin-bottom:4px}
+.thanks .orgs small{display:block;color:var(--gold);font-weight:750;font-size:12px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 .thanks .orgs b{display:block}
+.thanks .orgs .role{display:block;color:#bfd8cb;font-size:12.5px;margin-top:2px}
+.thanks .orgs .tag{display:block;color:var(--gold);font-weight:750;font-size:17px;margin-top:2px}
+.thanks .flakes i{position:absolute;color:#3f6f58;font-style:normal;line-height:1;pointer-events:none}
 .thanks .orgs .mvp{position:absolute;left:150px;top:22px;width:56px}
 .thanks .santas{position:absolute;left:400px;bottom:0;width:480px}
 .qr{position:absolute;right:92px;top:332px;width:212px;background:#fff;border-radius:14px;padding:14px;text-align:center;color:var(--red);font-size:14px;font-weight:750}
